@@ -122,7 +122,8 @@ export function derivePreviewModules(options: {
   }
 
   const modules: Record<string, string[]> = {};
-  for (const file of readdirSync(particlesDir)) {
+  // Sorted, so the build is the same on every machine.
+  for (const file of readdirSync(particlesDir).sort()) {
     if (!file.endsWith(".html")) continue;
     const name = file.replace(/\.html$/, "");
     const htmlParts = [readFileSync(path.join(particlesDir, file), "utf8")];

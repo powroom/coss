@@ -4,17 +4,10 @@ The [coss ui](https://coss.com/ui) components as light DOM web components, for a
 
 ## Install with shadcn
 
-Add the registry to your `components.json`, then add components by name:
-
-```json
-{
-  "registries": {
-    "@coss-wc": "https://coss.pow.quest/r/{name}.json"
-  }
-}
-```
+Add the registry to your project once, then add components by name:
 
 ```bash
+bunx shadcn@latest registry add @coss-wc=https://coss.pow.quest/r/{name}.json
 bunx shadcn@latest add @coss-wc/button @coss-wc/dialog
 ```
 
@@ -111,7 +104,7 @@ The site runs on Cloudflare Workers as static files plus a small Worker for `/pa
 COSS_WC_URL=https://coss.pow.quest bun run deploy   # both builds, then cf deploy
 ```
 
-`deploy` always builds first, because the address is part of the built files. `bunx cf deploy --prebuilt --dry-run` in `site/` checks a finished build without deploying it. To move the site, change `domains` in `site/cloudflare.config.ts`, the registry URL above and the value of `COSS_WC_URL`. The deploy creates the DNS record of the custom domain, so the domain has to be a zone in the same Cloudflare account. `.node-version` and `packageManager` set the Node and Bun versions for Workers Builds.
+`deploy` always builds first, because the address is part of the built files. `bunx cf deploy --prebuilt --dry-run` in `site/` checks a finished build without deploying it. To move the site, change `domains` in `site/cloudflare.config.ts`, the registry URL above and in `get-started.mdx`, and the value of `COSS_WC_URL`. The deploy creates the DNS record of the custom domain, so the domain has to be a zone in the same Cloudflare account. Workers Builds is connected to this repository, so every push to `main` deploys the site; `.node-version` and `packageManager` set its Node and Bun versions.
 
 ## Repository layout
 

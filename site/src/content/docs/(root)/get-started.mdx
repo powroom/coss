@@ -15,12 +15,18 @@ You can add components **with the shadcn CLI** or **manually by copying the file
 
 ### With the CLI
 
-Add the coss-wc registry to your `components.json`:
+Add the coss-wc registry to your project once:
+
+```bash
+npx shadcn@latest registry add @coss-wc=https://coss.pow.quest/r/{name}.json
+```
+
+The command writes the registry to your `components.json`. You can also add it there yourself:
 
 ```json
 {
   "registries": {
-    "@coss-wc": "https://<your coss-wc host>/r/{name}.json"
+    "@coss-wc": "https://coss.pow.quest/r/{name}.json"
   }
 }
 ```
