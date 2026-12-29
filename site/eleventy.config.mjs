@@ -135,6 +135,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addGlobalData("layout", "docs.njk");
   eleventyConfig.addGlobalData("particlePages", particlePages);
   eleventyConfig.addGlobalData("siteCssUrl", siteCssUrl);
+  eleventyConfig.addGlobalData("siteUrl", siteUrl);
   eleventyConfig.addGlobalData("cossWcCss", {
     base: cossWcCssBaseUrl,
     full: cossWcCssUrl,
