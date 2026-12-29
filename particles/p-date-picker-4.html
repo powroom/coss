@@ -1,0 +1,87 @@
+<ui-popover>
+  <ui-popover-trigger>
+    <ui-button>
+      <button class="w-full justify-start" data-variant="outline">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-calendar" aria-hidden="true"><path d="M8 2v4"></path><path d="M16 2v4"></path><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M3 10h18"></path></svg>
+        <span>Pick a date</span>
+      </button>
+    </ui-button>
+  </ui-popover-trigger>
+  <ui-popover-content hidden>
+    <div class="flex max-sm:flex-col">
+      <div class="relative py-1 ps-1 max-sm:order-1 max-sm:border-t">
+        <div class="flex h-full flex-col sm:border-e sm:pe-3">
+          <ui-button>
+            <button
+              class="w-full justify-start"
+              data-preset="today"
+              data-size="sm"
+              data-variant="ghost"
+            >
+              Today
+            </button>
+          </ui-button>
+          <ui-button>
+            <button
+              class="w-full justify-start"
+              data-preset="tomorrow"
+              data-size="sm"
+              data-variant="ghost"
+            >
+              Tomorrow
+            </button>
+          </ui-button>
+          <ui-button>
+            <button
+              class="w-full justify-start"
+              data-preset="in-3-days"
+              data-size="sm"
+              data-variant="ghost"
+            >
+              In 3 days
+            </button>
+          </ui-button>
+          <ui-button>
+            <button
+              class="w-full justify-start"
+              data-preset="in-a-week"
+              data-size="sm"
+              data-variant="ghost"
+            >
+              In a week
+            </button>
+          </ui-button>
+        </div>
+      </div>
+      <ui-calendar
+        weekday-format="two-letter"
+        class="max-sm:pb-3 sm:ps-2"
+        deselectable
+      >
+        <ui-calendar-previous>
+          <button aria-label="Go to the Previous Month">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+          </button>
+        </ui-calendar-previous>
+        <ui-calendar-heading></ui-calendar-heading>
+        <ui-calendar-next>
+          <button aria-label="Go to the Next Month">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+          </button>
+        </ui-calendar-next>
+        <ui-calendar-grid>
+          <ui-calendar-weekdays>
+            <template>
+              <ui-calendar-weekday></ui-calendar-weekday>
+            </template>
+          </ui-calendar-weekdays>
+          <ui-calendar-weeks>
+            <template>
+              <ui-calendar-day></ui-calendar-day>
+            </template>
+          </ui-calendar-weeks>
+        </ui-calendar-grid>
+      </ui-calendar>
+    </div>
+  </ui-popover-content>
+</ui-popover>

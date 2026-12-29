@@ -1,0 +1,90 @@
+<ui-dialog>
+  <ui-dialog-trigger>
+    <ui-button>
+      <button data-variant="outline">Open parent</button>
+    </ui-button>
+  </ui-dialog-trigger>
+  <ui-dialog-backdrop hidden></ui-dialog-backdrop>
+  <ui-dialog-viewport hidden>
+    <ui-dialog-content hidden>
+      <coss-dialog-header>
+        <ui-dialog-title>Manage team member</ui-dialog-title>
+        <ui-dialog-description>
+          View and manage a user in your team.
+        </ui-dialog-description>
+      </coss-dialog-header>
+      <ui-scroll-area data-overscroll-contain data-scroll-fade>
+        <ui-scroll-area-viewport>
+          <ui-scroll-area-content>
+            <coss-dialog-panel class="grid gap-4">
+              <div class="grid gap-1">
+                <p class="text-muted-foreground text-sm">Name</p>
+                <p class="font-medium text-sm">Bora Baloglu</p>
+              </div>
+              <div class="grid gap-1">
+                <p class="text-muted-foreground text-sm">Email</p>
+                <p class="font-medium text-sm">bora@example.com</p>
+              </div>
+            </coss-dialog-panel>
+          </ui-scroll-area-content>
+        </ui-scroll-area-viewport>
+        <ui-scroll-area-scrollbar orientation="vertical">
+          <ui-scroll-area-thumb></ui-scroll-area-thumb>
+        </ui-scroll-area-scrollbar>
+      </ui-scroll-area>
+      <coss-dialog-footer>
+        <ui-dialog>
+          <ui-dialog-trigger>
+            <ui-button>
+              <button data-variant="outline">Edit details</button>
+            </ui-button>
+          </ui-dialog-trigger>
+          <ui-dialog-backdrop hidden></ui-dialog-backdrop>
+          <ui-dialog-viewport hidden>
+            <ui-dialog-content hidden>
+              <coss-dialog-header>
+                <ui-dialog-title>Edit details</ui-dialog-title>
+                <ui-dialog-description>
+                  Make changes to the member's information.
+                </ui-dialog-description>
+              </coss-dialog-header>
+              <ui-scroll-area data-overscroll-contain data-scroll-fade>
+                <ui-scroll-area-viewport>
+                  <ui-scroll-area-content>
+                    <coss-dialog-panel class="grid gap-4">
+                      <ui-field>
+                        <ui-field-label>Name</ui-field-label>
+                        <ui-input>
+                          <input type="text" value="Bora Baloglu" />
+                        </ui-input>
+                      </ui-field>
+                      <ui-field>
+                        <ui-field-label>Email</ui-field-label>
+                        <ui-input>
+                          <input type="text" value="bora@example.com" />
+                        </ui-input>
+                      </ui-field>
+                    </coss-dialog-panel>
+                  </ui-scroll-area-content>
+                </ui-scroll-area-viewport>
+                <ui-scroll-area-scrollbar orientation="vertical">
+                  <ui-scroll-area-thumb></ui-scroll-area-thumb>
+                </ui-scroll-area-scrollbar>
+              </ui-scroll-area>
+              <coss-dialog-footer>
+                <ui-dialog-close>
+                  <ui-button>
+                    <button data-variant="ghost">Cancel</button>
+                  </ui-button>
+                </ui-dialog-close>
+                <ui-button>
+                  <button type="submit">Save changes</button>
+                </ui-button>
+              </coss-dialog-footer>
+            </ui-dialog-content>
+          </ui-dialog-viewport>
+        </ui-dialog>
+      </coss-dialog-footer>
+    </ui-dialog-content>
+  </ui-dialog-viewport>
+</ui-dialog>

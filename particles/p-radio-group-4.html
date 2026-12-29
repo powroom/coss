@@ -1,0 +1,30 @@
+<ui-radio-group aria-label="Notification method" default-value="r-1">
+  <ui-label
+    class="flex items-start gap-2 rounded-lg border p-3 hover:bg-accent/50
+      has-data-checked:border-primary/48 has-data-checked:bg-accent/50"
+  >
+    <ui-radio value="r-1">
+      <ui-radio-indicator></ui-radio-indicator>
+    </ui-radio>
+    <div class="flex flex-col gap-1">
+      <p>Email</p>
+      <p class="text-muted-foreground text-xs">
+        Receive notifications via email.
+      </p>
+    </div>
+  </ui-label>
+  <ui-label
+    class="flex items-start gap-2 rounded-lg border p-3 hover:bg-accent/50
+      has-data-checked:border-primary/48 has-data-checked:bg-accent/50"
+  >
+    <ui-radio value="r-2">
+      <ui-radio-indicator></ui-radio-indicator>
+    </ui-radio>
+    <div class="flex flex-col gap-1">
+      <p>SMS</p>
+      <p class="text-muted-foreground text-xs">
+        Receive notifications via text message.
+      </p>
+    </div>
+  </ui-label>
+</ui-radio-group>

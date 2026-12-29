@@ -1,0 +1,21 @@
+<ui-field class="*:grid *:grid-cols-[auto_1fr_auto] *:items-center *:gap-x-2">
+  <ui-slider
+    aria-label="Rate your experience"
+    default-value="3"
+    max="5"
+    min="1"
+  >
+    <div class="col-span-3 mb-2 flex items-center justify-between gap-1">
+      <ui-field-label>Rate your experience</ui-field-label>
+      <span class="text-sm" data-rating-label>Okay</span>
+    </div>
+    <span aria-hidden="true" class="text-2xl">😡</span>
+    <span aria-hidden="true" class="order-1 text-2xl">😍</span>
+    <ui-slider-control>
+      <ui-slider-track>
+        <ui-slider-indicator></ui-slider-indicator>
+        <ui-slider-thumb aria-label="Rate your experience"></ui-slider-thumb>
+      </ui-slider-track>
+    </ui-slider-control>
+  </ui-slider>
+</ui-field>

@@ -1,0 +1,735 @@
+<coss-card-frame class="w-full">
+  <coss-table-container data-variant="card">
+    <table class="table-fixed" data-slot="table">
+      <thead data-slot="table-header">
+        <tr class="hover:bg-transparent" data-slot="table-row">
+          <th data-slot="table-head" style="width:28px">
+            <ui-checkbox aria-label="Select all rows">
+              <ui-checkbox-indicator></ui-checkbox-indicator>
+            </ui-checkbox>
+          </th>
+          <th data-key="flightCode" data-slot="table-head" style="width:80px">
+            <div
+              class="flex h-full cursor-pointer select-none items-center justify-between gap-2"
+              role="button"
+              tabindex="0"
+            >
+              Flight
+            </div>
+          </th>
+          <th
+            aria-sort="ascending"
+            data-key="departureTime"
+            data-slot="table-head"
+            style="width:220px"
+          >
+            <div
+              class="flex h-full cursor-pointer select-none items-center justify-between gap-2"
+              role="button"
+              tabindex="0"
+            >
+              Time
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-up size-4 shrink-0 opacity-80" aria-hidden="true"><path d="m18 15-6-6-6 6"></path></svg>
+            </div>
+          </th>
+          <th data-key="destination" data-slot="table-head" style="width:180px">
+            <div
+              class="flex h-full cursor-pointer select-none items-center justify-between gap-2"
+              role="button"
+              tabindex="0"
+            >
+              Destination
+            </div>
+          </th>
+          <th data-key="status" data-slot="table-head" style="width:120px">
+            <div
+              class="flex h-full cursor-pointer select-none items-center justify-between gap-2"
+              role="button"
+              tabindex="0"
+            >
+              Status
+            </div>
+          </th>
+          <th data-key="terminal" data-slot="table-head" style="width:90px">
+            <div
+              class="flex h-full cursor-pointer select-none items-center justify-between gap-2"
+              role="button"
+              tabindex="0"
+            >
+              Terminal
+            </div>
+          </th>
+          <th data-key="gate" data-slot="table-head" style="width:80px">
+            <div
+              class="flex h-full cursor-pointer select-none items-center justify-between gap-2"
+              role="button"
+              tabindex="0"
+            >
+              Gate
+            </div>
+          </th>
+        </tr>
+      </thead>
+      <tbody data-slot="table-body">
+        <tr data-slot="table-row">
+          <td data-slot="table-cell">
+            <ui-checkbox aria-label="Select row">
+              <ui-checkbox-indicator></ui-checkbox-indicator>
+            </ui-checkbox>
+          </td>
+          <td data-slot="table-cell">
+            <div class="font-medium font-mono text-muted-foreground">
+              WN4567
+            </div>
+          </td>
+          <td data-slot="table-cell">
+            <div class="flex items-center gap-1.5 font-normal tabular-nums">
+              <div>06:00</div>
+              <div
+                aria-hidden="true"
+                class="flex items-center gap-0.5 opacity-50 before:size-1.5
+                  before:rounded-full before:border
+                  before:border-muted-foreground after:h-px after:w-3
+                  after:border-muted-foreground after:border-t
+                  after:border-dashed"
+              ></div>
+              <div class="text-muted-foreground">2h 30m</div>
+              <div
+                aria-hidden="true"
+                class="flex items-center gap-0.5 opacity-50 before:order-1
+                  before:size-1.5 before:rounded-full before:border
+                  before:border-muted-foreground after:h-px after:w-3
+                  after:border-muted-foreground after:border-t
+                  after:border-dashed"
+              ></div>
+              <div>08:30</div>
+            </div>
+          </td>
+          <td data-slot="table-cell">
+            <div class="font-medium">Denver</div>
+          </td>
+          <td data-slot="table-cell">
+            <coss-badge data-variant="outline">
+              <span
+                aria-hidden="true"
+                class="size-1.5 rounded-full bg-blue-500"
+              ></span>
+              Boarding
+            </coss-badge>
+          </td>
+          <td data-slot="table-cell">
+            <coss-badge
+              class="font-normal tabular-nums"
+              data-size="lg"
+              data-variant="outline"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plane-takeoff" aria-hidden="true"><path d="M2 22h20"></path><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"></path></svg>
+              <span>2</span>
+            </coss-badge>
+          </td>
+          <td data-slot="table-cell">I9</td>
+        </tr>
+        <tr data-slot="table-row">
+          <td data-slot="table-cell">
+            <ui-checkbox aria-label="Select row">
+              <ui-checkbox-indicator></ui-checkbox-indicator>
+            </ui-checkbox>
+          </td>
+          <td data-slot="table-cell">
+            <div class="font-medium font-mono text-muted-foreground">
+              FX0123
+            </div>
+          </td>
+          <td data-slot="table-cell">
+            <div class="flex items-center gap-1.5 font-normal tabular-nums">
+              <div>07:15</div>
+              <div
+                aria-hidden="true"
+                class="flex items-center gap-0.5 opacity-50 before:size-1.5
+                  before:rounded-full before:border
+                  before:border-muted-foreground after:h-px after:w-3
+                  after:border-muted-foreground after:border-t
+                  after:border-dashed"
+              ></div>
+              <div class="text-muted-foreground">1h 45m</div>
+              <div
+                aria-hidden="true"
+                class="flex items-center gap-0.5 opacity-50 before:order-1
+                  before:size-1.5 before:rounded-full before:border
+                  before:border-muted-foreground after:h-px after:w-3
+                  after:border-muted-foreground after:border-t
+                  after:border-dashed"
+              ></div>
+              <div>09:00</div>
+            </div>
+          </td>
+          <td data-slot="table-cell">
+            <div class="font-medium">Dallas</div>
+          </td>
+          <td data-slot="table-cell">
+            <coss-badge data-variant="outline">
+              <span
+                aria-hidden="true"
+                class="size-1.5 rounded-full bg-blue-500"
+              ></span>
+              Boarding
+            </coss-badge>
+          </td>
+          <td data-slot="table-cell">
+            <coss-badge
+              class="font-normal tabular-nums"
+              data-size="lg"
+              data-variant="outline"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plane-takeoff" aria-hidden="true"><path d="M2 22h20"></path><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"></path></svg>
+              <span>1</span>
+            </coss-badge>
+          </td>
+          <td data-slot="table-cell">H5</td>
+        </tr>
+        <tr data-slot="table-row">
+          <td data-slot="table-cell">
+            <ui-checkbox aria-label="Select row">
+              <ui-checkbox-indicator></ui-checkbox-indicator>
+            </ui-checkbox>
+          </td>
+          <td data-slot="table-cell">
+            <div class="font-medium font-mono text-muted-foreground">
+              LH7890
+            </div>
+          </td>
+          <td data-slot="table-cell">
+            <div
+              class="flex items-center gap-1.5 font-normal tabular-nums
+                text-muted-foreground line-through opacity-50"
+            >
+              <div>07:30</div>
+              <div
+                aria-hidden="true"
+                class="flex items-center gap-0.5 opacity-50 before:size-1.5
+                  before:rounded-full before:border
+                  before:border-muted-foreground after:h-px after:w-3
+                  after:border-muted-foreground after:border-t
+                  after:border-dashed"
+              ></div>
+              <div class="text-muted-foreground line-through">2h 30m</div>
+              <div
+                aria-hidden="true"
+                class="flex items-center gap-0.5 opacity-50 before:order-1
+                  before:size-1.5 before:rounded-full before:border
+                  before:border-muted-foreground after:h-px after:w-3
+                  after:border-muted-foreground after:border-t
+                  after:border-dashed"
+              ></div>
+              <div>10:00</div>
+            </div>
+          </td>
+          <td data-slot="table-cell">
+            <div class="font-medium">Minneapolis</div>
+          </td>
+          <td data-slot="table-cell">
+            <coss-badge data-variant="outline">
+              <span
+                aria-hidden="true"
+                class="size-1.5 rounded-full bg-red-500"
+              ></span>
+              Cancelled
+            </coss-badge>
+          </td>
+          <td data-slot="table-cell">
+            <coss-badge
+              class="font-normal tabular-nums"
+              data-size="lg"
+              data-variant="outline"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plane-takeoff" aria-hidden="true"><path d="M2 22h20"></path><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"></path></svg>
+              <span>2</span>
+            </coss-badge>
+          </td>
+          <td data-slot="table-cell">R7</td>
+        </tr>
+        <tr data-slot="table-row">
+          <td data-slot="table-cell">
+            <ui-checkbox aria-label="Select row">
+              <ui-checkbox-indicator></ui-checkbox-indicator>
+            </ui-checkbox>
+          </td>
+          <td data-slot="table-cell">
+            <div class="font-medium font-mono text-muted-foreground">
+              YX5678
+            </div>
+          </td>
+          <td data-slot="table-cell">
+            <div class="flex items-center gap-1.5 font-normal tabular-nums">
+              <div class="text-warning-foreground">08:00</div>
+              <div
+                aria-hidden="true"
+                class="flex items-center gap-0.5 opacity-50 before:size-1.5
+                  before:rounded-full before:border
+                  before:border-muted-foreground after:h-px after:w-3
+                  after:border-muted-foreground after:border-t
+                  after:border-dashed"
+              ></div>
+              <div class="text-muted-foreground">3h 20m</div>
+              <div
+                aria-hidden="true"
+                class="flex items-center gap-0.5 opacity-50 before:order-1
+                  before:size-1.5 before:rounded-full before:border
+                  before:border-muted-foreground after:h-px after:w-3
+                  after:border-muted-foreground after:border-t
+                  after:border-dashed"
+              ></div>
+              <div>11:20</div>
+            </div>
+          </td>
+          <td data-slot="table-cell">
+            <div class="font-medium">Washington</div>
+          </td>
+          <td data-slot="table-cell">
+            <coss-badge data-variant="outline">
+              <span
+                aria-hidden="true"
+                class="size-1.5 rounded-full bg-amber-500"
+              ></span>
+              Delayed
+            </coss-badge>
+          </td>
+          <td data-slot="table-cell">
+            <coss-badge
+              class="font-normal tabular-nums"
+              data-size="lg"
+              data-variant="outline"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plane-takeoff" aria-hidden="true"><path d="M2 22h20"></path><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"></path></svg>
+              <span>2</span>
+            </coss-badge>
+          </td>
+          <td data-slot="table-cell">O12</td>
+        </tr>
+        <tr data-slot="table-row">
+          <td data-slot="table-cell">
+            <ui-checkbox aria-label="Select row">
+              <ui-checkbox-indicator></ui-checkbox-indicator>
+            </ui-checkbox>
+          </td>
+          <td data-slot="table-cell">
+            <div class="font-medium font-mono text-muted-foreground">
+              AA1234
+            </div>
+          </td>
+          <td data-slot="table-cell">
+            <div class="flex items-center gap-1.5 font-normal tabular-nums">
+              <div>08:30</div>
+              <div
+                aria-hidden="true"
+                class="flex items-center gap-0.5 opacity-50 before:size-1.5
+                  before:rounded-full before:border
+                  before:border-muted-foreground after:h-px after:w-3
+                  after:border-muted-foreground after:border-t
+                  after:border-dashed"
+              ></div>
+              <div class="text-muted-foreground">5h 15m</div>
+              <div
+                aria-hidden="true"
+                class="flex items-center gap-0.5 opacity-50 before:order-1
+                  before:size-1.5 before:rounded-full before:border
+                  before:border-muted-foreground after:h-px after:w-3
+                  after:border-muted-foreground after:border-t
+                  after:border-dashed"
+              ></div>
+              <div>11:45</div>
+            </div>
+          </td>
+          <td data-slot="table-cell">
+            <div class="font-medium">Los Angeles</div>
+          </td>
+          <td data-slot="table-cell">
+            <coss-badge data-variant="outline">
+              <span
+                aria-hidden="true"
+                class="size-1.5 rounded-full bg-emerald-500"
+              ></span>
+              On Time
+            </coss-badge>
+          </td>
+          <td data-slot="table-cell">
+            <coss-badge
+              class="font-normal tabular-nums"
+              data-size="lg"
+              data-variant="outline"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plane-takeoff" aria-hidden="true"><path d="M2 22h20"></path><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"></path></svg>
+              <span>1</span>
+            </coss-badge>
+          </td>
+          <td data-slot="table-cell">A12</td>
+        </tr>
+        <tr data-slot="table-row">
+          <td data-slot="table-cell">
+            <ui-checkbox aria-label="Select row">
+              <ui-checkbox-indicator></ui-checkbox-indicator>
+            </ui-checkbox>
+          </td>
+          <td data-slot="table-cell">
+            <div class="font-medium font-mono text-muted-foreground">
+              TK6789
+            </div>
+          </td>
+          <td data-slot="table-cell">
+            <div class="flex items-center gap-1.5 font-normal tabular-nums">
+              <div>08:45</div>
+              <div
+                aria-hidden="true"
+                class="flex items-center gap-0.5 opacity-50 before:size-1.5
+                  before:rounded-full before:border
+                  before:border-muted-foreground after:h-px after:w-3
+                  after:border-muted-foreground after:border-t
+                  after:border-dashed"
+              ></div>
+              <div class="text-muted-foreground">2h 45m</div>
+              <div
+                aria-hidden="true"
+                class="flex items-center gap-0.5 opacity-50 before:order-1
+                  before:size-1.5 before:rounded-full before:border
+                  before:border-muted-foreground after:h-px after:w-3
+                  after:border-muted-foreground after:border-t
+                  after:border-dashed"
+              ></div>
+              <div>11:30</div>
+            </div>
+          </td>
+          <td data-slot="table-cell">
+            <div class="font-medium">Raleigh</div>
+          </td>
+          <td data-slot="table-cell">
+            <coss-badge data-variant="outline">
+              <span
+                aria-hidden="true"
+                class="size-1.5 rounded-full bg-emerald-500"
+              ></span>
+              On Time
+            </coss-badge>
+          </td>
+          <td data-slot="table-cell">
+            <coss-badge
+              class="font-normal tabular-nums"
+              data-size="lg"
+              data-variant="outline"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plane-takeoff" aria-hidden="true"><path d="M2 22h20"></path><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"></path></svg>
+              <span>1</span>
+            </coss-badge>
+          </td>
+          <td data-slot="table-cell">Y11</td>
+        </tr>
+        <tr data-slot="table-row">
+          <td data-slot="table-cell">
+            <ui-checkbox aria-label="Select row">
+              <ui-checkbox-indicator></ui-checkbox-indicator>
+            </ui-checkbox>
+          </td>
+          <td data-slot="table-cell">
+            <div class="font-medium font-mono text-muted-foreground">
+              JB7890
+            </div>
+          </td>
+          <td data-slot="table-cell">
+            <div
+              class="flex items-center gap-1.5 font-normal tabular-nums
+                text-muted-foreground line-through opacity-50"
+            >
+              <div>09:00</div>
+              <div
+                aria-hidden="true"
+                class="flex items-center gap-0.5 opacity-50 before:size-1.5
+                  before:rounded-full before:border
+                  before:border-muted-foreground after:h-px after:w-3
+                  after:border-muted-foreground after:border-t
+                  after:border-dashed"
+              ></div>
+              <div class="text-muted-foreground line-through">5h 30m</div>
+              <div
+                aria-hidden="true"
+                class="flex items-center gap-0.5 opacity-50 before:order-1
+                  before:size-1.5 before:rounded-full before:border
+                  before:border-muted-foreground after:h-px after:w-3
+                  after:border-muted-foreground after:border-t
+                  after:border-dashed"
+              ></div>
+              <div>12:30</div>
+            </div>
+          </td>
+          <td data-slot="table-cell">
+            <div class="font-medium">Salt Lake City</div>
+          </td>
+          <td data-slot="table-cell">
+            <coss-badge data-variant="outline">
+              <span
+                aria-hidden="true"
+                class="size-1.5 rounded-full bg-red-500"
+              ></span>
+              Cancelled
+            </coss-badge>
+          </td>
+          <td data-slot="table-cell">
+            <coss-badge
+              class="font-normal tabular-nums"
+              data-size="lg"
+              data-variant="outline"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plane-takeoff" aria-hidden="true"><path d="M2 22h20"></path><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"></path></svg>
+              <span>2</span>
+            </coss-badge>
+          </td>
+          <td data-slot="table-cell">E3</td>
+        </tr>
+        <tr data-slot="table-row">
+          <td data-slot="table-cell">
+            <ui-checkbox aria-label="Select row">
+              <ui-checkbox-indicator></ui-checkbox-indicator>
+            </ui-checkbox>
+          </td>
+          <td data-slot="table-cell">
+            <div class="font-medium font-mono text-muted-foreground">
+              BA0123
+            </div>
+          </td>
+          <td data-slot="table-cell">
+            <div class="flex items-center gap-1.5 font-normal tabular-nums">
+              <div>09:15</div>
+              <div
+                aria-hidden="true"
+                class="flex items-center gap-0.5 opacity-50 before:size-1.5
+                  before:rounded-full before:border
+                  before:border-muted-foreground after:h-px after:w-3
+                  after:border-muted-foreground after:border-t
+                  after:border-dashed"
+              ></div>
+              <div class="text-muted-foreground">3h 10m</div>
+              <div
+                aria-hidden="true"
+                class="flex items-center gap-0.5 opacity-50 before:order-1
+                  before:size-1.5 before:rounded-full before:border
+                  before:border-muted-foreground after:h-px after:w-3
+                  after:border-muted-foreground after:border-t
+                  after:border-dashed"
+              ></div>
+              <div>12:25</div>
+            </div>
+          </td>
+          <td data-slot="table-cell">
+            <div class="font-medium">Charlotte</div>
+          </td>
+          <td data-slot="table-cell">
+            <coss-badge data-variant="outline">
+              <span
+                aria-hidden="true"
+                class="size-1.5 rounded-full bg-emerald-500"
+              ></span>
+              On Time
+            </coss-badge>
+          </td>
+          <td data-slot="table-cell">
+            <coss-badge
+              class="font-normal tabular-nums"
+              data-size="lg"
+              data-variant="outline"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plane-takeoff" aria-hidden="true"><path d="M2 22h20"></path><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"></path></svg>
+              <span>2</span>
+            </coss-badge>
+          </td>
+          <td data-slot="table-cell">U10</td>
+        </tr>
+        <tr data-slot="table-row">
+          <td data-slot="table-cell">
+            <ui-checkbox aria-label="Select row">
+              <ui-checkbox-indicator></ui-checkbox-indicator>
+            </ui-checkbox>
+          </td>
+          <td data-slot="table-cell">
+            <div class="font-medium font-mono text-muted-foreground">
+              F92345
+            </div>
+          </td>
+          <td data-slot="table-cell">
+            <div class="flex items-center gap-1.5 font-normal tabular-nums">
+              <div class="text-warning-foreground">09:45</div>
+              <div
+                aria-hidden="true"
+                class="flex items-center gap-0.5 opacity-50 before:size-1.5
+                  before:rounded-full before:border
+                  before:border-muted-foreground after:h-px after:w-3
+                  after:border-muted-foreground after:border-t
+                  after:border-dashed"
+              ></div>
+              <div class="text-muted-foreground">2h 15m</div>
+              <div
+                aria-hidden="true"
+                class="flex items-center gap-0.5 opacity-50 before:order-1
+                  before:size-1.5 before:rounded-full before:border
+                  before:border-muted-foreground after:h-px after:w-3
+                  after:border-muted-foreground after:border-t
+                  after:border-dashed"
+              ></div>
+              <div>12:00</div>
+            </div>
+          </td>
+          <td data-slot="table-cell">
+            <div class="font-medium">Chicago</div>
+          </td>
+          <td data-slot="table-cell">
+            <coss-badge data-variant="outline">
+              <span
+                aria-hidden="true"
+                class="size-1.5 rounded-full bg-amber-500"
+              ></span>
+              Delayed
+            </coss-badge>
+          </td>
+          <td data-slot="table-cell">
+            <coss-badge
+              class="font-normal tabular-nums"
+              data-size="lg"
+              data-variant="outline"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plane-takeoff" aria-hidden="true"><path d="M2 22h20"></path><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"></path></svg>
+              <span>2</span>
+            </coss-badge>
+          </td>
+          <td data-slot="table-cell">L11</td>
+        </tr>
+        <tr data-slot="table-row">
+          <td data-slot="table-cell">
+            <ui-checkbox aria-label="Select row">
+              <ui-checkbox-indicator></ui-checkbox-indicator>
+            </ui-checkbox>
+          </td>
+          <td data-slot="table-cell">
+            <div class="font-medium font-mono text-muted-foreground">
+              VS3456
+            </div>
+          </td>
+          <td data-slot="table-cell">
+            <div class="flex items-center gap-1.5 font-normal tabular-nums">
+              <div>10:00</div>
+              <div
+                aria-hidden="true"
+                class="flex items-center gap-0.5 opacity-50 before:size-1.5
+                  before:rounded-full before:border
+                  before:border-muted-foreground after:h-px after:w-3
+                  after:border-muted-foreground after:border-t
+                  after:border-dashed"
+              ></div>
+              <div class="text-muted-foreground">2h 45m</div>
+              <div
+                aria-hidden="true"
+                class="flex items-center gap-0.5 opacity-50 before:order-1
+                  before:size-1.5 before:rounded-full before:border
+                  before:border-muted-foreground after:h-px after:w-3
+                  after:border-muted-foreground after:border-t
+                  after:border-dashed"
+              ></div>
+              <div>12:45</div>
+            </div>
+          </td>
+          <td data-slot="table-cell">
+            <div class="font-medium">Indianapolis</div>
+          </td>
+          <td data-slot="table-cell">
+            <coss-badge data-variant="outline">
+              <span
+                aria-hidden="true"
+                class="size-1.5 rounded-full bg-emerald-500"
+              ></span>
+              On Time
+            </coss-badge>
+          </td>
+          <td data-slot="table-cell">
+            <coss-badge
+              class="font-normal tabular-nums"
+              data-size="lg"
+              data-variant="outline"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plane-takeoff" aria-hidden="true"><path d="M2 22h20"></path><path d="M6.36 17.4 4 17l-2-4 1.1-.55a2 2 0 0 1 1.8 0l.17.1a2 2 0 0 0 1.8 0L8 12 5 6l.9-.45a2 2 0 0 1 2.09.2l4.02 3a2 2 0 0 0 2.1.2l4.19-2.06a2.41 2.41 0 0 1 1.73-.17L21 7a1.4 1.4 0 0 1 .87 1.99l-.38.76c-.23.46-.6.84-1.07 1.08L7.58 17.2a2 2 0 0 1-1.22.18Z"></path></svg>
+              <span>2</span>
+            </coss-badge>
+          </td>
+          <td data-slot="table-cell">Z4</td>
+        </tr>
+      </tbody>
+    </table>
+  </coss-table-container>
+  <coss-card-frame-footer class="p-2">
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 whitespace-nowrap">
+        <p class="text-muted-foreground text-sm">Viewing</p>
+        <ui-select default-value="1">
+          <ui-select-trigger>
+            <button
+              aria-label="Select result range"
+              class="w-fit min-w-auto"
+              data-size="sm"
+            >
+              <ui-select-value></ui-select-value>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevrons-up-down" aria-hidden="true"><path d="m7 15 5 5 5-5"></path><path d="m7 9 5-5 5 5"></path></svg>
+            </button>
+          </ui-select-trigger>
+          <ui-select-content>
+            <ui-select-item value="1">
+              <ui-select-item-indicator></ui-select-item-indicator>
+              <ui-select-item-text>1-10</ui-select-item-text>
+            </ui-select-item>
+            <ui-select-item value="2">
+              <ui-select-item-indicator></ui-select-item-indicator>
+              <ui-select-item-text>11-20</ui-select-item-text>
+            </ui-select-item>
+            <ui-select-item value="3">
+              <ui-select-item-indicator></ui-select-item-indicator>
+              <ui-select-item-text>21-30</ui-select-item-text>
+            </ui-select-item>
+          </ui-select-content>
+        </ui-select>
+        <p class="text-muted-foreground text-sm">
+          of <strong class="font-medium text-foreground">30</strong> results
+        </p>
+      </div>
+      <ui-pagination aria-label="pagination" page-count="3" class="justify-end">
+        <ui-pagination-list>
+          <ui-pagination-item>
+            <ui-pagination-previous>
+              <ui-button>
+                <button
+                  aria-label="Go to previous page"
+                  class="max-sm:aspect-square max-sm:p-0 sm:*:[svg]:hidden"
+                  data-size="sm"
+                  data-variant="outline"
+                  type="button"
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left rtl:rotate-180" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+                  <span class="max-sm:hidden">Previous</span>
+                </button>
+              </ui-button>
+            </ui-pagination-previous>
+          </ui-pagination-item>
+          <ui-pagination-item>
+            <ui-pagination-next>
+              <ui-button>
+                <button
+                  aria-label="Go to next page"
+                  class="max-sm:aspect-square max-sm:p-0 sm:*:[svg]:hidden"
+                  data-size="sm"
+                  data-variant="outline"
+                  type="button"
+                >
+                  <span class="max-sm:hidden">Next</span>
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right rtl:rotate-180" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+                </button>
+              </ui-button>
+            </ui-pagination-next>
+          </ui-pagination-item>
+        </ui-pagination-list>
+      </ui-pagination>
+    </div>
+  </coss-card-frame-footer>
+</coss-card-frame>

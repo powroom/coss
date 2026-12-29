@@ -1,0 +1,67 @@
+<ui-dialog>
+  <ui-dialog-trigger>
+    <ui-button>
+      <button data-variant="outline">Compose</button>
+    </ui-button>
+  </ui-dialog-trigger>
+  <ui-dialog-backdrop hidden></ui-dialog-backdrop>
+  <ui-dialog-viewport hidden>
+    <ui-dialog-content hidden>
+      <coss-dialog-header>
+        <ui-dialog-title>New message</ui-dialog-title>
+        <ui-dialog-description>
+          Type something and try closing.
+        </ui-dialog-description>
+      </coss-dialog-header>
+      <form class="contents" data-slot="form">
+        <ui-scroll-area data-overscroll-contain data-scroll-fade>
+          <ui-scroll-area-viewport>
+            <ui-scroll-area-content>
+              <coss-dialog-panel>
+                <ui-field>
+                  <ui-textarea>
+                    <textarea aria-label="Message"></textarea>
+                  </ui-textarea>
+                </ui-field>
+              </coss-dialog-panel>
+            </ui-scroll-area-content>
+          </ui-scroll-area-viewport>
+          <ui-scroll-area-scrollbar orientation="vertical">
+            <ui-scroll-area-thumb></ui-scroll-area-thumb>
+          </ui-scroll-area-scrollbar>
+        </ui-scroll-area>
+        <coss-dialog-footer>
+          <ui-dialog-close>
+            <ui-button>
+              <button data-variant="ghost">Cancel</button>
+            </ui-button>
+          </ui-dialog-close>
+          <ui-button>
+            <button type="button" data-send>Send</button>
+          </ui-button>
+        </coss-dialog-footer>
+      </form>
+      <ui-alert-dialog>
+        <ui-alert-dialog-backdrop hidden></ui-alert-dialog-backdrop>
+        <ui-alert-dialog-content hidden>
+          <coss-alert-dialog-header>
+            <ui-alert-dialog-title>Discard changes?</ui-alert-dialog-title>
+            <ui-alert-dialog-description>
+              Your message will be lost.
+            </ui-alert-dialog-description>
+          </coss-alert-dialog-header>
+          <coss-alert-dialog-footer>
+            <ui-alert-dialog-close>
+              <ui-button>
+                <button data-variant="ghost">Go back</button>
+              </ui-button>
+            </ui-alert-dialog-close>
+            <ui-button>
+              <button data-discard>Discard</button>
+            </ui-button>
+          </coss-alert-dialog-footer>
+        </ui-alert-dialog-content>
+      </ui-alert-dialog>
+    </ui-dialog-content>
+  </ui-dialog-viewport>
+</ui-dialog>

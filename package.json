@@ -1,0 +1,38 @@
+{
+  "name": "coss-wc",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "workspaces": [
+    "site"
+  ],
+  "type": "module",
+  "scripts": {
+    "build": "bun scripts/build.mjs",
+    "typecheck": "bun scripts/build.mjs --no-registry && tsc --noEmit -p .",
+    "format": "vp fmt && bun scripts/format-markup.mjs",
+    "lint": "vp fmt --check && bun scripts/format-markup.mjs --check && vp lint site",
+    "site:build": "bun run --filter site build",
+    "site:preview": "bun run --filter site preview",
+    "deploy": "bun run build && bun run site:build && cd site && bun run deploy"
+  },
+  "devDependencies": {
+    "@babel/parser": "^8.1.9",
+    "@cloudflare/oxlint-config": "^0.4.0",
+    "@tailwindcss/cli": "^4.3.5",
+    "@tailwindcss/node": "^4.3.5",
+    "@tanstack/table-core": "^9.3.8",
+    "@ui-sdk/core": "^0.1.0-beta.26",
+    "@ui-sdk/web": "^0.1.0-beta.26",
+    "shadcn": "^4.24.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite-plus": "^1.12.0",
+    "zod": "^4.6.7"
+  },
+  "overrides": {
+    "vite": "npm:@voidzero-dev/vite-plus-core@^8.4.5000"
+  },
+  "packageManager": "bun@1.5.0",
+  "trustedDependencies": []
+}

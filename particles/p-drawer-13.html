@@ -1,0 +1,370 @@
+<div class="contents">
+  <div class="min-[800px]:hidden">
+    <ui-drawer>
+      <ui-drawer-trigger>
+        <ui-button>
+          <button
+            data-variant="outline"
+            data-size="icon"
+            aria-label="Open menu"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-ellipsis" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+          </button>
+        </ui-button>
+      </ui-drawer-trigger>
+      <ui-drawer-backdrop hidden></ui-drawer-backdrop>
+      <ui-drawer-content aria-label="Actions" hidden>
+        <ui-scroll-area
+          class="touch-auto"
+          data-overscroll-contain
+          data-scroll-fade
+        >
+          <ui-scroll-area-viewport>
+            <ui-scroll-area-content>
+              <coss-drawer-panel>
+                <nav data-slot="drawer-menu">
+                  <coss-drawer-menu-group>
+                    <coss-drawer-menu-group-label>
+                      Actions
+                    </coss-drawer-menu-group-label>
+                    <button type="button" data-slot="drawer-menu-item">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg>
+                      Edit
+                    </button>
+                    <button type="button" data-slot="drawer-menu-item">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+                      Duplicate
+                    </button>
+                    <button type="button" data-slot="drawer-menu-item">
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-share" aria-hidden="true"><path d="M12 2v13"></path><path d="m16 6-4-4-4 4"></path><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path></svg>
+                      Share
+                    </button>
+                  </coss-drawer-menu-group>
+                  <coss-drawer-menu-separator></coss-drawer-menu-separator>
+                  <ui-checkbox class="coss-drawer-menu-checkbox-item">
+                    <ui-checkbox-indicator></ui-checkbox-indicator>
+                    <span>Shuffle</span>
+                  </ui-checkbox>
+                  <ui-checkbox class="coss-drawer-menu-checkbox-item">
+                    <ui-checkbox-indicator></ui-checkbox-indicator>
+                    <span>Repeat</span>
+                  </ui-checkbox>
+                  <ui-checkbox disabled class="coss-drawer-menu-checkbox-item">
+                    <ui-checkbox-indicator></ui-checkbox-indicator>
+                    <span>Enhanced Audio</span>
+                  </ui-checkbox>
+                  <coss-drawer-menu-separator></coss-drawer-menu-separator>
+                  <coss-drawer-menu-group>
+                    <coss-drawer-menu-group-label>
+                      Sort by
+                    </coss-drawer-menu-group-label>
+                    <ui-radio-group
+                      class="coss-drawer-menu-radio-group"
+                      default-value="artist"
+                    >
+                      <ui-radio
+                        value="artist"
+                        class="coss-drawer-menu-radio-item"
+                      >
+                        <ui-radio-indicator></ui-radio-indicator>
+                        <span>Artist</span>
+                      </ui-radio>
+                      <ui-radio
+                        value="album"
+                        class="coss-drawer-menu-radio-item"
+                      >
+                        <ui-radio-indicator></ui-radio-indicator>
+                        <span>Album</span>
+                      </ui-radio>
+                      <ui-radio
+                        value="title"
+                        class="coss-drawer-menu-radio-item"
+                      >
+                        <ui-radio-indicator></ui-radio-indicator>
+                        <span>Title</span>
+                      </ui-radio>
+                    </ui-radio-group>
+                  </coss-drawer-menu-group>
+                  <coss-drawer-menu-separator></coss-drawer-menu-separator>
+                  <ui-checkbox
+                    class="coss-drawer-menu-checkbox-item"
+                    data-variant="switch"
+                  >
+                    <span>Auto save</span>
+                    <ui-checkbox-indicator keep-mounted>
+                      <span></span>
+                    </ui-checkbox-indicator>
+                  </ui-checkbox>
+                  <coss-drawer-menu-separator></coss-drawer-menu-separator>
+                  <ui-drawer>
+                    <ui-drawer-trigger>
+                      <button type="button" class="coss-drawer-menu-trigger">
+                        Add to Playlist
+                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right ms-auto -me-0.5 opacity-80 rtl:rotate-180" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+                      </button>
+                    </ui-drawer-trigger>
+                    <ui-drawer-backdrop hidden></ui-drawer-backdrop>
+                    <ui-drawer-content aria-label="Add to Playlist" hidden>
+                      <ui-scroll-area
+                        class="touch-auto"
+                        data-overscroll-contain
+                        data-scroll-fade
+                      >
+                        <ui-scroll-area-viewport>
+                          <ui-scroll-area-content>
+                            <coss-drawer-panel>
+                              <nav data-slot="drawer-menu">
+                                <coss-drawer-menu-group>
+                                  <coss-drawer-menu-group-label>
+                                    Add to Playlist
+                                  </coss-drawer-menu-group-label>
+                                </coss-drawer-menu-group>
+                                <button
+                                  type="button"
+                                  data-slot="drawer-menu-item"
+                                >
+                                  Jazz
+                                </button>
+                                <ui-drawer>
+                                  <ui-drawer-trigger>
+                                    <button
+                                      type="button"
+                                      class="coss-drawer-menu-trigger"
+                                    >
+                                      Rock
+                                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right ms-auto -me-0.5 opacity-80 rtl:rotate-180" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+                                    </button>
+                                  </ui-drawer-trigger>
+                                  <ui-drawer-backdrop hidden></ui-drawer-backdrop>
+                                  <ui-drawer-content aria-label="Rock" hidden>
+                                    <ui-scroll-area
+                                      class="touch-auto"
+                                      data-overscroll-contain
+                                      data-scroll-fade
+                                    >
+                                      <ui-scroll-area-viewport>
+                                        <ui-scroll-area-content>
+                                          <coss-drawer-panel>
+                                            <nav data-slot="drawer-menu">
+                                              <coss-drawer-menu-group>
+                                                <coss-drawer-menu-group-label>
+                                                  Rock
+                                                </coss-drawer-menu-group-label>
+                                              </coss-drawer-menu-group>
+                                              <button
+                                                type="button"
+                                                data-slot="drawer-menu-item"
+                                              >
+                                                Hard Rock
+                                              </button>
+                                              <button
+                                                type="button"
+                                                data-slot="drawer-menu-item"
+                                              >
+                                                Soft Rock
+                                              </button>
+                                              <button
+                                                type="button"
+                                                data-slot="drawer-menu-item"
+                                              >
+                                                Classic Rock
+                                              </button>
+                                              <coss-drawer-menu-separator></coss-drawer-menu-separator>
+                                              <button
+                                                type="button"
+                                                data-slot="drawer-menu-item"
+                                              >
+                                                Metal
+                                              </button>
+                                              <button
+                                                type="button"
+                                                data-slot="drawer-menu-item"
+                                              >
+                                                Punk
+                                              </button>
+                                              <button
+                                                type="button"
+                                                data-slot="drawer-menu-item"
+                                              >
+                                                Grunge
+                                              </button>
+                                              <button
+                                                type="button"
+                                                data-slot="drawer-menu-item"
+                                              >
+                                                Alternative
+                                              </button>
+                                              <button
+                                                type="button"
+                                                data-slot="drawer-menu-item"
+                                              >
+                                                Indie
+                                              </button>
+                                              <button
+                                                type="button"
+                                                data-slot="drawer-menu-item"
+                                              >
+                                                Electronic
+                                              </button>
+                                            </nav>
+                                          </coss-drawer-panel>
+                                        </ui-scroll-area-content>
+                                      </ui-scroll-area-viewport>
+                                      <ui-scroll-area-scrollbar orientation="vertical">
+                                        <ui-scroll-area-thumb></ui-scroll-area-thumb>
+                                      </ui-scroll-area-scrollbar>
+                                    </ui-scroll-area>
+                                    <coss-drawer-bar></coss-drawer-bar>
+                                  </ui-drawer-content>
+                                </ui-drawer>
+                                <button
+                                  type="button"
+                                  data-slot="drawer-menu-item"
+                                >
+                                  Pop
+                                </button>
+                              </nav>
+                            </coss-drawer-panel>
+                          </ui-scroll-area-content>
+                        </ui-scroll-area-viewport>
+                        <ui-scroll-area-scrollbar orientation="vertical">
+                          <ui-scroll-area-thumb></ui-scroll-area-thumb>
+                        </ui-scroll-area-scrollbar>
+                      </ui-scroll-area>
+                      <coss-drawer-bar></coss-drawer-bar>
+                    </ui-drawer-content>
+                  </ui-drawer>
+                  <coss-drawer-menu-separator></coss-drawer-menu-separator>
+                  <coss-drawer-menu-group>
+                    <coss-drawer-menu-group-label>
+                      Danger zone
+                    </coss-drawer-menu-group-label>
+                    <button
+                      type="button"
+                      data-slot="drawer-menu-item"
+                      data-variant="destructive"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash" aria-hidden="true"><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+                      Delete
+                    </button>
+                  </coss-drawer-menu-group>
+                </nav>
+              </coss-drawer-panel>
+            </ui-scroll-area-content>
+          </ui-scroll-area-viewport>
+          <ui-scroll-area-scrollbar orientation="vertical">
+            <ui-scroll-area-thumb></ui-scroll-area-thumb>
+          </ui-scroll-area-scrollbar>
+        </ui-scroll-area>
+        <coss-drawer-bar></coss-drawer-bar>
+      </ui-drawer-content>
+    </ui-drawer>
+  </div>
+  <div class="max-[800px]:hidden">
+    <ui-menu>
+      <ui-menu-trigger>
+        <ui-button>
+          <button
+            data-variant="outline"
+            data-size="icon"
+            aria-label="Open menu"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-ellipsis" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+          </button>
+        </ui-button>
+      </ui-menu-trigger>
+      <ui-menu-content>
+        <ui-menu-group>
+          <ui-menu-group-label>Actions</ui-menu-group-label>
+          <ui-menu-item value="edit">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg>
+            Edit
+          </ui-menu-item>
+          <ui-menu-item value="duplicate">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+            Duplicate
+          </ui-menu-item>
+          <ui-menu-item value="share">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-share" aria-hidden="true"><path d="M12 2v13"></path><path d="m16 6-4-4-4 4"></path><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path></svg>
+            Share
+          </ui-menu-item>
+        </ui-menu-group>
+        <ui-menu-separator></ui-menu-separator>
+        <ui-menu-checkbox-item value="shuffle">
+          <ui-menu-item-indicator></ui-menu-item-indicator>
+          <span>Shuffle</span>
+        </ui-menu-checkbox-item>
+        <ui-menu-checkbox-item value="repeat">
+          <ui-menu-item-indicator></ui-menu-item-indicator>
+          <span>Repeat</span>
+        </ui-menu-checkbox-item>
+        <ui-menu-checkbox-item value="enhanced-audio" disabled>
+          <ui-menu-item-indicator></ui-menu-item-indicator>
+          <span>Enhanced Audio</span>
+        </ui-menu-checkbox-item>
+        <ui-menu-separator></ui-menu-separator>
+        <ui-menu-group>
+          <ui-menu-group-label>Sort by</ui-menu-group-label>
+          <ui-menu-radio-group default-value="artist">
+            <ui-menu-radio-item value="artist">
+              <ui-menu-item-indicator></ui-menu-item-indicator>
+              <span>Artist</span>
+            </ui-menu-radio-item>
+            <ui-menu-radio-item value="album">
+              <ui-menu-item-indicator></ui-menu-item-indicator>
+              <span>Album</span>
+            </ui-menu-radio-item>
+            <ui-menu-radio-item value="title">
+              <ui-menu-item-indicator></ui-menu-item-indicator>
+              <span>Title</span>
+            </ui-menu-radio-item>
+          </ui-menu-radio-group>
+        </ui-menu-group>
+        <ui-menu-separator></ui-menu-separator>
+        <ui-menu-checkbox-item value="auto-save" data-variant="switch">
+          <span>Auto save</span>
+          <ui-menu-item-indicator keep-mounted>
+            <span></span>
+          </ui-menu-item-indicator>
+        </ui-menu-checkbox-item>
+        <ui-menu-separator></ui-menu-separator>
+        <ui-menu-sub>
+          <ui-menu-sub-trigger>
+            Add to Playlist
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+          </ui-menu-sub-trigger>
+          <ui-menu-sub-content>
+            <ui-menu-item value="jazz">Jazz</ui-menu-item>
+            <ui-menu-sub>
+              <ui-menu-sub-trigger>
+                Rock
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+              </ui-menu-sub-trigger>
+              <ui-menu-sub-content>
+                <ui-menu-item value="hard-rock">Hard Rock</ui-menu-item>
+                <ui-menu-item value="soft-rock">Soft Rock</ui-menu-item>
+                <ui-menu-item value="classic-rock">Classic Rock</ui-menu-item>
+                <ui-menu-separator></ui-menu-separator>
+                <ui-menu-item value="metal">Metal</ui-menu-item>
+                <ui-menu-item value="punk">Punk</ui-menu-item>
+                <ui-menu-item value="grunge">Grunge</ui-menu-item>
+                <ui-menu-item value="alternative">Alternative</ui-menu-item>
+                <ui-menu-item value="indie">Indie</ui-menu-item>
+                <ui-menu-item value="electronic">Electronic</ui-menu-item>
+              </ui-menu-sub-content>
+            </ui-menu-sub>
+            <ui-menu-item value="pop">Pop</ui-menu-item>
+          </ui-menu-sub-content>
+        </ui-menu-sub>
+        <ui-menu-separator></ui-menu-separator>
+        <ui-menu-group>
+          <ui-menu-group-label>Danger zone</ui-menu-group-label>
+          <ui-menu-item value="delete" data-variant="destructive">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash" aria-hidden="true"><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+            Delete
+          </ui-menu-item>
+        </ui-menu-group>
+      </ui-menu-content>
+    </ui-menu>
+  </div>
+</div>

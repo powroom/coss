@@ -1,0 +1,8 @@
+/node_modules/
+/site/node_modules/
+/registry/
+/public/r/
+/registry.json
+/site/_site/
+/site/generated/
+/site/.cloudflare/

@@ -1,0 +1,18 @@
+@reference "../../styles/reference.css";
+
+@layer coss.components {
+  /* A Fieldset rendered as a Field's root takes the Field's layout.
+     ui-field-set gets no data-slot (UI SDK displays it as contents), so
+     it is matched by its tag. */
+  [data-slot="field"] > ui-field-set > fieldset {
+    @apply flex flex-col items-start gap-2;
+  }
+
+  [data-slot="field-legend"] {
+    @apply font-semibold text-foreground;
+  }
+
+  [data-slot="field-group"] {
+    @apply flex flex-col gap-2;
+  }
+}

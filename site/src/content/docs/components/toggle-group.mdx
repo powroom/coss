@@ -1,0 +1,137 @@
+---
+title: Toggle Group
+description: Provides a shared state to a series of toggle buttons.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/toggle
+---
+
+<ComponentPreview name="p-toggle-group-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/toggle-group
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/toggle-group.ts" title="components/ui/coss/toggle-group.ts" />
+
+<ComponentSource src="wc/generated/source/toggle-group.css" title="components/ui/coss/toggle-group.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/toggle-group"
+```
+
+```html
+<ui-toggle-group default-value="bold" aria-label="Text formatting">
+  <ui-toggle value="bold">
+    <button aria-label="Toggle bold">…</button>
+  </ui-toggle>
+</ui-toggle-group>
+```
+
+Each item is a `ui-toggle` with a `value` inside the group. The
+group's value is an array of the pressed values; without `multiple`,
+pressing one unpresses the others. Dividers between items are
+`ui-separator` elements with the `coss-toggle-group-separator` class.
+
+## API Reference
+
+The behaviour comes from UI SDK's [Toggle](https://ui-sdk.dev/docs/web-components/components/toggle). The coss look is set with data attributes on the group.
+
+### ToggleGroup
+
+`ui-toggle-group`, the root element. `valuechange` carries the pressed
+values as detail `{ value, reason, event, source }`.
+
+| Attribute | Values | Default | Description |
+| --------- | ------ | ------- | ----------- |
+| `default-value` | Values joined with commas | | The toggles pressed at first |
+| `multiple` | Boolean attribute | `false` | Several toggles can stay pressed |
+| `data-variant` | `"default" \| "outline"` | `"default"` | The toggles' look, joined into one bordered row |
+| `data-size` | `"sm" \| "default" \| "lg"` | `"default"` | Controls the toggles' size |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | The group's axis; arrow keys follow it |
+| `disabled` | Boolean attribute | `false` | No toggle in the group can be pressed |
+
+The `value` property reads and sets the pressed values as an array.
+
+### ToggleGroupItem
+
+A `ui-toggle` inside the group, with a `value` attribute and one
+native button with its `aria-label`. A `disabled` attribute on the
+toggle keeps just that item from being pressed.
+
+### ToggleGroupSeparator
+
+A `ui-separator` with the `coss-toggle-group-separator` class between
+items. In a vertical group it takes `orientation="horizontal"`.
+
+## Examples
+
+### Small Toggles
+
+<ComponentPreview name="p-toggle-group-2" />
+
+### Large Toggles
+
+<ComponentPreview name="p-toggle-group-3" />
+
+### With Outline Toggles
+
+<ComponentPreview name="p-toggle-group-4" />
+
+### Vertical
+
+<ComponentPreview name="p-toggle-group-5" />
+
+### Disabled
+
+<ComponentPreview name="p-toggle-group-6" />
+
+### With Disabled Toggle
+
+<ComponentPreview name="p-toggle-group-7" />
+
+### Multiple selection
+
+<ComponentPreview name="p-toggle-group-8" />
+
+### With Tooltips
+
+<ComponentPreview name="p-toggle-group-9" />
+
+## Changelog
+
+- [Mar 20, 2026](/docs/changelog#toggle-group), `Toggle` renamed to `ToggleGroupItem`

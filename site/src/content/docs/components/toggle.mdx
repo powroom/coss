@@ -1,0 +1,110 @@
+---
+title: Toggle
+description: A two-state button that can be toggled on or off.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/toggle
+---
+
+<ComponentPreview name="p-toggle-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/toggle
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/toggle.ts" title="components/ui/coss/toggle.ts" />
+
+<ComponentSource src="wc/generated/source/toggle.css" title="components/ui/coss/toggle.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/toggle"
+```
+
+```html
+<ui-toggle>
+  <button>Toggle</button>
+</ui-toggle>
+```
+
+The button reports its state with `aria-pressed`, so an icon-only
+toggle needs an `aria-label`. Listen for `pressedchange` on
+`ui-toggle` to react to presses; its detail is `{ value, reason }`.
+
+## API Reference
+
+The behaviour comes from UI SDK's [Toggle](https://ui-sdk.dev/docs/web-components/components/toggle). The coss look is set with data attributes on the button inside.
+
+### Toggle
+
+`ui-toggle`, wrapping the native button, which gets
+`data-slot="toggle"`.
+
+| Attribute | Values | Default | Description |
+| --------- | ------ | ------- | ----------- |
+| `default-pressed` | Boolean attribute | `false` | Starts pressed |
+| `disabled` | Boolean attribute | `false` | The button cannot be pressed |
+| `data-variant` | On `<button>`: `"default" \| "outline"` | `"default"` | The toggle look |
+| `data-size` | On `<button>`: `"sm" \| "default" \| "lg"` | `"default"` | Controls the toggle size |
+
+The `pressed` property reads the state and setting it commits
+quietly, without `pressedchange`.
+
+## Examples
+
+### Outline
+
+<ComponentPreview name="p-toggle-2" />
+
+### With Icon
+
+<ComponentPreview name="p-toggle-3" />
+
+### Small Size
+
+<ComponentPreview name="p-toggle-4" />
+
+### Large Size
+
+<ComponentPreview name="p-toggle-5" />
+
+### Disabled
+
+<ComponentPreview name="p-toggle-6" />
+
+### Icon Group
+
+<ComponentPreview name="p-toggle-7" />

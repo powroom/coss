@@ -1,0 +1,18 @@
+@reference "../../styles/reference.css";
+
+@layer coss.components {
+  [data-slot="toolbar"] {
+    @apply relative flex gap-2 rounded-xl border bg-card
+      not-dark:bg-clip-padding p-1 text-card-foreground;
+  }
+
+  [data-slot="toolbar-group"] {
+    @apply flex items-center gap-1;
+  }
+
+  [data-slot="toolbar-separator"] {
+    @apply shrink-0 self-stretch bg-border data-[orientation=horizontal]:my-0.5
+      data-[orientation=vertical]:my-1.5 data-[orientation=horizontal]:h-px
+      data-[orientation=horizontal]:w-full data-[orientation=vertical]:w-px;
+  }
+}

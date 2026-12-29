@@ -1,0 +1,109 @@
+---
+title: Collapsible
+description: A collapsible panel controlled by a button trigger.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/collapsible
+---
+
+<ComponentPreview name="p-collapsible-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/collapsible
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/collapsible.ts" title="components/ui/coss/collapsible.ts" />
+
+<ComponentSource src="wc/generated/source/collapsible.css" title="components/ui/coss/collapsible.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/collapsible"
+```
+
+```html
+<ui-collapsible>
+  <ui-collapsible-trigger>
+    <button type="button">Can I access the file in the cloud?</button>
+  </ui-collapsible-trigger>
+  <ui-collapsible-panel hidden>
+    <p>Yes, you can access the file in the cloud.</p>
+  </ui-collapsible-panel>
+</ui-collapsible>
+```
+
+The trigger wraps your own button, which gets `data-open` while the
+panel is open. Style the button with utilities, or wrap it in a
+[`<ui-button>`](/docs/components/button) to use the button look.
+For a chevron that turns when open, add
+`data-open:[&_svg]:rotate-180` to the button.
+
+## Anatomy
+
+```html
+<ui-collapsible>
+  <ui-collapsible-trigger>
+    <button type="button"></button>
+  </ui-collapsible-trigger>
+  <ui-collapsible-panel hidden></ui-collapsible-panel>
+</ui-collapsible>
+```
+
+## API Reference
+
+### Collapsible
+
+The `ui-collapsible` root element.
+
+| Attribute | Values | Default |
+| --------- | ------ | ------- |
+| `default-open` | Boolean attribute | `false` |
+| `open` | Property for control | |
+
+Listen for `openchange` on the root; its detail is `{ open: boolean }`
+and calling `event.preventDefault()` cancels the toggle.
+
+### CollapsibleTrigger
+
+`ui-collapsible-trigger`, wrapping the native button that toggles the
+panel.
+
+### CollapsiblePanel
+
+`ui-collapsible-panel`, the collapsible content panel, with animated
+height transitions. Also exported as `CollapsibleContent` in the
+React API. Start it closed with the `hidden` attribute, unless the
+root has `default-open`.

@@ -1,0 +1,20 @@
+/* For a project with Tailwind CSS: the coss tokens as theme values, so that utilities such as
+   text-muted-foreground, bg-info and dark: work, and the base rules of coss ui. */
+@import "./tokens.css";
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--font-mono);
+  }
+}

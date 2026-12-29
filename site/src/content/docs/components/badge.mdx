@@ -1,0 +1,128 @@
+---
+title: Badge
+description: A badge or a component that looks like a badge.
+---
+
+<ComponentPreview name="p-badge-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/badge
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/badge.ts" title="components/ui/coss/badge.ts" />
+
+<ComponentSource src="wc/generated/source/badge.css" title="components/ui/coss/badge.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/badge"
+```
+
+```html
+<coss-badge>Badge</coss-badge>
+```
+
+## Link
+
+To make a link look like a badge, write the badge styles on a native
+`<a>` with `data-slot="badge"`:
+
+```html
+<a data-slot="badge" href="/pricing">New</a>
+```
+
+## Anatomy
+
+```html
+<coss-badge>Badge</coss-badge>
+```
+
+## API Reference
+
+### Badge
+
+The `coss-badge` element.
+
+| Attribute | Values                                                                                     | Default     |
+| --------- | ------------------------------------------------------------------------------------------ | ----------- |
+| `data-variant` | `"default"`, `"destructive"`, `"error"`, `"info"`, `"outline"`, `"secondary"`, `"success"`, `"warning"` | `"default"` |
+| `data-size` | `"default"`, `"sm"`, `"lg"`                                                                | `"default"` |
+
+Omit `data-variant` and `data-size` for the defaults.
+
+## Examples
+
+### Outline
+
+<ComponentPreview name="p-badge-2" />
+
+### Secondary
+
+<ComponentPreview name="p-badge-3" />
+
+### Destructive
+
+<ComponentPreview name="p-badge-4" />
+
+### Info
+
+<ComponentPreview name="p-badge-5" />
+
+### Success
+
+<ComponentPreview name="p-badge-6" />
+
+### Warning
+
+<ComponentPreview name="p-badge-7" />
+
+### Error
+
+<ComponentPreview name="p-badge-8" />
+
+### Small
+
+<ComponentPreview name="p-badge-9" />
+
+### Large
+
+<ComponentPreview name="p-badge-10" />
+
+### With Icon
+
+<ComponentPreview name="p-badge-11" />
+
+### With Link
+
+<ComponentPreview name="p-badge-12" />
+
+### With Count
+
+<ComponentPreview name="p-badge-13" />

@@ -1,0 +1,50 @@
+<ui-autocomplete>
+  <coss-autocomplete-input-group>
+    <ui-autocomplete-input>
+      <input aria-label="Search items" placeholder="Search items…" />
+    </ui-autocomplete-input>
+    <ui-autocomplete-trigger>
+      <button aria-label="Show options">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevrons-up-down" aria-hidden="true"><path d="m7 15 5 5 5-5"></path><path d="m7 9 5-5 5 5"></path></svg>
+      </button>
+    </ui-autocomplete-trigger>
+    <ui-autocomplete-clear>
+      <button aria-label="Clear">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+      </button>
+    </ui-autocomplete-clear>
+  </coss-autocomplete-input-group>
+  <ui-autocomplete-content hidden>
+    <ui-scroll-area
+      data-overscroll-contain
+      data-scrollbar-gutter
+      data-scroll-fade
+    >
+      <ui-scroll-area-viewport>
+        <ui-scroll-area-content>
+          <ui-autocomplete-list>
+            <ui-autocomplete-item value="apple">Apple</ui-autocomplete-item>
+            <ui-autocomplete-item value="banana">Banana</ui-autocomplete-item>
+            <ui-autocomplete-item value="orange">Orange</ui-autocomplete-item>
+            <ui-autocomplete-item value="grape">Grape</ui-autocomplete-item>
+            <ui-autocomplete-item value="strawberry">
+              Strawberry
+            </ui-autocomplete-item>
+            <ui-autocomplete-item value="mango">Mango</ui-autocomplete-item>
+            <ui-autocomplete-item value="pineapple">
+              Pineapple
+            </ui-autocomplete-item>
+            <ui-autocomplete-item value="kiwi">Kiwi</ui-autocomplete-item>
+            <ui-autocomplete-item value="peach">Peach</ui-autocomplete-item>
+            <ui-autocomplete-item value="pear">Pear</ui-autocomplete-item>
+          </ui-autocomplete-list>
+          <ui-autocomplete-empty>No items found.</ui-autocomplete-empty>
+          <ui-autocomplete-status></ui-autocomplete-status>
+        </ui-scroll-area-content>
+      </ui-scroll-area-viewport>
+      <ui-scroll-area-scrollbar orientation="vertical">
+        <ui-scroll-area-thumb></ui-scroll-area-thumb>
+      </ui-scroll-area-scrollbar>
+    </ui-scroll-area>
+  </ui-autocomplete-content>
+</ui-autocomplete>

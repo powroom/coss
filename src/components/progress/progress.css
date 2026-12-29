@@ -1,0 +1,23 @@
+@reference "../../styles/reference.css";
+
+@layer coss.components {
+  [data-slot="progress"] {
+    @apply flex w-full flex-col gap-2;
+  }
+
+  [data-slot="progress-label"] {
+    @apply font-medium text-sm;
+  }
+
+  [data-slot="progress-track"] {
+    @apply block h-1.5 w-full overflow-hidden rounded-full bg-input;
+  }
+
+  [data-slot="progress-indicator"] {
+    @apply not-data-indeterminate:h-full bg-primary transition-all duration-500;
+  }
+
+  [data-slot="progress-value"] {
+    @apply text-sm tabular-nums;
+  }
+}

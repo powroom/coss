@@ -1,0 +1,84 @@
+---
+title: Kbd
+description: A component for displaying keyboard keys and shortcuts.
+---
+
+<ComponentPreview name="p-kbd-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/kbd
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/kbd.ts" title="components/ui/coss/kbd.ts" />
+
+<ComponentSource src="wc/generated/source/kbd.css" title="components/ui/coss/kbd.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+No element to register. A single key is a native `<kbd>` with the
+`kbd` slot, and a key combination wraps keys in a `kbd-group`:
+
+```html
+<kbd data-slot="kbd">K</kbd>
+
+<kbd data-slot="kbd-group">
+  <kbd data-slot="kbd">⌘</kbd>
+  <kbd data-slot="kbd">K</kbd>
+</kbd>
+```
+
+## Anatomy
+
+```html
+<kbd data-slot="kbd-group">
+  <kbd data-slot="kbd">⌘</kbd>
+  <kbd data-slot="kbd">K</kbd>
+</kbd>
+```
+
+## API Reference
+
+### Kbd
+
+A native `<kbd>` element. Write `data-slot="kbd"` on it.
+
+### KbdGroup
+
+A native `<kbd>` element wrapping key elements. Write
+`data-slot="kbd-group"` on it.
+
+| Attribute | Values               | Default |
+| --------- | -------------------- | ------- |
+| `class`   | Utility classes      |         |
+
+## Examples
+
+### Input Group
+
+<ComponentPreview name="p-input-group-11" className="[&_.preview>*]:w-full [&_.preview>*]:max-w-64" />

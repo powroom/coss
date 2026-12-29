@@ -1,0 +1,107 @@
+---
+title: Checkbox
+description: A control that allows the user to toggle between checked and not checked.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/checkbox
+---
+
+<ComponentPreview name="p-checkbox-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/checkbox
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/checkbox.ts" title="components/ui/coss/checkbox.ts" />
+
+<ComponentSource src="wc/generated/source/checkbox.css" title="components/ui/coss/checkbox.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/checkbox"
+```
+
+```html
+<ui-label>
+  <ui-checkbox>
+    <ui-checkbox-indicator></ui-checkbox-indicator>
+  </ui-checkbox>
+  Accept terms and conditions
+</ui-label>
+```
+
+The indicator draws the check (or the minus while indeterminate) from the checkbox state. Put your own icon inside `<ui-checkbox-indicator>` to replace it.
+
+## API Reference
+
+The behaviour comes from UI SDK's [Checkbox](https://ui-sdk.dev/docs/web-components/components/checkbox).
+
+### `<ui-checkbox>`
+
+| Attribute         | On             | Values                                                   | Default | Description                                          |
+| ----------------- | -------------- | -------------------------------------------------------- | ------- | ---------------------------------------------------- |
+| `checked`         | `<ui-checkbox>` | `boolean`                                                | -       | The checked state, for a controlled checkbox         |
+| `default-checked` | `<ui-checkbox>` | `boolean \| "indeterminate"`                             | -       | The state it starts with                             |
+| `disabled`        | `<ui-checkbox>` | `boolean`                                                | -       | Prevents focus and changes                           |
+| `required`        | `<ui-checkbox>` | `boolean`                                                | -       | Marks the checkbox required                          |
+| `name`            | `<ui-checkbox>` | `string`                                                 | -       | The form field name                                  |
+| `value`           | `<ui-checkbox>` | `string`                                                 | `"on"`  | The value submitted with the form when checked       |
+
+| Event           | On             | Description                                                                                           |
+| --------------- | -------------- | ----------------------------------------------------------------------------------------------------- |
+| `checkedchange` | `<ui-checkbox>` | Fires when the state wants to change. `event.detail` has the `value` and the `reason`; `event.preventDefault()` keeps the current state |
+
+### `<ui-checkbox-indicator>`
+
+Draws the check or minus from the checkbox state. It carries `data-checked`, `data-unchecked` and `data-indeterminate` for styling.
+
+## Examples
+
+### Disabled
+
+<ComponentPreview name="p-checkbox-2" />
+
+### With Description
+
+<ComponentPreview name="p-checkbox-3" />
+
+### Card Style
+
+<ComponentPreview name="p-checkbox-4" />
+
+### Form Integration
+
+<ComponentPreview name="p-checkbox-5" />

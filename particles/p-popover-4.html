@@ -1,0 +1,86 @@
+<div class="flex gap-2">
+  <ui-button>
+    <button data-variant="outline" data-size="xs">Reject</button>
+  </ui-button>
+  <coss-group aria-label="Confirm booking">
+    <ui-button>
+      <button data-size="xs">Confirm all</button>
+    </ui-button>
+    <ui-separator
+      orientation="vertical"
+      class="coss-group-separator bg-primary/72"
+    ></ui-separator>
+    <ui-popover>
+      <ui-popover-trigger>
+        <ui-button>
+          <button
+            data-size="icon-xs"
+            aria-label="Choose occurrences to confirm"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-down" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>
+          </button>
+        </ui-button>
+      </ui-popover-trigger>
+      <ui-popover-content align="end" class="w-84" hidden>
+        <div class="mb-3">
+          <ui-popover-title class="text-sm/(--text-sm--line-height)">
+            Confirm occurrences
+          </ui-popover-title>
+          <ui-popover-description class="text-xs">
+            3 pending for this booking
+          </ui-popover-description>
+        </div>
+        <ui-checkbox-group
+          aria-label="Occurrences to confirm"
+          class="gap-0 self-stretch"
+          default-value="occurrence-1,occurrence-2,occurrence-3"
+        >
+          <ui-label class="flex w-full gap-2 py-1.5">
+            <ui-checkbox value="occurrence-1">
+              <ui-checkbox-indicator></ui-checkbox-indicator>
+            </ui-checkbox>
+            <span class="tabular-nums">9:00 – 9:30am</span>
+            <span class="ms-auto font-normal text-muted-foreground">
+              Wed, Jul 15
+            </span>
+          </ui-label>
+          <ui-label class="flex w-full gap-2 py-1.5">
+            <ui-checkbox value="occurrence-2">
+              <ui-checkbox-indicator></ui-checkbox-indicator>
+            </ui-checkbox>
+            <span class="tabular-nums">10:00 – 10:30am</span>
+            <span class="ms-auto font-normal text-muted-foreground">
+              Wed, Jul 15
+            </span>
+          </ui-label>
+          <ui-label class="flex w-full gap-2 py-1.5">
+            <ui-checkbox value="occurrence-3">
+              <ui-checkbox-indicator></ui-checkbox-indicator>
+            </ui-checkbox>
+            <span class="tabular-nums">11:00 – 11:30am</span>
+            <span class="ms-auto font-normal text-muted-foreground">
+              Wed, Jul 15
+            </span>
+          </ui-label>
+        </ui-checkbox-group>
+        <div class="mt-3 flex justify-end gap-2">
+          <ui-popover-close>
+            <ui-button>
+              <button data-variant="ghost" data-size="xs">
+                Reject selected
+              </button>
+            </ui-button>
+          </ui-popover-close>
+          <ui-popover-close>
+            <ui-button>
+              <button data-size="xs">
+                Confirm selected
+                <span class="text-primary-foreground/64 text-xs">3</span>
+              </button>
+            </ui-button>
+          </ui-popover-close>
+        </div>
+      </ui-popover-content>
+    </ui-popover>
+  </coss-group>
+</div>

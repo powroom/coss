@@ -1,0 +1,260 @@
+/* Names Tailwind's layers too: a project's Tailwind stylesheet may load after this file, and its
+   preflight must not end up above the components. */
+@layer ui-sdk, theme, base, coss.theme, coss.base, coss.components, components, utilities;
+
+@import "tailwindcss/theme.css" layer(coss.theme) theme(static);
+@import "./tokens.css" theme(static);
+@tailwind utilities source(none);
+
+@layer coss.theme {
+  :root,
+  :host {
+    --radius-sm: calc(var(--radius) - 4px);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-lg: var(--radius);
+    --radius-xl: calc(var(--radius) + 4px);
+    --font-heading: var(--font-sans);
+    --coss-icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.252 12.7 10.2 18.63 18.748 5.37'/%3E%3C/svg%3E");
+    --coss-icon-chevron-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    --coss-icon-chevron-up: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m18 15-6-6-6 6'/%3E%3C/svg%3E");
+    --coss-icon-chevron-right: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m9 18 6-6-6-6'/%3E%3C/svg%3E");
+    --coss-icon-chevron-left: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m15 18-6-6 6-6'/%3E%3C/svg%3E");
+    --coss-icon-chevrons-up-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 15 5 5 5-5'/%3E%3Cpath d='m7 9 5-5 5 5'/%3E%3C/svg%3E");
+    --coss-icon-x: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 6 6 18'/%3E%3Cpath d='m6 6 12 12'/%3E%3C/svg%3E");
+    --coss-icon-minus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
+    --coss-icon-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='M12 5v14'/%3E%3C/svg%3E");
+    --accent: --alpha(var(--color-black) / 4%);
+    --accent-foreground: var(--color-neutral-800);
+    --background: var(--color-white);
+    --border: --alpha(var(--color-black) / 8%);
+    --card: var(--color-white);
+    --card-foreground: var(--color-neutral-800);
+    --destructive: var(--color-red-500);
+    --destructive-foreground: var(--color-red-700);
+    --foreground: var(--color-neutral-800);
+    --info: var(--color-blue-500);
+    --info-foreground: var(--color-blue-700);
+    --input: --alpha(var(--color-black) / 10%);
+    --muted: --alpha(var(--color-black) / 4%);
+    --muted-foreground: color-mix(
+      in srgb,
+      var(--color-neutral-500) 90%,
+      var(--color-black)
+    );
+    --popover: var(--color-white);
+    --popover-foreground: var(--color-neutral-800);
+    --primary: var(--color-neutral-800);
+    --primary-foreground: var(--color-neutral-50);
+    --ring: var(--color-neutral-400);
+    --secondary: --alpha(var(--color-black) / 4%);
+    --secondary-foreground: var(--color-neutral-800);
+    --success: var(--color-emerald-500);
+    --success-foreground: var(--color-emerald-700);
+    --warning: var(--color-amber-500);
+    --warning-foreground: var(--color-amber-700);
+    --chart-1: var(--color-orange-600);
+    --chart-2: var(--color-teal-600);
+    --chart-3: var(--color-cyan-900);
+    --chart-4: var(--color-amber-400);
+    --chart-5: var(--color-amber-500);
+    --code: var(--color-neutral-100);
+    --code-foreground: var(--color-neutral-800);
+    --code-highlight: var(--color-neutral-200);
+    --radius: 0.625rem;
+    --sidebar: var(--color-neutral-50);
+    --sidebar-accent: --alpha(var(--color-black) / 4%);
+    --sidebar-accent-foreground: var(--color-neutral-800);
+    --sidebar-border: --alpha(var(--color-black) / 6%);
+    --sidebar-foreground: color-mix(
+      in srgb,
+      var(--color-neutral-800) 64%,
+      var(--sidebar)
+    );
+    --sidebar-primary: var(--color-neutral-800);
+    --sidebar-primary-foreground: var(--color-neutral-50);
+    --sidebar-ring: var(--color-neutral-400);
+  }
+
+  .dark {
+    --accent: --alpha(var(--color-white) / 4%);
+    --accent-foreground: var(--color-neutral-100);
+    --background: color-mix(
+      in srgb,
+      var(--color-neutral-950) 96%,
+      var(--color-white)
+    );
+    --border: --alpha(var(--color-white) / 6%);
+    --card: color-mix(in srgb, var(--background) 98%, var(--color-white));
+    --card-foreground: var(--color-neutral-100);
+    --destructive: color-mix(
+      in srgb,
+      var(--color-red-500) 90%,
+      var(--color-white)
+    );
+    --destructive-foreground: var(--color-red-400);
+    --foreground: var(--color-neutral-100);
+    --info: var(--color-blue-500);
+    --info-foreground: var(--color-blue-400);
+    --input: --alpha(var(--color-white) / 8%);
+    --muted: --alpha(var(--color-white) / 4%);
+    --muted-foreground: color-mix(
+      in srgb,
+      var(--color-neutral-500) 90%,
+      var(--color-white)
+    );
+    --code: var(--color-neutral-900);
+    --code-foreground: var(--color-neutral-200);
+    --code-highlight: var(--color-neutral-800);
+    --popover: color-mix(in srgb, var(--background) 96%, var(--color-white));
+    --popover-foreground: var(--color-neutral-100);
+    --primary: var(--color-neutral-100);
+    --primary-foreground: var(--color-neutral-800);
+    --ring: var(--color-neutral-500);
+    --secondary: --alpha(var(--color-white) / 4%);
+    --secondary-foreground: var(--color-neutral-100);
+    --success: var(--color-emerald-500);
+    --success-foreground: var(--color-emerald-400);
+    --warning: var(--color-amber-500);
+    --warning-foreground: var(--color-amber-400);
+    --chart-1: var(--color-blue-700);
+    --chart-2: var(--color-emerald-500);
+    --chart-3: var(--color-amber-500);
+    --chart-4: var(--color-purple-500);
+    --chart-5: var(--color-rose-500);
+    --sidebar: color-mix(
+      in srgb,
+      var(--color-neutral-950) 97%,
+      var(--color-white)
+    );
+    --sidebar-accent: --alpha(var(--color-white) / 4%);
+    --sidebar-accent-foreground: var(--color-neutral-100);
+    --sidebar-border: --alpha(var(--color-white) / 5%);
+    --sidebar-foreground: color-mix(
+      in srgb,
+      var(--color-neutral-100) 64%,
+      var(--sidebar)
+    );
+    --sidebar-primary: var(--color-neutral-100);
+    --sidebar-primary-foreground: var(--color-neutral-800);
+    --sidebar-ring: var(--color-neutral-400);
+  }
+}
+
+@layer coss.base {
+  /* Tailwind's preflight for the components and what they hold, as a project without Tailwind has
+     none. ui-input and ui-textarea have a box but no data-slot. */
+  :where(
+    [data-slot],
+    [data-slot] *,
+    [class*="coss-"],
+    [class*="coss-"] *,
+    ui-input,
+    ui-textarea
+  ) {
+    &,
+    &::before,
+    &::after,
+    &::file-selector-button {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      border: 0 solid;
+      @apply border-border outline-ring/50;
+    }
+
+    &:is(hr) {
+      height: 0;
+      color: inherit;
+      border-top-width: 1px;
+    }
+
+    &:is(h1, h2, h3, h4, h5, h6) {
+      font-size: inherit;
+      font-weight: inherit;
+    }
+
+    &:is(a) {
+      color: inherit;
+      text-decoration: inherit;
+    }
+
+    &:is(b, strong) {
+      font-weight: bolder;
+    }
+
+    &:is(code, kbd, samp, pre) {
+      font-family: var(--font-mono);
+      font-size: 1em;
+    }
+
+    &:is(small) {
+      font-size: 80%;
+    }
+
+    &:is(table) {
+      text-indent: 0;
+      border-color: inherit;
+      border-collapse: collapse;
+    }
+
+    &:is(ol, ul, menu) {
+      list-style: none;
+    }
+
+    &:is(img, svg, video, canvas, audio, iframe, embed, object) {
+      display: block;
+      vertical-align: middle;
+    }
+
+    &:is(img, video) {
+      max-width: 100%;
+      height: auto;
+    }
+
+    &:is(button, input, select, optgroup, textarea),
+    &::file-selector-button {
+      font: inherit;
+      font-feature-settings: inherit;
+      font-variation-settings: inherit;
+      letter-spacing: inherit;
+      color: inherit;
+      background-color: transparent;
+      border-radius: 0;
+      opacity: 1;
+    }
+
+    &:is(button, input:where([type="button"], [type="reset"], [type="submit"])),
+    &::file-selector-button {
+      appearance: button;
+    }
+
+    &:is(textarea) {
+      resize: vertical;
+    }
+
+    &::placeholder {
+      opacity: 1;
+
+      /* Safari before 17 crashes on currentcolor in color-mix(). */
+      @supports (not (-webkit-appearance: -apple-pay-button)) or
+        (contain-intrinsic-size: 1px) {
+        color: color-mix(in oklab, currentcolor 50%, transparent);
+      }
+    }
+
+    &:-moz-ui-invalid {
+      box-shadow: none;
+    }
+
+    &[hidden]:where(:not([hidden="until-found"])) {
+      display: none !important;
+    }
+  }
+
+  /* coss renders a popup in <body>. UI SDK shows it from where it's written, so it drops what a
+     label, a table cell or an input's addon sets for its own text. */
+  :where([data-slot][popover]) {
+    @apply cursor-auto select-text whitespace-normal text-start font-normal
+      tracking-normal normal-case not-italic;
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "prerender": [
+    {
+      "where": {
+        "and": [
+          { "href_matches": "/*" },
+          { "not": { "selector_matches": "[target=_blank], [href^='#']" } }
+        ]
+      },
+      "eagerness": "moderate"
+    }
+  ]
+}

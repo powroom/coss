@@ -1,0 +1,39 @@
+---
+layout: base.njk
+entryScript: docs
+---
+<main class="flex flex-1 flex-col">
+  <div
+    class="group/sidebar-wrapper container flex min-h-min w-full flex-1 items-start px-0
+      has-data-[variant=inset]:bg-sidebar
+      [--sidebar-width:220px] [--top-spacing:0]
+      lg:grid lg:grid-cols-[var(--sidebar-width)_minmax(0,1fr)]
+      lg:[--sidebar-width:240px] lg:[--top-spacing:calc(var(--spacing)*4)]"
+    data-slot="sidebar-wrapper"
+    style="--sidebar-width: 16rem; --sidebar-width-icon: 3rem"
+  >
+    {% docsSidebar canonicalPath %}
+    <script>
+      {% include "sidebar-scroll.js" %}
+      {% include "scroll-fade.js" %}
+    </script>
+
+    <div class="h-full w-full">
+      <div class="relative flex items-stretch xl:w-full" data-slot="docs">
+        {% docsArticle docPage, content %}
+
+        <div class="absolute inset-y-0 right-0 z-30 hidden w-72 xl:block">
+          <div
+            class="sticky top-(--header-height) flex h-[calc(100svh-var(--header-height))]
+              flex-col overflow-hidden overscroll-none"
+          >
+            {% docsTocAside docPage.toc %}
+          </div>
+        </div>
+        <script>
+          {% include "scroll-fade.js" %}
+        </script>
+      </div>
+    </div>
+  </div>
+</main>

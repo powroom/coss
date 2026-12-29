@@ -1,0 +1,35 @@
+/* Tailwind's preflight for the docs preview shadow roots, compiled by
+   generate-data.mjs and prepended to the preview asset. Previews on
+   coss.com run in a page with preflight; shadow trees do not inherit the
+   document preflight, so the preview environment supplies its own here.
+   The library CSS stays preflight-free. The layer order is declared in
+   full first, so base loses to coss.components and utilities. */
+@layer ui-sdk, theme, base, coss.theme, coss.base, coss.components, properties, components, utilities;
+
+/* Fonts: the page stylesheet puts the site stacks on the preview
+   host element ([data-wc-preview] in globals.css), which beats the
+   coss.theme :host values from inside the shadow tree, so
+   preflight's var(--default-*) resolution lands on the site fonts.
+   UI SDK's kernel display defaults (the sheet it otherwise adopts
+   at upgrade, e.g. table-cell calendar cells) are captured at build
+   time by generate-data.mjs and prepended after this preflight, so
+   prebound previews paint with final layout before upgrade. */
+
+@reference "../../src/styles/reference.css";
+@import "tailwindcss/preflight.css" layer(base);
+@import "./prebound.css";
+
+/* The base rules coss adds to preflight on coss.com, which @coss/style gives
+   every project that uses coss. */
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  code,
+  kbd,
+  samp,
+  pre {
+    font-family: var(--font-mono);
+  }
+}

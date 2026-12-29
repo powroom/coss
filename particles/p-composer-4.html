@@ -1,0 +1,49 @@
+<div class="flex w-full max-w-xl flex-col gap-3">
+  <coss-composer>
+    <form data-slot="composer" data-layout="stacked">
+      <ui-scroll-area data-overscroll-contain data-scroll-fade>
+        <ui-scroll-area-viewport>
+          <ui-scroll-area-content>
+            <textarea
+              data-slot="composer-input"
+              aria-label="Plain message"
+              placeholder="Write a message…"
+            ></textarea>
+          </ui-scroll-area-content>
+        </ui-scroll-area-viewport>
+        <ui-scroll-area-scrollbar orientation="vertical">
+          <ui-scroll-area-thumb></ui-scroll-area-thumb>
+        </ui-scroll-area-scrollbar>
+      </ui-scroll-area>
+      <coss-composer-actions>
+        <coss-composer-action-group>
+          <ui-button>
+            <button
+              data-variant="ghost"
+              data-size="icon"
+              type="button"
+              aria-label="Attach a file"
+              data-notice-button
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-paperclip" aria-hidden="true"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"></path></svg>
+            </button>
+          </ui-button>
+        </coss-composer-action-group>
+        <coss-composer-action-group data-align="end">
+          <coss-composer-submit>
+            <ui-button disabled>
+              <button data-size="icon" aria-label="Send message">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg>
+              </button>
+            </ui-button>
+          </coss-composer-submit>
+        </coss-composer-action-group>
+      </coss-composer-actions>
+    </form>
+  </coss-composer>
+  <p
+    class="min-h-5 text-muted-foreground text-sm"
+    role="status"
+    data-notice
+  ></p>
+</div>

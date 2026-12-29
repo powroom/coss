@@ -1,0 +1,59 @@
+<ui-select default-value="completed">
+  <ui-select-trigger>
+    <button aria-label="Select status">
+      <ui-select-value>
+        <span class="flex items-center gap-2">
+          <span
+            aria-hidden="true"
+            class="size-2 rounded-full bg-emerald-500"
+          ></span>
+          <span class="truncate">Completed</span>
+        </span>
+      </ui-select-value>
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevrons-up-down" aria-hidden="true"><path d="m7 15 5 5 5-5"></path><path d="m7 9 5-5 5 5"></path></svg>
+    </button>
+  </ui-select-trigger>
+  <ui-select-content>
+    <ui-select-item value="completed" label="Completed">
+      <ui-select-item-indicator></ui-select-item-indicator>
+      <ui-select-item-icon>
+        <span
+          aria-hidden="true"
+          class="size-2 rounded-full bg-emerald-500"
+        ></span>
+      </ui-select-item-icon>
+      <ui-select-item-text>Completed</ui-select-item-text>
+    </ui-select-item>
+    <ui-select-item value="in-progress" label="In Progress">
+      <ui-select-item-indicator></ui-select-item-indicator>
+      <ui-select-item-icon>
+        <span aria-hidden="true" class="size-2 rounded-full bg-blue-500"></span>
+      </ui-select-item-icon>
+      <ui-select-item-text>In Progress</ui-select-item-text>
+    </ui-select-item>
+    <ui-select-item value="pending" label="Pending">
+      <ui-select-item-indicator></ui-select-item-indicator>
+      <ui-select-item-icon>
+        <span
+          aria-hidden="true"
+          class="size-2 rounded-full bg-amber-500"
+        ></span>
+      </ui-select-item-icon>
+      <ui-select-item-text>Pending</ui-select-item-text>
+    </ui-select-item>
+    <ui-select-item value="cancelled" label="Cancelled">
+      <ui-select-item-indicator></ui-select-item-indicator>
+      <ui-select-item-icon>
+        <span aria-hidden="true" class="size-2 rounded-full bg-gray-500"></span>
+      </ui-select-item-icon>
+      <ui-select-item-text>Cancelled</ui-select-item-text>
+    </ui-select-item>
+    <ui-select-item value="failed" label="Failed">
+      <ui-select-item-indicator></ui-select-item-indicator>
+      <ui-select-item-icon>
+        <span aria-hidden="true" class="size-2 rounded-full bg-red-500"></span>
+      </ui-select-item-icon>
+      <ui-select-item-text>Failed</ui-select-item-text>
+    </ui-select-item>
+  </ui-select-content>
+</ui-select>

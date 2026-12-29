@@ -1,0 +1,156 @@
+---
+title: Input Group
+description: A flexible component for grouping inputs with addons, buttons, and other elements.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/input
+---
+
+<ComponentPreview name="p-input-group-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/input-group
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/input-group.ts" title="components/ui/coss/input-group.ts" />
+
+<ComponentSource src="wc/generated/source/input-group.css" title="components/ui/coss/input-group.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/input-group"
+```
+
+```html
+<ui-input-group>
+  <ui-input>
+    <input placeholder="Email" type="email" />
+  </ui-input>
+  <coss-input-group-addon data-align="inline-end">
+    <!-- icon -->
+  </coss-input-group-addon>
+</ui-input-group>
+```
+
+Place text or buttons around an input with addons. Pressing an addon's text focuses the input. For a multi-line field, put a `<ui-textarea>` in the group instead of `<ui-input>`.
+
+For proper focus navigation, place each addon after the input in the DOM order.
+
+## API Reference
+
+The behaviour comes from UI SDK's [Input](https://ui-sdk.dev/docs/web-components/components/input), which documents `<ui-input-group>` and its clear button. The coss look is set with data attributes on the elements below.
+
+### `<ui-input-group>`
+
+The group that wraps the input and its addons. The input inside carries its own `data-size` (see [Input](/docs/components/input)).
+
+### `<coss-input-group-addon>`
+
+A container for icons, text, buttons and other elements around the input. It can also be written as a plain element with `data-slot="input-group-addon"`.
+
+| Attribute    | On                          | Values                                                      | Default           | Description                                                                                            |
+| ------------ | --------------------------- | ----------------------------------------------------------- | ----------------- | ------------------------------------------------------------------------------------------------------ |
+| `data-align` | `<coss-input-group-addon>`  | `"inline-start" \| "inline-end" \| "block-start" \| "block-end"` | `"inline-start"` | Where the addon sits. Use the inline alignments for inputs, and the block alignments for textareas |
+
+### `<coss-input-group-text>`
+
+Text inside an addon, styled with muted foreground color. It can also be written as a plain element with `data-slot="input-group-text"`.
+
+## Examples
+
+### With End Icon
+
+<ComponentPreview name="p-input-group-2" />
+
+### With Start Text
+
+<ComponentPreview name="p-input-group-3" />
+
+### With End Text
+
+<ComponentPreview name="p-input-group-4" />
+
+### With Start and End Text
+
+<ComponentPreview name="p-input-group-5" />
+
+### With Tooltip
+
+<ComponentPreview name="p-input-group-7" />
+
+### With Icon Button
+
+<ComponentPreview name="p-input-group-8" />
+
+### With Button
+
+<ComponentPreview name="p-input-group-9" />
+
+### With Badge
+
+<ComponentPreview name="p-input-group-10" />
+
+### With Keyboard Shortcut
+
+<ComponentPreview name="p-input-group-11" />
+
+### With Inner Label
+
+<ComponentPreview name="p-input-group-12" />
+
+### Small Size
+
+<ComponentPreview name="p-input-group-13" />
+
+### Large Size
+
+<ComponentPreview name="p-input-group-14" />
+
+### Disabled
+
+<ComponentPreview name="p-input-group-15" />
+
+### Loading
+
+<ComponentPreview name="p-input-group-16" />
+
+### With Number Field
+
+<ComponentPreview name="p-input-group-6" />
+
+### With Textarea
+
+<ComponentPreview name="p-input-group-17" />

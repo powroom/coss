@@ -1,0 +1,35 @@
+<ui-menu>
+  <ui-menu-trigger>
+    <ui-button>
+      <button data-variant="outline">Open menu</button>
+    </ui-button>
+  </ui-menu-trigger>
+  <ui-menu-content align="start">
+    <ui-menu-item value="open-dialog">Open dialog</ui-menu-item>
+  </ui-menu-content>
+</ui-menu>
+<ui-dialog>
+  <ui-dialog-backdrop hidden></ui-dialog-backdrop>
+  <ui-dialog-viewport hidden>
+    <ui-dialog-content hidden>
+      <coss-dialog-header>
+        <ui-dialog-title>Settings</ui-dialog-title>
+        <ui-dialog-description>Change your preferences</ui-dialog-description>
+      </coss-dialog-header>
+      <coss-dialog-footer>
+        <ui-dialog-close>
+          <ui-button>
+            <button data-variant="ghost">Close</button>
+          </ui-button>
+        </ui-dialog-close>
+      </coss-dialog-footer>
+      <ui-dialog-close>
+        <ui-button>
+          <button data-variant="ghost" data-size="icon" aria-label="Close">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+          </button>
+        </ui-button>
+      </ui-dialog-close>
+    </ui-dialog-content>
+  </ui-dialog-viewport>
+</ui-dialog>

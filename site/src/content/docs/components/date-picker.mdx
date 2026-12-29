@@ -1,0 +1,145 @@
+---
+title: Date Picker
+description: A date picker component built with Calendar and Popover.
+---
+
+<ComponentPreview name="p-date-picker-1" />
+
+## About
+
+The Date Picker is built using a composition of the `<Calendar>` and `<Popover>` components. In Web Components it is the same composition with elements: `ui-popover` around a button trigger and a `ui-calendar`. There is no date-picker element of its own.
+
+## Installation
+
+The Date Picker is a composition pattern, not a standalone component. Install the required components:
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/calendar @coss-wc/popover @coss-wc/button
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [Calendar](/docs/components/calendar), [Popover](/docs/components/popover), and [Button](/docs/components/button) components to your project.</Step>
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/popover"
+import "@/components/ui/coss/calendar"
+import "@/components/ui/coss/button"
+```
+
+```html
+<ui-popover>
+  <ui-popover-trigger>
+    <ui-button>
+      <button class="w-full justify-start" data-variant="outline">
+        <svg>…</svg>
+        <span>Pick a date</span>
+      </button>
+    </ui-button>
+  </ui-popover-trigger>
+  <ui-popover-content hidden>
+    <ui-calendar mode="single">
+      <!-- calendar parts: previous, heading, next, grid -->
+    </ui-calendar>
+  </ui-popover-content>
+</ui-popover>
+```
+
+The calendar's `valuechange` event carries the selected ISO date.
+Keep the label in sync in a listener, and turn the calendar to the
+chosen date's month each time the popover opens:
+
+```ts
+import { formatDate, todayDate } from "@ui-sdk/core/date"
+
+const popover = document.querySelector("ui-popover")
+const calendar = document.querySelector("ui-calendar")
+const label = document.querySelector("ui-popover-trigger span")
+
+calendar.addEventListener("valuechange", (event) => {
+  const { value } = event.detail
+  label.textContent = value
+    ? formatDate(value, "en-US", { dateStyle: "long" })
+    : "Pick a date"
+})
+popover.addEventListener("openchange", (event) => {
+  if (event.detail.value) {
+    calendar.month = (calendar.value ?? todayDate()).slice(0, 7)
+  }
+})
+```
+
+For a range, set `mode="range"` on the calendar; `valuechange` then
+fires with `[start, end]` once both ends are picked, and
+`anchorchange` reports the start while picking.
+
+## Anatomy
+
+```html
+<ui-popover>
+  <ui-popover-trigger>
+    <ui-button>
+      <button data-variant="outline"></button>
+    </ui-button>
+  </ui-popover-trigger>
+  <ui-popover-content hidden>
+    <ui-calendar></ui-calendar>
+  </ui-popover-content>
+</ui-popover>
+```
+
+## Examples
+
+### Date Range Picker
+
+<ComponentPreview name="p-date-picker-2" />
+
+### With Dropdown Navigation
+
+Use month/year dropdowns inside the calendar (`min` bounds the
+years, and the script sets `max` to the end of this month) for date of
+birth or historical date selection:
+
+<ComponentPreview name="p-date-picker-3" />
+
+### With Presets
+
+<ComponentPreview name="p-date-picker-4" />
+
+### With Input
+
+<ComponentPreview name="p-date-picker-5" />
+
+### Close on Select
+
+Control the popover state to close it when a date is selected: set
+the popover element's `open` property to `false` in the calendar's
+`valuechange` listener.
+
+<ComponentPreview name="p-date-picker-6" />

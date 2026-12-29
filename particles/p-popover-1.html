@@ -1,0 +1,31 @@
+<ui-popover>
+  <ui-popover-trigger>
+    <ui-button>
+      <button data-variant="outline">Open Popover</button>
+    </ui-button>
+  </ui-popover-trigger>
+  <ui-popover-content class="w-80" hidden>
+    <div class="mb-4">
+      <ui-popover-title class="text-base/(--text-base--line-height)">
+        Send us feedback
+      </ui-popover-title>
+      <ui-popover-description>
+        Let us know how we can improve.
+      </ui-popover-description>
+    </div>
+    <form class="flex w-full flex-col gap-4" data-slot="form">
+      <ui-field>
+        <ui-textarea>
+          <textarea
+            aria-label="Send feedback"
+            id="feedback"
+            placeholder="How can we improve?"
+          ></textarea>
+        </ui-textarea>
+      </ui-field>
+      <ui-button>
+        <button type="submit">Send feedback</button>
+      </ui-button>
+    </form>
+  </ui-popover-content>
+</ui-popover>

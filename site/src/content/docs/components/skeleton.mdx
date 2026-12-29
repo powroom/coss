@@ -1,0 +1,75 @@
+---
+title: Skeleton
+description: A loading state skeleton for your components.
+---
+
+<ComponentPreview name="p-skeleton-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/skeleton
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/skeleton.ts" title="components/ui/coss/skeleton.ts" />
+
+<ComponentSource src="wc/generated/source/skeleton.css" title="components/ui/coss/skeleton.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/skeleton"
+```
+
+```html
+<coss-skeleton class="size-10 rounded-full"></coss-skeleton>
+```
+
+Apply sizing and shape with utility classes on the element.
+
+## Anatomy
+
+```html
+<coss-skeleton></coss-skeleton>
+```
+
+## API Reference
+
+### Skeleton
+
+The `coss-skeleton` element, with `data-slot="skeleton"`. An animated
+loading block; size and shape come from utility classes.
+
+| Attribute | Values          | Default |
+| --------- | --------------- | ------- |
+| `class`   | Utility classes |         |
+
+## Examples
+
+### Skeleton Only
+
+<ComponentPreview name="p-skeleton-2" />

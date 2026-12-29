@@ -1,0 +1,106 @@
+<coss-frame class="w-full">
+  <coss-table-container data-variant="card">
+    <table data-slot="table">
+      <thead data-slot="table-header">
+        <tr data-slot="table-row">
+          <th data-slot="table-head">Project</th>
+          <th data-slot="table-head">Status</th>
+          <th data-slot="table-head">Team</th>
+          <th class="text-right" data-slot="table-head">Budget</th>
+        </tr>
+      </thead>
+      <tbody data-slot="table-body">
+        <tr data-slot="table-row">
+          <td class="font-medium" data-slot="table-cell">Website Redesign</td>
+          <td data-slot="table-cell">
+            <coss-badge data-variant="outline">
+              <span
+                aria-hidden="true"
+                class="size-1.5 rounded-full bg-emerald-500"
+              ></span>
+              Paid
+            </coss-badge>
+          </td>
+          <td data-slot="table-cell">Frontend Team</td>
+          <td class="text-right" data-slot="table-cell">$12,500</td>
+        </tr>
+        <tr data-slot="table-row">
+          <td class="font-medium" data-slot="table-cell">Mobile App</td>
+          <td data-slot="table-cell">
+            <coss-badge data-variant="outline">
+              <span
+                aria-hidden="true"
+                class="size-1.5 rounded-full bg-muted-foreground/64"
+              ></span>
+              Unpaid
+            </coss-badge>
+          </td>
+          <td data-slot="table-cell">Mobile Team</td>
+          <td class="text-right" data-slot="table-cell">$8,750</td>
+        </tr>
+        <tr data-slot="table-row">
+          <td class="font-medium" data-slot="table-cell">API Integration</td>
+          <td data-slot="table-cell">
+            <coss-badge data-variant="outline">
+              <span
+                aria-hidden="true"
+                class="size-1.5 rounded-full bg-amber-500"
+              ></span>
+              Pending
+            </coss-badge>
+          </td>
+          <td data-slot="table-cell">Backend Team</td>
+          <td class="text-right" data-slot="table-cell">$5,200</td>
+        </tr>
+        <tr data-slot="table-row">
+          <td class="font-medium" data-slot="table-cell">Database Migration</td>
+          <td data-slot="table-cell">
+            <coss-badge data-variant="outline">
+              <span
+                aria-hidden="true"
+                class="size-1.5 rounded-full bg-emerald-500"
+              ></span>
+              Paid
+            </coss-badge>
+          </td>
+          <td data-slot="table-cell">DevOps Team</td>
+          <td class="text-right" data-slot="table-cell">$3,800</td>
+        </tr>
+        <tr data-slot="table-row">
+          <td class="font-medium" data-slot="table-cell">User Dashboard</td>
+          <td data-slot="table-cell">
+            <coss-badge data-variant="outline">
+              <span
+                aria-hidden="true"
+                class="size-1.5 rounded-full bg-emerald-500"
+              ></span>
+              Paid
+            </coss-badge>
+          </td>
+          <td data-slot="table-cell">UX Team</td>
+          <td class="text-right" data-slot="table-cell">$7,200</td>
+        </tr>
+        <tr data-slot="table-row">
+          <td class="font-medium" data-slot="table-cell">Security Audit</td>
+          <td data-slot="table-cell">
+            <coss-badge data-variant="outline">
+              <span
+                aria-hidden="true"
+                class="size-1.5 rounded-full bg-red-500"
+              ></span>
+              Failed
+            </coss-badge>
+          </td>
+          <td data-slot="table-cell">Security Team</td>
+          <td class="text-right" data-slot="table-cell">$2,100</td>
+        </tr>
+      </tbody>
+      <tfoot data-slot="table-footer">
+        <tr data-slot="table-row">
+          <td colspan="3" data-slot="table-cell">Total Budget</td>
+          <td class="text-right" data-slot="table-cell">$39,550</td>
+        </tr>
+      </tfoot>
+    </table>
+  </coss-table-container>
+</coss-frame>

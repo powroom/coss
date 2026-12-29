@@ -1,0 +1,193 @@
+---
+title: Button
+description: A button or a component that looks like a button.
+---
+
+<ComponentPreview name="p-button-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/button
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/button.ts" title="components/ui/coss/button.ts" />
+
+<ComponentSource src="wc/generated/source/button.css" title="components/ui/coss/button.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/button"
+```
+
+```html
+<ui-button>
+  <button>Button</button>
+</ui-button>
+```
+
+## Link
+
+Wrap an `<a>` to make a link that looks like a button. It keeps its `href` and link semantics.
+
+```html
+<ui-button>
+  <a href="/login">Login</a>
+</ui-button>
+```
+
+## API Reference
+
+The behaviour comes from UI SDK's [Button](https://ui-sdk.dev/docs/web-components/components/button). The coss look is set with data attributes on the native element inside it.
+
+### Attributes
+
+| Attribute      | On                    | Values                                                                                                         | Default     | Description                                          |
+| -------------- | --------------------- | -------------------------------------------------------------------------------------------------------------- | ----------- | ---------------------------------------------------- |
+| `data-variant` | `<button>`, `<a>`     | `"default" \| "destructive" \| "destructive-outline" \| "ghost" \| "link" \| "outline" \| "secondary"`      | `"default"` | Controls the button styling                          |
+| `data-size`    | `<button>`, `<a>`     | `"default" \| "icon" \| "icon-lg" \| "icon-sm" \| "icon-xl" \| "icon-xs" \| "lg" \| "sm" \| "xl" \| "xs"` | `"default"` | Controls the button size                             |
+| `disabled`     | `<ui-button>`         | `boolean`                                                                                                      | -           | Prevents presses and removes the button from the tab order |
+| `pending-announcement` | `<ui-button>` | `string`                                                                                                     | `"Loading"` | What screen readers hear once the button has been pending for a second |
+
+### Pending
+
+Pass a Promise to `event.detail.waitUntil()` in an `action` listener to keep the button pending until it settles. While it waits, the button:
+
+- Gets `data-pending`, which hides its content visually and keeps its width
+- Shows the content marked `data-show="pending"`, such as a spinner
+- Ignores further presses
+
+```ts
+button.addEventListener("action", (event) => {
+  event.detail.waitUntil(save())
+})
+```
+
+### Inside another part
+
+A button that opens or closes something, like a dialog or a menu, goes inside that component's trigger or close part:
+
+```html
+<ui-dialog-trigger>
+  <ui-button>
+    <button data-variant="outline">Edit profile</button>
+  </ui-button>
+</ui-dialog-trigger>
+```
+
+A combobox trigger, a toast's action and a page link take the native element directly. Give it the `coss-button` class for the same look:
+
+```html
+<ui-combobox-trigger>
+  <button class="coss-button" data-variant="outline">Select country</button>
+</ui-combobox-trigger>
+```
+
+## Examples
+
+### Default
+
+<ComponentPreview name="p-button-1" />
+
+### Outline
+
+<ComponentPreview name="p-button-2" />
+
+### Secondary
+
+<ComponentPreview name="p-button-3" />
+
+### Destructive
+
+<ComponentPreview name="p-button-4" />
+
+### Destructive Outline
+
+<ComponentPreview name="p-button-5" />
+
+### Ghost
+
+<ComponentPreview name="p-button-6" />
+
+### Link
+
+<ComponentPreview name="p-button-7" />
+
+### Extra-small Size
+
+<ComponentPreview name="p-button-8" />
+
+### Small Size
+
+<ComponentPreview name="p-button-9" />
+
+### Large Size
+
+<ComponentPreview name="p-button-10" />
+
+### Extra-large Size
+
+<ComponentPreview name="p-button-11" />
+
+### Disabled
+
+<ComponentPreview name="p-button-12" />
+
+### Icon
+
+<ComponentPreview name="p-button-13" />
+
+### Icon Small Size
+
+<ComponentPreview name="p-button-14" />
+
+### Icon Large Size
+
+<ComponentPreview name="p-button-15" />
+
+### With Icon
+
+<ComponentPreview name="p-button-16" />
+
+### With Link
+
+<ComponentPreview name="p-button-17" />
+
+### Loading (Built-in Prop)
+
+<ComponentPreview name="p-button-41" />
+
+### Loading (Custom Composition)
+
+<ComponentPreview name="p-button-18" />

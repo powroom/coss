@@ -1,0 +1,238 @@
+@reference "../../styles/reference.css";
+
+@layer coss.components {
+  /* UI SDK shows the region in the top layer as popover="manual"; its
+     toast and core guides say to take the browser's popover box styles off
+     (inset, overflow, background, color) so the region keeps its own place. */
+  [data-slot="toast-region"] {
+    @apply fixed inset-auto z-60 overflow-visible bg-transparent text-inherit;
+  }
+
+  /* A stack at the edge of the page. */
+  [data-slot="toast-region"]:not([data-anchored]) {
+    @apply mx-auto flex w-[calc(100%-var(--toast-inset)*2)] max-w-90
+      [--toast-gap:--spacing(3)] [--toast-inset:--spacing(4)]
+      sm:[--toast-inset:--spacing(8)];
+    height: var(--toast-front-height);
+
+    &[data-side="top"] {
+      @apply top-(--toast-inset);
+    }
+
+    &[data-side="bottom"] {
+      @apply bottom-(--toast-inset);
+    }
+
+    &[data-align="start"] {
+      @apply start-(--toast-inset);
+    }
+
+    &[data-align="end"] {
+      @apply end-(--toast-inset);
+    }
+
+    &[data-align="center"] {
+      @apply left-1/2 -translate-x-1/2;
+    }
+
+    &[data-expanded] {
+      height: calc(
+        var(--toast-stack-height) + (var(--toast-count) - 1) * var(--toast-gap)
+      );
+    }
+
+    & [data-slot="toast"] {
+      @apply absolute z-[calc(9999-var(--toast-index))] flex
+        h-(--toast-calc-height) w-full items-center justify-between gap-1.5
+        overflow-hidden rounded-lg border
+        bg-[color-mix(in_srgb,var(--popover),var(--color-black)_calc(1%*max(0,var(--toast-index,0))))]
+        px-3.5 py-3 text-sm text-popover-foreground not-dark:bg-clip-padding
+        shadow-lg/5 select-none
+        [transition:transform_.5s_cubic-bezier(.22,1,.36,1),opacity_.5s,height_.15s,background-color_.5s]
+        [--toast-calc-height:var(--toast-front-height,var(--toast-height))]
+        [--toast-peek:--spacing(3)]
+        [--toast-scale:calc(max(0,1-(var(--toast-index)*0.1)))]
+        [--toast-shrink:calc(1-var(--toast-scale))]
+        border-b-[color-mix(in_srgb,black_4%,var(--border))]
+        data-expanded:bg-popover data-ending-style:opacity-0
+        motion-reduce:data-starting-style:opacity-0
+        motion-reduce:[transition:opacity_.5s,height_.15s,background-color_.5s]
+        dark:bg-[color-mix(in_srgb,var(--popover),var(--color-black)_calc(6%*max(0,var(--toast-index,0))))]
+        dark:data-expanded:bg-popover dark:border-b-border
+        dark:border-t-[color-mix(in_srgb,white_6%,var(--border))];
+
+      & > * {
+        @apply transition-opacity duration-250;
+      }
+
+      &:not([data-front]):not([data-expanded]) > * {
+        @apply pointer-events-none opacity-0;
+      }
+    }
+
+    &[data-side="top"] [data-slot="toast"] {
+      @apply top-0 bottom-auto
+        origin-[50%_calc(50%-50%*min(var(--toast-index,0),1))]
+        [--toast-calc-offset-y:calc(var(--toast-offset)+var(--toast-index)*var(--toast-gap)+var(--toast-swipe-y,0px))]
+        transform-[translateX(var(--toast-swipe-x,0px))_translateY(calc(var(--toast-swipe-y,0px)+(var(--toast-index)*var(--toast-peek))+(var(--toast-shrink)*var(--toast-calc-height))))_scale(var(--toast-scale))]
+        motion-safe:data-starting-style:transform-[translateY(calc(-100%-var(--toast-inset)))]
+        motion-safe:data-ending-style:not-data-swipe-direction:transform-[translateY(calc(-100%-var(--toast-inset)))];
+    }
+
+    &[data-side="bottom"] [data-slot="toast"] {
+      @apply top-auto bottom-0
+        origin-[50%_calc(50%+50%*min(var(--toast-index,0),1))]
+        [--toast-calc-offset-y:calc(var(--toast-offset)*-1+var(--toast-index)*var(--toast-gap)*-1+var(--toast-swipe-y,0px))]
+        transform-[translateX(var(--toast-swipe-x,0px))_translateY(calc(var(--toast-swipe-y,0px)-(var(--toast-index)*var(--toast-peek))-(var(--toast-shrink)*var(--toast-calc-height))))_scale(var(--toast-scale))]
+        motion-safe:data-starting-style:transform-[translateY(calc(100%+var(--toast-inset)))]
+        motion-safe:data-ending-style:not-data-swipe-direction:transform-[translateY(calc(100%+var(--toast-inset)))];
+    }
+
+    &[data-align="end"] [data-slot="toast"] {
+      @apply end-0 start-auto;
+    }
+
+    &[data-align="start"] [data-slot="toast"] {
+      @apply start-0 end-auto;
+    }
+
+    &[data-align="center"] [data-slot="toast"] {
+      @apply start-0 end-0;
+    }
+
+    & [data-slot="toast"][data-expanded] {
+      @apply h-(--toast-height)
+        transform-[translateX(var(--toast-swipe-x,0px))_translateY(var(--toast-calc-offset-y))];
+    }
+
+    & [data-slot="toast"] {
+      @apply data-ending-style:data-[swipe-direction=left]:transform-[translateX(calc(var(--toast-swipe-x,0px)-100%-var(--toast-inset)))_translateY(var(--toast-calc-offset-y))]
+        data-ending-style:data-[swipe-direction=right]:transform-[translateX(calc(var(--toast-swipe-x,0px)+100%+var(--toast-inset)))_translateY(var(--toast-calc-offset-y))]
+        data-ending-style:data-[swipe-direction=up]:transform-[translateY(calc(var(--toast-swipe-y,0px)-100%-var(--toast-inset)))]
+        data-ending-style:data-[swipe-direction=down]:transform-[translateY(calc(var(--toast-swipe-y,0px)+100%+var(--toast-inset)))];
+    }
+  }
+
+  /* Toasts beside an element. */
+  [data-slot="toast-region"][data-anchored] [data-slot="toast"] {
+    @apply flex w-max max-w-[min(--spacing(64),var(--available-width))]
+      items-center justify-between gap-1.5 rounded-lg border bg-popover px-3.5
+      py-3 text-sm text-balance text-popover-foreground not-dark:bg-clip-padding
+      shadow-lg/5 transition-[scale,opacity]
+      border-b-[color-mix(in_srgb,black_4%,var(--border))]
+      data-ending-style:opacity-0 data-starting-style:opacity-0
+      motion-safe:data-ending-style:scale-98
+      motion-safe:data-starting-style:scale-98 dark:border-b-border
+      dark:border-t-[color-mix(in_srgb,white_6%,var(--border))];
+
+    &[data-tooltip-style] {
+      @apply rounded-md px-2 py-1 text-xs shadow-md/5;
+
+      &
+        :is(
+          [data-slot="toast-icon"],
+          [data-slot="toast-description"],
+          [data-slot="toast-action"]
+        ) {
+        @apply hidden;
+      }
+
+      & [data-slot="toast-title"] {
+        @apply font-normal;
+      }
+    }
+  }
+
+  /* An update plays its animation; the two names start it again each time. */
+  [data-slot="toast"] {
+    &[data-update="odd"] {
+      @apply animate-toast-success-odd motion-reduce:animate-none;
+    }
+
+    &[data-update="even"] {
+      @apply animate-toast-success-even motion-reduce:animate-none;
+    }
+
+    &[data-type="error"][data-update="odd"] {
+      @apply animate-toast-error-odd motion-reduce:animate-none;
+    }
+
+    &[data-type="error"][data-update="even"] {
+      @apply animate-toast-error-even motion-reduce:animate-none;
+    }
+  }
+
+  :is(coss-toast-main, [data-slot="toast-main"]) {
+    @apply flex gap-2;
+  }
+
+  :is(coss-toast-text, [data-slot="toast-text"]) {
+    @apply flex flex-col gap-0.5;
+  }
+
+  :is(coss-toast-icon, [data-slot="toast-icon"]) {
+    @apply [&>svg]:h-lh [&>svg]:w-4 [&_svg]:pointer-events-none [&_svg]:shrink-0;
+
+    & > svg[data-show] {
+      @apply hidden;
+    }
+  }
+
+  /* A toast without one of these types shows no icon, and leaves no room for it. */
+  [data-slot="toast"]:not(
+      [data-type="success"],
+      [data-type="error"],
+      [data-type="info"],
+      [data-type="warning"],
+      [data-type="loading"]
+    )
+    [data-slot="toast-icon"]:has(> svg[data-show]) {
+    @apply hidden;
+  }
+
+  [data-slot="toast"][data-type="success"]
+    [data-slot="toast-icon"]
+    > svg[data-show="success"],
+  [data-slot="toast"][data-type="error"]
+    [data-slot="toast-icon"]
+    > svg[data-show="error"],
+  [data-slot="toast"][data-type="info"]
+    [data-slot="toast-icon"]
+    > svg[data-show="info"],
+  [data-slot="toast"][data-type="warning"]
+    [data-slot="toast-icon"]
+    > svg[data-show="warning"],
+  [data-slot="toast"][data-type="loading"]
+    [data-slot="toast-icon"]
+    > svg[data-show="loading"] {
+    @apply block;
+  }
+
+  [data-slot="toast"][data-type="error"] [data-slot="toast-icon"] > svg {
+    @apply text-destructive;
+  }
+
+  [data-slot="toast"][data-type="info"] [data-slot="toast-icon"] > svg {
+    @apply text-info;
+  }
+
+  [data-slot="toast"][data-type="success"] [data-slot="toast-icon"] > svg {
+    @apply text-success;
+  }
+
+  [data-slot="toast"][data-type="warning"] [data-slot="toast-icon"] > svg {
+    @apply text-warning;
+  }
+
+  [data-slot="toast"][data-type="loading"] [data-slot="toast-icon"] > svg {
+    @apply animate-spin opacity-80;
+  }
+
+  [data-slot="toast-title"] {
+    @apply block font-medium;
+  }
+
+  [data-slot="toast-description"] {
+    @apply block text-muted-foreground;
+  }
+}

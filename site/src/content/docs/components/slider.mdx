@@ -1,0 +1,136 @@
+---
+title: Slider
+description: An input where the user selects a value from within a given range.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/slider
+---
+
+<ComponentPreview name="p-slider-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/slider
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/slider.ts" title="components/ui/coss/slider.ts" />
+
+<ComponentSource src="wc/generated/source/slider.css" title="components/ui/coss/slider.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/slider"
+```
+
+```html
+<ui-slider default-value="50">
+  <ui-slider-control>
+    <ui-slider-track>
+      <ui-slider-indicator></ui-slider-indicator>
+      <ui-slider-thumb aria-label="Volume"></ui-slider-thumb>
+    </ui-slider-track>
+  </ui-slider-control>
+</ui-slider>
+```
+
+Write a range value as numbers joined with a slash, like
+`default-value="25/75"`, and render one thumb per number. Thumbs take
+their index from their order. Name each thumb with its own
+`aria-label`, like "Minimum price" and "Maximum price"; a thumb
+without its own label takes the slider's `aria-label` instead.
+
+The track leaves room for half a thumb at each end, so thumbs stay
+inside it. Set `--slider-thumb-size` on `ui-slider` to change the
+thumb's size and that room with it.
+
+## API Reference
+
+The behaviour comes from UI SDK's [Slider](https://ui-sdk.dev/docs/web-components/components/slider).
+
+### Slider
+
+`ui-slider`, the root element.
+
+| Attribute | Values | Default | Description |
+| --------- | ------ | ------- | ----------- |
+| `default-value` | Number, or numbers joined with `/` for a range | | The value at first |
+| `min` | Number | `0` | The lowest value |
+| `max` | Number | `100` | The highest value |
+| `step` | Number | `1` | How far one step moves, from `min` |
+| `large-step` | Number | | How far Page Up, Page Down and Shift with an arrow key move |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | The slider's axis |
+| `thumb-collision-behavior` | `"push" \| "swap" \| "none"` | `"push"` | How thumbs meet during drags and track presses. `"push"` moves the neighbour ahead, and it stays there when you drag back. `"swap"` lets a thumb pass the other one, and focus moves to the thumb under the pointer. `"none"` stops a thumb at its neighbour |
+| `disabled` | Boolean attribute | `false` | Thumbs cannot be focused or moved, and nothing is submitted |
+| `name` | String | | The name the value submits under, a range as `"start/end"` |
+
+Listen for `valuechange` on `ui-slider` while the value changes (its
+detail is `{ value, reason, thumb, event, source }`; `value` is a
+number for one thumb and a number array for a range), and for
+`valuecommit` once an interaction ends. During a `"push"` or `"swap"` drag, `thumb` in the
+`valuechange` detail is `null`; `valuecommit` names the thumb. The `value` property reads
+and sets the same value.
+
+### SliderThumb
+
+`ui-slider-thumb`, one per value, in order. Name each thumb with
+`aria-label` (or `aria-labelledby` on the thumb itself). A thumb
+without its own label takes the slider's `aria-label` as its
+accessible name, and in a field, the `ui-field-label` names a
+single thumb instead.
+
+### SliderValue
+
+`ui-slider-value` shows the formatted value, a range joined with an en
+dash. Put it beside a label, above the control, inside the slider.
+
+## Examples
+
+For accessible labelling and validation, prefer using the `Field` component with an associated `FieldLabel`. See the related example: [Slider field](/docs/components/field#slider-field).
+
+### With Label and Value
+
+<ComponentPreview name="p-slider-2" />
+
+### Range Slider
+
+<ComponentPreview name="p-slider-3" />
+
+### Vertical
+
+<ComponentPreview name="p-slider-4" />
+
+### Form Integration
+
+<ComponentPreview name="p-slider-5" />

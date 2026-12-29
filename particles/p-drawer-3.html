@@ -1,0 +1,44 @@
+<ui-drawer side="end">
+  <ui-drawer-trigger>
+    <ui-button>
+      <button data-variant="outline">Open drawer</button>
+    </ui-button>
+  </ui-drawer-trigger>
+  <ui-drawer-backdrop hidden></ui-drawer-backdrop>
+  <ui-drawer-content data-variant="straight" hidden>
+    <coss-drawer-header>
+      <ui-drawer-title>Notifications</ui-drawer-title>
+      <ui-drawer-description>
+        This is the description of the drawer.
+      </ui-drawer-description>
+    </coss-drawer-header>
+    <ui-scroll-area class="touch-auto" data-overscroll-contain data-scroll-fade>
+      <ui-scroll-area-viewport>
+        <ui-scroll-area-content>
+          <coss-drawer-panel>
+            <p class="text-muted-foreground text-sm">
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do
+              eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut
+              enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+            </p>
+          </coss-drawer-panel>
+        </ui-scroll-area-content>
+      </ui-scroll-area-viewport>
+      <ui-scroll-area-scrollbar orientation="vertical">
+        <ui-scroll-area-thumb></ui-scroll-area-thumb>
+      </ui-scroll-area-scrollbar>
+    </ui-scroll-area>
+    <ui-drawer-close>
+      <ui-button>
+        <button
+          class="absolute end-2 top-2 z-1"
+          data-variant="ghost"
+          data-size="icon"
+          aria-label="Close"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+        </button>
+      </ui-button>
+    </ui-drawer-close>
+  </ui-drawer-content>
+</ui-drawer>

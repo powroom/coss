@@ -1,0 +1,120 @@
+@reference "../../styles/reference.css";
+
+@layer coss.components {
+  [data-slot="toggle-group"] {
+    @apply flex w-fit;
+
+    & > ui-toggle > [data-slot="toggle"]:focus-visible {
+      @apply z-10;
+    }
+
+    /* In dark mode the separators beside a hovered or pressed toggle take its
+       colour; between two such toggles the one before the separator decides. */
+    & > [data-slot="separator"] {
+      &:has(+ ui-toggle > [data-slot="toggle"]:hover) {
+        @apply dark:before:bg-input/64;
+      }
+
+      &:has(+ ui-toggle > [data-slot="toggle"][data-pressed]) {
+        @apply dark:before:bg-input;
+      }
+
+      ui-toggle:has(> [data-slot="toggle"]:hover) + & {
+        @apply dark:before:bg-input/64;
+      }
+
+      ui-toggle:has(> [data-slot="toggle"][data-pressed]) + & {
+        @apply dark:before:bg-input;
+      }
+    }
+
+    &:where(:not([data-variant]), [data-variant="default"]) {
+      @apply gap-0.5;
+
+      &:where(:not([data-orientation]), [data-orientation="horizontal"]) {
+        & > ui-toggle > [data-slot="toggle"] {
+          @apply pointer-coarse:after:min-w-auto;
+        }
+      }
+
+      &[data-orientation="vertical"] {
+        & > ui-toggle > [data-slot="toggle"] {
+          @apply pointer-coarse:after:min-h-auto;
+        }
+      }
+    }
+
+    &[data-variant="outline"] {
+      &:where(:not([data-orientation]), [data-orientation="horizontal"]) {
+        & > ui-toggle > [data-slot="toggle"] {
+          @apply pointer-coarse:after:min-w-auto;
+        }
+
+        & > :not(:first-child) > [data-slot="toggle"] {
+          @apply rounded-s-none border-s-0 before:rounded-s-none;
+        }
+
+        & > :not(:last-child) > [data-slot="toggle"] {
+          @apply rounded-e-none border-e-0 before:rounded-e-none;
+        }
+
+        &
+          > :not(:first-child):not([data-slot="separator"])
+          > [data-slot="toggle"] {
+          @apply before:-start-[0.5px];
+        }
+
+        &
+          > :not(:last-child):not([data-slot="separator"])
+          > [data-slot="toggle"] {
+          @apply before:-end-[0.5px];
+        }
+      }
+
+      &[data-orientation="vertical"] {
+        @apply flex-col;
+
+        & > ui-toggle > [data-slot="toggle"] {
+          @apply pointer-coarse:after:min-h-auto;
+        }
+
+        & > :not(:first-child) > [data-slot="toggle"] {
+          @apply rounded-t-none border-t-0 before:rounded-t-none;
+        }
+
+        & > :not(:last-child) > [data-slot="toggle"] {
+          @apply rounded-b-none border-b-0 before:rounded-b-none;
+        }
+
+        &
+          > :not(:first-child):not([data-slot="separator"])
+          > [data-slot="toggle"] {
+          @apply before:-top-[0.5px];
+        }
+
+        &
+          > :not(:last-child):not([data-slot="separator"])
+          > [data-slot="toggle"] {
+          @apply before:-bottom-[0.5px];
+        }
+
+        & > :not(:last-child) > [data-slot="toggle"] {
+          @apply before:hidden;
+        }
+
+        & > :last-child > [data-slot="toggle"] {
+          @apply dark:before:hidden;
+        }
+
+        & > :first-child > [data-slot="toggle"] {
+          @apply dark:before:block;
+        }
+      }
+    }
+  }
+
+  [data-slot="separator"].coss-toggle-group-separator {
+    @apply pointer-events-none relative bg-input before:absolute before:inset-0
+      dark:before:bg-input/32;
+  }
+}

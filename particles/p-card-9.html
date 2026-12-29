@@ -1,0 +1,52 @@
+<coss-frame class="w-full max-w-xs">
+  <header data-slot="frame-panel-header">
+    <coss-frame-panel-title>Create project</coss-frame-panel-title>
+    <coss-frame-panel-description>
+      Deploy your new project in one-click.
+    </coss-frame-panel-description>
+  </header>
+  <coss-card>
+    <coss-card-panel>
+      <form class="flex w-full flex-col gap-4" data-slot="form">
+        <ui-field>
+          <ui-field-label>Name</ui-field-label>
+          <ui-input>
+            <input placeholder="Name of your project" type="text" />
+          </ui-input>
+        </ui-field>
+        <ui-field>
+          <ui-field-label>Framework</ui-field-label>
+          <ui-select default-value="next">
+            <ui-select-trigger>
+              <button>
+                <ui-select-value></ui-select-value>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevrons-up-down" aria-hidden="true"><path d="m7 15 5 5 5-5"></path><path d="m7 9 5-5 5 5"></path></svg>
+              </button>
+            </ui-select-trigger>
+            <ui-select-content>
+              <ui-select-item value="next">
+                <ui-select-item-indicator></ui-select-item-indicator>
+                <ui-select-item-text>Next.js</ui-select-item-text>
+              </ui-select-item>
+              <ui-select-item value="vite">
+                <ui-select-item-indicator></ui-select-item-indicator>
+                <ui-select-item-text>Vite</ui-select-item-text>
+              </ui-select-item>
+              <ui-select-item value="remix">
+                <ui-select-item-indicator></ui-select-item-indicator>
+                <ui-select-item-text>Remix</ui-select-item-text>
+              </ui-select-item>
+              <ui-select-item value="astro">
+                <ui-select-item-indicator></ui-select-item-indicator>
+                <ui-select-item-text>Astro</ui-select-item-text>
+              </ui-select-item>
+            </ui-select-content>
+          </ui-select>
+        </ui-field>
+        <ui-button>
+          <button class="w-full" type="submit">Deploy</button>
+        </ui-button>
+      </form>
+    </coss-card-panel>
+  </coss-card>
+</coss-frame>

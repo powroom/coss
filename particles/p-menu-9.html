@@ -1,0 +1,35 @@
+<ui-menu>
+  <ui-menu-trigger>
+    <ui-button>
+      <button data-variant="outline">Open menu</button>
+    </ui-button>
+  </ui-menu-trigger>
+  <ui-menu-content>
+    <ui-menu-checkbox-item
+      value="auto-save"
+      data-variant="switch"
+      default-checked
+    >
+      <span>Auto save</span>
+      <ui-menu-item-indicator keep-mounted>
+        <span></span>
+      </ui-menu-item-indicator>
+    </ui-menu-checkbox-item>
+    <ui-menu-checkbox-item value="notifications" data-variant="switch">
+      <span>Notifications</span>
+      <ui-menu-item-indicator keep-mounted>
+        <span></span>
+      </ui-menu-item-indicator>
+    </ui-menu-checkbox-item>
+    <ui-menu-checkbox-item
+      value="dark-mode"
+      data-variant="switch"
+      default-checked
+    >
+      <span>Dark mode</span>
+      <ui-menu-item-indicator keep-mounted>
+        <span></span>
+      </ui-menu-item-indicator>
+    </ui-menu-checkbox-item>
+  </ui-menu-content>
+</ui-menu>

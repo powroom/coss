@@ -1,0 +1,168 @@
+---
+title: Tabs
+description: A component for toggling between related panels on the same page.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/tabs
+---
+
+<ComponentPreview name="p-tabs-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/tabs
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/tabs.ts" title="components/ui/coss/tabs.ts" />
+
+<ComponentSource src="wc/generated/source/tabs.css" title="components/ui/coss/tabs.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/tabs"
+```
+
+```html
+<ui-tabs default-value="tab-1">
+  <ui-tabs-list>
+    <ui-tabs-tab value="tab-1">
+      <button type="button">Tab 1</button>
+    </ui-tabs-tab>
+    <ui-tabs-tab value="tab-2">
+      <button type="button">Tab 2</button>
+    </ui-tabs-tab>
+    <ui-tabs-indicator></ui-tabs-indicator>
+  </ui-tabs-list>
+  <ui-tabs-panel value="tab-1">Tab 1 content</ui-tabs-panel>
+  <ui-tabs-panel value="tab-2" hidden>Tab 2 content</ui-tabs-panel>
+</ui-tabs>
+```
+
+Give each tab and its panel the same `value`, and put a native
+button inside each tab. Panels other than the selected one start
+with the `hidden` attribute. Set `orientation="vertical"` on the
+root for up and down arrow keys, with the list styled as a column
+beside the panels.
+
+## Anatomy
+
+```html
+<ui-tabs>
+  <ui-tabs-list>
+    <ui-tabs-tab value="tab-1">
+      <button type="button"></button>
+    </ui-tabs-tab>
+    <ui-tabs-indicator></ui-tabs-indicator>
+  </ui-tabs-list>
+  <ui-tabs-panel value="tab-1"></ui-tabs-panel>
+</ui-tabs>
+```
+
+## API Reference
+
+The behaviour comes from UI SDK's [Tabs](https://ui-sdk.dev/docs/web-components/components/tabs).
+
+### Tabs
+
+The `ui-tabs` root element.
+
+| Attribute | Values | Default |
+| --------- | ------ | ------- |
+| `orientation` | `"horizontal"`, `"vertical"` | `"horizontal"` |
+| `activation` | `"automatic"`, `"manual"` | `"automatic"` |
+| `loop` | Boolean attribute: arrow keys wrap | `false` |
+| `default-value` | The tab selected at first | First enabled tab |
+| `value` | Property for control | |
+
+Listen for `valuechange` on the root; its detail is
+`{ value, reason, event }`, and calling `preventDefault()` keeps
+the current tab.
+
+### TabsList
+
+`ui-tabs-list`, the container for the tab triggers, with an
+indicator at the end.
+
+| Attribute | On | Values | Default | Description |
+| --------- | -- | ------ | ------- | ----------- |
+| `data-variant` | `ui-tabs-list` | `"default"`, `"underline"` | `"default"` | Controls the tabs styling |
+| `data-size` | `ui-tabs-list` | `"sm"`, `"default"`, `"lg"` | `"default"` | Controls the size of all tab items |
+
+### TabsTab
+
+`ui-tabs-tab`, wrapping the native button. It needs a `value`
+attribute pairing it with a panel, and takes `disabled` to keep
+the tab focusable but unselectable.
+
+### TabsPanel
+
+`ui-tabs-panel`, the content panel for a tab, with the matching
+`value`. Unselected panels start with the `hidden` attribute.
+
+### TabsIndicator
+
+`ui-tabs-indicator`, the visual indicator for the active tab,
+sized from the selected tab's box.
+
+## Examples
+
+For guidance on choosing between Tabs, Radio Group, Toggle Group, and navigation links, see [Segmented Control](/docs/components/segmented-control).
+
+Tabs use the same optical sizing as segmented controls. The default surface is slightly taller than a Button of the same size so its inset active indicator remains visually balanced alongside adjacent controls.
+
+### Small
+
+<ComponentPreview name="p-tabs-14" />
+
+### Large
+
+<ComponentPreview name="p-tabs-15" />
+
+### Underline Variant
+
+<ComponentPreview name="p-tabs-2" />
+
+### Vertical Orientation
+
+<ComponentPreview name="p-tabs-3" />
+
+### Underline with Vertical Orientation
+
+<ComponentPreview name="p-tabs-4" />
+
+## Changelog
+
+- [Oct 20, 2026](/docs/changelog#segmented-control-component) — Shared sizing and indicator surface now come from `components/ui/segmented-control.tsx`
+- [Aug 19, 2026](/docs/changelog#tabs-sizing-and-segmented-control-styles) — `TabsList` `size` prop and segmented control sizing

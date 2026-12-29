@@ -1,0 +1,193 @@
+---
+title: Card
+description: A content container for grouping related information.
+---
+
+<ComponentPreview name="p-card-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/card
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/card.ts" title="components/ui/coss/card.ts" />
+
+<ComponentSource src="wc/generated/source/card.css" title="components/ui/coss/card.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/card"
+```
+
+```html
+<coss-card>
+  <coss-card-header>
+    <coss-card-title>Title</coss-card-title>
+    <coss-card-description>Description</coss-card-description>
+  </coss-card-header>
+  <coss-card-panel>Content</coss-card-panel>
+  <coss-card-footer>Footer</coss-card-footer>
+</coss-card>
+```
+
+To put a border under the header or above the footer, write
+`data-bordered` on `coss-card-header` or `coss-card-footer`.
+
+### CardFrame with header action
+
+Use `coss-card-frame` when you need a framed layout with an action
+button in the header (e.g. "Add", "Connect"):
+
+```html
+<coss-card-frame>
+  <coss-card-frame-header>
+    <coss-card-frame-title>Project</coss-card-frame-title>
+    <coss-card-frame-description>
+      Manage your project settings and configuration
+    </coss-card-frame-description>
+    <coss-card-frame-action>
+      <ui-button>
+        <button data-variant="outline">
+          <svg>…</svg>
+          Add
+        </button>
+      </ui-button>
+    </coss-card-frame-action>
+  </coss-card-frame-header>
+  <coss-card>
+    <coss-card-panel>Content</coss-card-panel>
+  </coss-card>
+</coss-card-frame>
+```
+
+### CardFrame with a table
+
+For lists or data grids, render a [Table](/docs/components/table)
+with `data-variant="card"` on its container inside `coss-card-frame`
+so the grid matches the frame's border and radius. See the CardFrame
+example in the Table docs. Add `@coss/table` if it is not already in
+the project.
+
+## Anatomy
+
+```html
+<coss-card>
+  <coss-card-header>
+    <coss-card-title></coss-card-title>
+    <coss-card-description></coss-card-description>
+    <coss-card-action></coss-card-action>
+  </coss-card-header>
+  <coss-card-panel></coss-card-panel>
+  <coss-card-footer></coss-card-footer>
+</coss-card>
+
+<coss-card-frame>
+  <coss-card-frame-header>
+    <coss-card-frame-title></coss-card-frame-title>
+    <coss-card-frame-description></coss-card-frame-description>
+    <coss-card-frame-action></coss-card-frame-action>
+  </coss-card-frame-header>
+  <coss-card>…</coss-card>
+  <coss-card-frame-footer></coss-card-frame-footer>
+</coss-card-frame>
+```
+
+`coss-card-action` and `coss-card-frame-header` are grid layouts:
+the action sits in the top-right, beside the title and description.
+
+## API Reference
+
+### Card
+
+`coss-card`, the root container. `coss-card-panel` is also exported
+as `CardContent` in the React API.
+
+### CardHeader
+
+`coss-card-header`, the header section container. Write
+`data-bordered` for a bottom border.
+
+### CardTitle
+
+`coss-card-title`, the title text.
+
+### CardDescription
+
+`coss-card-description`, the description text.
+
+### CardAction
+
+`coss-card-action`, the container for action buttons in the header.
+It positions to the right.
+
+### CardPanel
+
+`coss-card-panel`, the main content area.
+
+### CardFooter
+
+`coss-card-footer`, the footer section. Write `data-bordered` for a
+top border.
+
+## CardFrame API Reference
+
+`coss-card-frame` is an alternative layout for cards that groups a
+header, content, and footer with consistent styling and clipping.
+Use it when you need a framed card with optional header actions.
+
+### CardFrame
+
+`coss-card-frame`, the root container for the framed card layout.
+
+### CardFrameHeader
+
+`coss-card-frame-header`, the header section for the frame. It
+contains the title, description, and optionally
+`coss-card-frame-action`.
+
+### CardFrameTitle
+
+`coss-card-frame-title`, the title text for the frame.
+
+### CardFrameDescription
+
+`coss-card-frame-description`, the description text for the frame.
+
+### CardFrameAction
+
+`coss-card-frame-action`, the container for action buttons (e.g.
+"Add", "Edit") in the header. Place it as a sibling of
+`coss-card-frame-title` and `coss-card-frame-description` inside
+`coss-card-frame-header`. It is positioned in the top-right via CSS
+grid (`col-start-2`, `row-span-2`, `self-center`, `justify-self-end`).
+Use it for primary actions that apply to the entire frame.
+
+### CardFrameFooter
+
+`coss-card-frame-footer`, the footer section for the frame.

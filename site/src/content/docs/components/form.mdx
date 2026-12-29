@@ -1,0 +1,85 @@
+---
+title: Form
+description: A form wrapper component that simplifies validation and submission.
+---
+
+<ComponentPreview name="p-form-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/form
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/form.ts" title="components/ui/coss/form.ts" />
+
+<ComponentSource src="wc/generated/source/form.css" title="components/ui/coss/form.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/form"
+```
+
+```html
+<form data-slot="form" class="flex w-full flex-col gap-4">
+  <ui-field name="email">
+    <ui-field-label>Email</ui-field-label>
+    <ui-input>
+      <input placeholder="you@example.com" required type="email" />
+    </ui-input>
+    <ui-field-error>Please enter a valid email.</ui-field-error>
+  </ui-field>
+</form>
+```
+
+```ts
+form.addEventListener("submit", (event) => {
+  event.preventDefault()
+  const data = new FormData(form)
+})
+```
+
+The form is a plain `<form>` element. It places no layout classes of its own: pass spacing classes such as `flex w-full flex-col gap-4` for a vertical field stack. Fields inside it supply their `name` to their controls, so `FormData` collects every value by field name.
+
+A form may carry `validation-mode="onBlur"` or `"onChange"` as the default timing for the fields inside it; a field's own `validation-mode` wins. See [Field validation modes](/docs/components/field#validation).
+
+**Dialog, sheet, drawer:** Place the header outside the form. Wrap the panel and footer only in `<form class="contents">`. The `contents` display value keeps panel and footer participating correctly in the popup flex layout without nesting the header inside the `<form>`.
+
+## API Reference
+
+The form behaviour comes from the [Field](/docs/components/field) parts inside it, not from the form itself. A field shows its errors after a submit attempt by default and updates them as values change; a `validation-mode` on the form or the field changes that timing. For errors your own validation finds, set the field's `invalid` property and show the message with `<ui-field-error match="true">`.
+
+## Examples
+
+### Using with Zod
+
+<ComponentPreview name="p-form-2" />
+
+## Changelog
+
+- [Apr 17, 2026](/docs/changelog#form) — **`Form`** no longer applies default layout classes; pass **`class`** for stacked fields (`flex w-full flex-col gap-4`); for overlays, wrap **panel + footer** in **`<form class="contents">`** with **header** outside.

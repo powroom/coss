@@ -1,0 +1,58 @@
+<coss-card-frame class="w-full max-w-xs">
+  <coss-card-frame-header>
+    <coss-card-frame-title>Create project</coss-card-frame-title>
+    <coss-card-frame-description>
+      Deploy your new project in one-click.
+    </coss-card-frame-description>
+  </coss-card-frame-header>
+  <coss-card class="rounded-b-none!">
+    <coss-card-panel>
+      <form class="flex w-full flex-col gap-4" data-slot="form">
+        <ui-field>
+          <ui-field-label>Name</ui-field-label>
+          <ui-input>
+            <input placeholder="Name of your project" type="text" />
+          </ui-input>
+        </ui-field>
+        <ui-field>
+          <ui-field-label>Framework</ui-field-label>
+          <ui-select default-value="next">
+            <ui-select-trigger>
+              <button>
+                <ui-select-value></ui-select-value>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevrons-up-down" aria-hidden="true"><path d="m7 15 5 5 5-5"></path><path d="m7 9 5-5 5 5"></path></svg>
+              </button>
+            </ui-select-trigger>
+            <ui-select-content>
+              <ui-select-item value="next">
+                <ui-select-item-indicator></ui-select-item-indicator>
+                <ui-select-item-text>Next.js</ui-select-item-text>
+              </ui-select-item>
+              <ui-select-item value="vite">
+                <ui-select-item-indicator></ui-select-item-indicator>
+                <ui-select-item-text>Vite</ui-select-item-text>
+              </ui-select-item>
+              <ui-select-item value="remix">
+                <ui-select-item-indicator></ui-select-item-indicator>
+                <ui-select-item-text>Remix</ui-select-item-text>
+              </ui-select-item>
+              <ui-select-item value="astro">
+                <ui-select-item-indicator></ui-select-item-indicator>
+                <ui-select-item-text>Astro</ui-select-item-text>
+              </ui-select-item>
+            </ui-select-content>
+          </ui-select>
+        </ui-field>
+        <ui-button>
+          <button class="w-full" type="submit">Deploy</button>
+        </ui-button>
+      </form>
+    </coss-card-panel>
+  </coss-card>
+  <coss-card-frame-footer>
+    <div class="flex gap-1 text-muted-foreground text-xs">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-alert size-3 h-lh shrink-0" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" x2="12" y1="8" y2="12"></line><line x1="12" x2="12.01" y1="16" y2="16"></line></svg>
+      <p>This will take a few seconds to complete.</p>
+    </div>
+  </coss-card-frame-footer>
+</coss-card-frame>

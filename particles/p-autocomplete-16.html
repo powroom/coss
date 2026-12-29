@@ -1,0 +1,43 @@
+<ui-autocomplete auto-highlight filter="false">
+  <coss-autocomplete-input-group class="min-w-0">
+    <coss-autocomplete-start-addon aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>
+    </coss-autocomplete-start-addon>
+    <ui-autocomplete-input>
+      <input
+        class="truncate"
+        aria-label="Address"
+        autocomplete="off"
+        placeholder="Enter an address"
+      />
+    </ui-autocomplete-input>
+  </coss-autocomplete-input-group>
+  <ui-autocomplete-content hidden class="max-w-(--anchor-width) *:min-w-0">
+    <ui-autocomplete-status class="text-muted-foreground"></ui-autocomplete-status>
+    <ui-scroll-area
+      data-overscroll-contain
+      data-scrollbar-gutter
+      data-scroll-fade
+    >
+      <ui-scroll-area-viewport>
+        <ui-scroll-area-content>
+          <ui-autocomplete-list></ui-autocomplete-list>
+        </ui-scroll-area-content>
+      </ui-scroll-area-viewport>
+      <ui-scroll-area-scrollbar orientation="vertical">
+        <ui-scroll-area-thumb></ui-scroll-area-thumb>
+      </ui-scroll-area-scrollbar>
+    </ui-scroll-area>
+  </ui-autocomplete-content>
+</ui-autocomplete>
+<template>
+  <ui-autocomplete-item>
+    <span class="flex w-full min-w-0 flex-col">
+      <span class="truncate font-medium" data-main></span>
+      <span
+        class="truncate text-muted-foreground text-xs"
+        data-secondary
+      ></span>
+    </span>
+  </ui-autocomplete-item>
+</template>

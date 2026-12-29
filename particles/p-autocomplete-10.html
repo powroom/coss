@@ -1,0 +1,143 @@
+<ui-autocomplete>
+  <div class="flex flex-col items-start gap-2">
+    <coss-autocomplete-input-group>
+      <ui-autocomplete-input>
+        <input aria-label="Search tags" placeholder="e.g. feature" />
+      </ui-autocomplete-input>
+    </coss-autocomplete-input-group>
+  </div>
+  <ui-autocomplete-content hidden>
+    <ui-scroll-area
+      data-overscroll-contain
+      data-scrollbar-gutter
+      data-scroll-fade
+    >
+      <ui-scroll-area-viewport>
+        <ui-scroll-area-content>
+          <ui-autocomplete-list>
+            <ui-autocomplete-group>
+              <ui-autocomplete-group-label>Status</ui-autocomplete-group-label>
+              <ui-autocomplete-item value="s-open">Open</ui-autocomplete-item>
+              <ui-autocomplete-item value="s-in-progress">
+                In progress
+              </ui-autocomplete-item>
+              <ui-autocomplete-item value="s-blocked">
+                Blocked
+              </ui-autocomplete-item>
+              <ui-autocomplete-item value="s-resolved">
+                Resolved
+              </ui-autocomplete-item>
+              <ui-autocomplete-item value="s-closed">
+                Closed
+              </ui-autocomplete-item>
+            </ui-autocomplete-group>
+            <ui-autocomplete-separator></ui-autocomplete-separator>
+            <ui-autocomplete-group>
+              <ui-autocomplete-group-label>
+                Priority
+              </ui-autocomplete-group-label>
+              <ui-autocomplete-item value="p-low">Low</ui-autocomplete-item>
+              <ui-autocomplete-item value="p-medium">
+                Medium
+              </ui-autocomplete-item>
+              <ui-autocomplete-item value="p-high">High</ui-autocomplete-item>
+              <ui-autocomplete-item value="p-urgent">
+                Urgent
+              </ui-autocomplete-item>
+            </ui-autocomplete-group>
+            <ui-autocomplete-separator></ui-autocomplete-separator>
+            <ui-autocomplete-group>
+              <ui-autocomplete-group-label>Team</ui-autocomplete-group-label>
+              <ui-autocomplete-item value="t-design">
+                Design
+              </ui-autocomplete-item>
+              <ui-autocomplete-item value="t-frontend">
+                Frontend
+              </ui-autocomplete-item>
+              <ui-autocomplete-item value="t-backend">
+                Backend
+              </ui-autocomplete-item>
+              <ui-autocomplete-item value="t-devops">
+                DevOps
+              </ui-autocomplete-item>
+              <ui-autocomplete-item value="t-qa">QA</ui-autocomplete-item>
+              <ui-autocomplete-item value="t-mobile">
+                Mobile
+              </ui-autocomplete-item>
+              <ui-autocomplete-item value="t-data">Data</ui-autocomplete-item>
+              <ui-autocomplete-item value="t-security">
+                Security
+              </ui-autocomplete-item>
+              <ui-autocomplete-item value="t-platform">
+                Platform
+              </ui-autocomplete-item>
+              <ui-autocomplete-item value="t-infra">
+                Infrastructure
+              </ui-autocomplete-item>
+              <ui-autocomplete-item value="t-product">
+                Product
+              </ui-autocomplete-item>
+              <ui-autocomplete-item value="t-marketing">
+                Marketing
+              </ui-autocomplete-item>
+              <ui-autocomplete-item value="t-sales">Sales</ui-autocomplete-item>
+              <ui-autocomplete-item value="t-support">
+                Support
+              </ui-autocomplete-item>
+              <ui-autocomplete-item value="t-research">
+                Research
+              </ui-autocomplete-item>
+              <ui-autocomplete-item value="t-content">
+                Content
+              </ui-autocomplete-item>
+              <ui-autocomplete-item value="t-analytics">
+                Analytics
+              </ui-autocomplete-item>
+              <ui-autocomplete-item value="t-operations">
+                Operations
+              </ui-autocomplete-item>
+              <ui-autocomplete-item value="t-finance">
+                Finance
+              </ui-autocomplete-item>
+              <ui-autocomplete-item value="t-hr">HR</ui-autocomplete-item>
+              <ui-autocomplete-item value="t-legal">Legal</ui-autocomplete-item>
+              <ui-autocomplete-item value="t-growth">
+                Growth
+              </ui-autocomplete-item>
+              <ui-autocomplete-item value="t-partner">
+                Partner
+              </ui-autocomplete-item>
+              <ui-autocomplete-item value="t-community">
+                Community
+              </ui-autocomplete-item>
+              <ui-autocomplete-item value="t-docs">Docs</ui-autocomplete-item>
+              <ui-autocomplete-item value="t-l10n">
+                Localization
+              </ui-autocomplete-item>
+              <ui-autocomplete-item value="t-a11y">
+                Accessibility
+              </ui-autocomplete-item>
+              <ui-autocomplete-item value="t-sre">SRE</ui-autocomplete-item>
+              <ui-autocomplete-item value="t-release">
+                Release
+              </ui-autocomplete-item>
+              <ui-autocomplete-item value="t-architecture">
+                Architecture
+              </ui-autocomplete-item>
+              <ui-autocomplete-item value="t-ux">UX</ui-autocomplete-item>
+              <ui-autocomplete-item value="t-ui">UI</ui-autocomplete-item>
+              <ui-autocomplete-item value="t-management">
+                Management
+              </ui-autocomplete-item>
+            </ui-autocomplete-group>
+          </ui-autocomplete-list>
+          <ui-autocomplete-empty>No tags found.</ui-autocomplete-empty>
+          <ui-autocomplete-status></ui-autocomplete-status>
+        </ui-scroll-area-content>
+      </ui-scroll-area-viewport>
+      <ui-scroll-area-scrollbar orientation="vertical">
+        <ui-scroll-area-thumb></ui-scroll-area-thumb>
+      </ui-scroll-area-scrollbar>
+    </ui-scroll-area>
+  </ui-autocomplete-content>
+</ui-autocomplete>

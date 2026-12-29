@@ -1,0 +1,215 @@
+@reference "../../styles/reference.css";
+
+@layer coss.components {
+  /* The buttons and the heading share the first row, and the weeks take the
+     whole width below. The header UI SDK writes into an empty calendar is a
+     div, which hands its parts to this grid. */
+  [data-slot="calendar"] {
+    @apply grid w-fit
+      grid-cols-[var(--cell-size)_minmax(min-content,1fr)_var(--cell-size)]
+      [--cell-size:--spacing(10)] sm:[--cell-size:--spacing(9)];
+
+    & > div:has(> [data-slot="calendar-heading"]) {
+      display: contents;
+    }
+  }
+
+  :is(
+    [data-slot="calendar-heading"],
+    coss-calendar-dropdowns,
+    [data-slot="calendar-dropdowns"],
+    coss-calendar-caption,
+    [data-slot="calendar-caption"]
+  ) {
+    @apply relative z-2 mb-1 flex h-(--cell-size) items-center justify-center
+      px-1 text-base sm:text-sm;
+  }
+
+  :is(
+    [data-slot="calendar-heading"],
+    coss-calendar-dropdowns,
+    [data-slot="calendar-dropdowns"]
+  ) {
+    @apply col-start-2 row-start-1;
+  }
+
+  :is(
+    [data-slot="calendar-heading"],
+    coss-calendar-caption,
+    [data-slot="calendar-caption"]
+  ) {
+    @apply font-medium;
+  }
+
+  :is(coss-calendar-dropdowns, [data-slot="calendar-dropdowns"]) {
+    @apply gap-1.5 *:[span]:font-medium;
+  }
+
+  :is([data-slot="calendar-previous"], [data-slot="calendar-next"]) {
+    @apply relative z-1 row-start-1 flex size-(--cell-size) items-center
+      justify-center rounded-lg text-base text-foreground hover:bg-accent
+      sm:text-sm [&_svg:not([class*='opacity-'])]:opacity-80
+      [&_svg:not([class*='size-'])]:size-4.5
+      sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none
+      [&_svg]:shrink-0;
+
+    & > svg {
+      @apply rtl:rotate-180;
+    }
+  }
+
+  [data-slot="calendar-previous"] {
+    @apply col-start-1;
+  }
+
+  [data-slot="calendar-next"] {
+    @apply col-start-3;
+  }
+
+  /* The select is the whole box, so a press anywhere on it opens the list. */
+  :is(ui-calendar-month-select, ui-calendar-year-select) {
+    @apply relative inline-flex;
+
+    & > select {
+      @apply field-sizing-content h-9 appearance-none rounded-lg border
+        border-input bg-transparent ps-[calc(--spacing(3)-1px)] pe-8.25
+        font-medium text-base text-foreground shadow-xs/5 outline-none
+        *:[option]:bg-popover focus:border-ring focus:ring-[3px]
+        focus:ring-ring/50 sm:h-8 sm:pe-7.75 sm:text-sm;
+    }
+
+    & > svg {
+      @apply pointer-events-none absolute inset-y-0 end-2 my-auto size-4.5 opacity-80 sm:size-4;
+    }
+  }
+
+  /* Several months: each has its own caption, and the first and last share
+     their row with the buttons. */
+  :is(coss-calendar-months, [data-slot="calendar-months"]) {
+    @apply col-span-full row-start-1 flex flex-col gap-2 sm:flex-row;
+  }
+
+  :is(coss-calendar-month, [data-slot="calendar-month"]) {
+    @apply w-full;
+  }
+
+  :is(coss-calendar-caption, [data-slot="calendar-caption"]) {
+    @apply mx-(--cell-size);
+  }
+
+  [data-slot="calendar-grid"] {
+    @apply col-span-full;
+  }
+
+  [data-slot="calendar-weekday"] {
+    @apply table-cell size-(--cell-size) p-0 text-center text-xs font-medium
+      text-muted-foreground/72 align-middle;
+  }
+
+  [data-slot="calendar-week-number"] {
+    @apply table-cell size-(--cell-size) min-w-(--cell-size) p-0 text-center
+      text-xs font-medium text-muted-foreground/72 align-middle;
+  }
+
+  /* coss renders each date as a size-(--cell-size) button inside a td with
+     py-px, so a week row is the cell size plus 2px and the painted day is a
+     cell-size square with 1px above and below it. UI SDK's day is the grid
+     cell itself, so it takes the td's size and paints the button's box on
+     ::before, inset by that 1px. Its text is not selected by a press or a
+     double click, as in a button. */
+  [data-slot="calendar-day"] {
+    @apply relative isolate table-cell h-[calc(var(--cell-size)+2px)]
+      w-(--cell-size) min-w-(--cell-size) cursor-default select-none py-px
+      text-center text-base text-foreground align-middle outline-none
+      before:absolute before:inset-x-0 before:inset-y-px before:-z-1
+      before:rounded-lg sm:text-sm [&_svg:not([class*='opacity-'])]:opacity-80
+      [&_svg:not([class*='size-'])]:size-4.5
+      sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none
+      [&_svg]:shrink-0 [&>svg]:mx-auto;
+
+    &:not([data-selected]) {
+      @apply hover:before:bg-accent;
+    }
+
+    &:focus-visible {
+      @apply z-1 before:ring-[3px] before:ring-ring/50;
+    }
+
+    &[data-selected] {
+      @apply text-primary-foreground before:bg-primary;
+    }
+
+    &[data-range-middle] {
+      @apply before:rounded-none;
+    }
+
+    &[data-range-end]:not([data-range-start]) {
+      @apply before:rounded-s-none;
+    }
+
+    &[data-range-start]:not([data-range-end]) {
+      @apply before:rounded-e-none;
+    }
+
+    &[data-range-middle][data-selected] {
+      @apply text-foreground before:bg-accent;
+    }
+
+    &[data-preview]:not([data-selected]) {
+      @apply text-accent-foreground before:bg-accent;
+    }
+
+    &[data-outside] {
+      @apply text-muted-foreground/72;
+    }
+
+    &[data-selected][data-outside] {
+      @apply bg-accent/50;
+
+      &:not([data-range-middle]) {
+        @apply text-primary-foreground;
+      }
+    }
+
+    &[data-disabled] {
+      @apply pointer-events-none line-through opacity-64;
+
+      &:not([data-selected]) {
+        @apply text-muted-foreground/72;
+      }
+    }
+
+    &[data-selected]:not([data-range-middle]) {
+      @apply before:transition-[border-radius,box-shadow];
+    }
+
+    &[data-today] {
+      @apply after:pointer-events-none after:absolute
+        after:bottom-[calc(--spacing(1)+1px)] after:start-1/2 after:z-1
+        after:size-[3px] after:-translate-x-1/2 after:rounded-full
+        after:bg-primary;
+    }
+
+    &[data-today][data-selected]:not([data-range-middle]) {
+      @apply after:bg-background;
+    }
+
+    &[data-today][data-disabled] {
+      @apply after:bg-foreground/30;
+    }
+  }
+
+  /* A date of another month that is not shown keeps its empty cell. */
+  [data-slot="calendar-grid"] [role="gridcell"]:not([data-slot]) {
+    @apply size-(--cell-size);
+  }
+
+  /* The days of a month past min or max are left out too. A range being
+     picked also disables days, and those stay. */
+  [data-slot="calendar"]:not([data-disabled], [data-mode="range"])
+    [data-slot="calendar-day"][data-outside][data-disabled]:not(
+      [data-unavailable]
+    ) {
+    @apply invisible h-(--cell-size);
+  }
+}

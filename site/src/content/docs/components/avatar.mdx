@@ -1,0 +1,229 @@
+---
+title: Avatar
+description: An image element with a fallback for representing the user.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/avatar
+---
+
+<ComponentPreview name="p-avatar-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/avatar
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/avatar.ts" title="components/ui/coss/avatar.ts" />
+
+<ComponentSource src="wc/generated/source/avatar.css" title="components/ui/coss/avatar.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/avatar"
+```
+
+```html
+<ui-avatar>
+  <img src="/avatars/01.png" alt="User avatar" />
+  <ui-avatar-fallback>JD</ui-avatar-fallback>
+</ui-avatar>
+```
+
+The image is a plain `<img>`, a direct child of `ui-avatar`. When it
+fails to load, or is still loading, the fallback shows instead.
+
+## Sizing
+
+Every dimension of an avatar comes from one inherited custom property, `--avatar-size`. It defaults to 32px, and the font size, the group overlap, the gap and the initials nudge are all derived from it.
+
+Set it on the avatar, on a group, or on any ancestor:
+
+```html
+<ui-avatar class="[--avatar-size:--spacing(12)]">…</ui-avatar>
+
+<coss-avatar-group class="[--avatar-size:--spacing(6)]">…</coss-avatar-group>
+
+<div class="[--avatar-size:--spacing(10)]">
+  <!-- every avatar below is 40px -->
+</div>
+```
+
+A `size-*` utility still resizes a single avatar, because it replaces the base size utility. It does **not** update `--avatar-size`, so the font size and any group geometry stay at the inherited value. Prefer `--avatar-size` and reach for `size-*` only when you want the box to change and nothing else.
+
+<ComponentPreview name="p-avatar-3" />
+
+Because the property is inherited, one declaration on a container sizes every avatar inside it.
+
+## Anatomy
+
+```html
+<ui-avatar>
+  <img src="…" alt="…" />
+  <ui-avatar-fallback></ui-avatar-fallback>
+</ui-avatar>
+
+<coss-avatar-group>
+  <ui-avatar>…</ui-avatar>
+  <ui-avatar class="coss-avatar-group-count">
+    <ui-avatar-fallback>+2</ui-avatar-fallback>
+  </ui-avatar>
+</coss-avatar-group>
+```
+
+## API Reference
+
+### Avatar
+
+The `ui-avatar` root element, round by default and sized from
+`--avatar-size`. Size, radius and every other look are utility
+classes on the element, for example `class="rounded-lg"` or
+`class="[--avatar-size:--spacing(12)]"`.
+
+To make an avatar interactive, put it inside a native `<button>` or
+`<a>`, with the image as its direct child:
+
+```html
+<button type="button" aria-label="Open Frida Kahlo's profile">
+  <ui-avatar>
+    <img src="…" alt="" />
+    <ui-avatar-fallback aria-hidden="true">FK</ui-avatar-fallback>
+  </ui-avatar>
+</button>
+```
+
+An interactive avatar needs an accessible name. Give the button or
+link an `aria-label` and use `alt=""` on the image, as above; a
+fallback-only avatar has no image text, so the label is the name.
+
+### AvatarImage
+
+A plain `<img>` element, a direct child of `ui-avatar`. The
+`ui-avatar` element shows the fallback while the image loads or when
+it fails, and hides it once the image loads. Native `loading="lazy"`
+works without extra attributes.
+
+### AvatarFallback
+
+`ui-avatar-fallback`, shown while the image loads or when it fails,
+and whenever no image is given.
+
+| Attribute | Values | Default | Description |
+| --------- | ------ | ------- | ----------- |
+| `delay` | Number (milliseconds) | `0` | Milliseconds to wait before showing the fallback |
+
+It inherits its font size from the avatar, so it scales
+automatically. Override it on the fallback when a specific size is
+needed:
+
+```html
+<ui-avatar-fallback class="text-[10px]">JD</ui-avatar-fallback>
+```
+
+### AvatarGroup
+
+`coss-avatar-group` lays out overlapping avatars. Each avatar is
+masked with a circle matching its neighbour, so the avatars are
+separated by a **transparent gap rather than a ring**. The stack
+therefore holds its shape on gradients, images and translucent
+panels, where a ring tinted with the page background would not.
+
+| Attribute | Values | Default | Description |
+| --------- | ------ | ------- | ----------- |
+| `data-topmost` | `"first"`, `"last"` | `"first"` | Which end of the stack stays a whole circle. |
+
+Omit `data-topmost` for `"first"`, or write `data-topmost="last"` for
+the conventional order.
+
+Geometry is derived from the inherited `--avatar-size`, so sizing a
+stack is the same gesture as sizing one avatar. Three further
+properties tune the layout, and all of them inherit:
+
+| Property           | Default                          | Description                              |
+| ------------------ | -------------------------------- | ---------------------------------------- |
+| `--avatar-overlap` | `calc(var(--avatar-size) * 0.3)` | How far each avatar sits over the previous one. |
+| `--avatar-gap`     | `calc(var(--avatar-size) / 16)`  | Thickness of the transparent gap.        |
+| `--avatar-nudge`   | `calc((var(--avatar-overlap) + var(--avatar-gap)) * 0.3)` | How far initials shift out of the clipped edge. Set to `0` to centre them geometrically. |
+
+```html
+<coss-avatar-group class="[--avatar-size:--spacing(12)] [--avatar-overlap:--spacing(7)]">
+  …
+</coss-avatar-group>
+```
+
+**Constraints worth knowing:**
+
+- Every avatar in a group must be the same size. The mask is positioned from the group's `--avatar-size`, so a per-avatar override misplaces the cut. Set the size on the group.
+- A status dot or badge on a clipped avatar is clipped with it, and is cropped to the circle. Put one on the avatar that stays whole — the first with `topmost="first"`, the last with `topmost="last"`.
+- Browsers without `mask-composite` (Chrome and Edge 111–119) fall back to a plain overlap with no gap. Nothing else degrades.
+
+### AvatarGroupCount
+
+The "+N" chip that ends a group: a `ui-avatar` with the
+`coss-avatar-group-count` class and a fallback inside, so it is sized,
+overlapped and clipped like its neighbours; its label uses
+`text-muted-foreground`.
+
+```html
+<coss-avatar-group>
+  <ui-avatar>…</ui-avatar>
+  <ui-avatar class="coss-avatar-group-count">
+    <ui-avatar-fallback>+2</ui-avatar-fallback>
+  </ui-avatar>
+</coss-avatar-group>
+```
+
+## Examples
+
+### Fallback Only
+
+<ComponentPreview name="p-avatar-2" />
+
+### Different Radius
+
+<ComponentPreview name="p-avatar-4" />
+
+### Group Avatars
+
+<ComponentPreview name="p-avatar-5" />
+
+### Last Avatar On Top
+
+Set `data-topmost="last"` for the conventional order, where the last avatar is the one left intact.
+
+<ComponentPreview name="p-avatar-16" />
+
+## Changelog
+
+- [October 18, 2026](/docs/changelog#avatar-group-clipping-and-inherited-sizing) — **`AvatarGroup`** and **`AvatarGroupCount`** added; overlapping avatars are separated by a transparent clipped gap instead of a ring. **`Avatar`** now derives its box, type and group geometry from the inherited **`--avatar-size`**. **`AvatarFallback`** moves from **`bg-muted`** to **`bg-border`**, and **`Avatar`** no longer paints **`bg-background`**.

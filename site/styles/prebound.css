@@ -1,0 +1,34 @@
+/* What UI SDK writes itself is not in the markup, since it would take it as the
+   author's own. Until the element is defined, the text captured at build time
+   shows in its place, or a plain copy of the content (prebind.mjs). */
+@layer base {
+  :is(ui-select-value, ui-calendar-heading)[data-prebound-label]:not(
+      :defined
+    )::before {
+    content: attr(data-prebound-label);
+  }
+
+  [data-prebound="weeks"] {
+    display: table-row-group;
+
+    & > * {
+      display: table-row;
+    }
+
+    & > * > [role="gridcell"] {
+      display: table-cell;
+    }
+  }
+
+  ui-calendar-weeks:defined + [data-prebound],
+  :is(
+      ui-calendar-month-select,
+      ui-calendar-year-select,
+      ui-combobox-chips
+    ):defined
+    > [data-prebound],
+  :is(ui-calendar-month-select, ui-calendar-year-select):not(:defined)
+    > select:not([data-prebound]) {
+    display: none !important;
+  }
+}

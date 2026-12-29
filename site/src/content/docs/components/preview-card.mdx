@@ -1,0 +1,121 @@
+---
+title: Preview Card
+description: A popup that appears when a link is hovered, showing a preview for sighted users.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/hover-card
+---
+
+<ComponentPreview name="p-preview-card-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/preview-card
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/preview-card.ts" title="components/ui/coss/preview-card.ts" />
+
+<ComponentSource src="wc/generated/source/preview-card.css" title="components/ui/coss/preview-card.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/preview-card"
+```
+
+```html
+<ui-hover-card>
+  <ui-hover-card-trigger>
+    <ui-button>
+      <button data-variant="ghost">coss.com/ui</button>
+    </ui-button>
+  </ui-hover-card-trigger>
+  <ui-hover-card-content hidden>
+    <p>Preview Card Content</p>
+  </ui-hover-card-content>
+</ui-hover-card>
+```
+
+The trigger wraps your own link or button, and pressing it keeps its
+normal behaviour. The card opens after a pause on hover or keyboard
+focus, and closes when the pointer leaves, on Escape, or when focus
+leaves. The content starts with the `hidden` attribute.
+
+## Anatomy
+
+```html
+<ui-hover-card>
+  <ui-hover-card-trigger>
+    <a href="/"></a>
+  </ui-hover-card-trigger>
+  <ui-hover-card-content hidden></ui-hover-card-content>
+</ui-hover-card>
+```
+
+## API Reference
+
+The behaviour comes from UI SDK's [Hover Card](https://ui-sdk.dev/docs/web-components/components/hover-card). The coss preview card is the `ui-hover-card` element with the coss look on its content.
+
+### HoverCard
+
+The `ui-hover-card` root element.
+
+| Attribute | Values | Default |
+| --------- | ------ | ------- |
+| `delay` | Milliseconds the pointer rests before opening | `600` |
+| `close-delay` | Milliseconds before closing after the pointer leaves | `300` |
+| `disabled` | Boolean attribute | `false` |
+| `open` | Property for control; the attribute sets the start | `false` |
+| `default-open` | Boolean attribute | `false` |
+
+Listen for `openchange` on the root; its detail is
+`{ value, reason, event }`, and calling `preventDefault()` cancels
+the change. `openchangecomplete` fires after the animation.
+
+### HoverCardTrigger
+
+`ui-hover-card-trigger`, wrapping the native link or button.
+
+### HoverCardContent
+
+`ui-hover-card-content`, the preview card, starting with the
+`hidden` attribute.
+
+| Attribute | Values | Default |
+| --------- | ------ | ------- |
+| `side` | `"top"`, `"bottom"`, `"left"`, `"right"` | `"bottom"` |
+| `align` | `"start"`, `"center"`, `"end"` | `"center"` |
+| `side-offset` | Pixels from the trigger | `4` |
+| `align-offset` | Pixels along the trigger | `0` |
+| `collision-padding` | Pixels kept from the window edges | |

@@ -1,0 +1,31 @@
+<ui-menu>
+  <ui-menu-context-trigger
+    tabindex="0"
+    class="flex h-32 w-full max-w-sm items-center justify-center rounded-lg
+      border border-dashed text-muted-foreground text-sm"
+  >
+    Right click here
+  </ui-menu-context-trigger>
+  <ui-menu-content>
+    <ui-menu-item value="edit">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"></path><path d="m15 5 4 4"></path></svg>
+      Edit
+      <kbd data-slot="menu-shortcut">⌘E</kbd>
+    </ui-menu-item>
+    <ui-menu-item value="copy">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+      Copy
+      <kbd data-slot="menu-shortcut">⌘C</kbd>
+    </ui-menu-item>
+    <ui-menu-item value="share">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-share" aria-hidden="true"><path d="M12 2v13"></path><path d="m16 6-4-4-4 4"></path><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path></svg>
+      Share
+    </ui-menu-item>
+    <ui-menu-separator></ui-menu-separator>
+    <ui-menu-item value="delete" data-variant="destructive">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash" aria-hidden="true"><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"></path><path d="M3 6h18"></path><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>
+      Delete
+      <kbd data-slot="menu-shortcut">⌘⌫</kbd>
+    </ui-menu-item>
+  </ui-menu-content>
+</ui-menu>

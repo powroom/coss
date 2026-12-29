@@ -1,0 +1,15 @@
+<ui-field>
+  <ui-field-label>Email</ui-field-label>
+  <ui-input>
+    <input placeholder="Enter your email" required type="email" />
+  </ui-input>
+  <div class="flex w-full flex-col gap-2">
+    <p class="text-destructive-foreground text-xs" data-error hidden></p>
+    <div class="w-full rounded-md bg-muted p-2">
+      <pre
+        class="max-h-60 overflow-y-auto font-mono text-xs [scrollbar-width:none]"
+        data-validity
+      ></pre>
+    </div>
+  </div>
+</ui-field>

@@ -1,0 +1,155 @@
+---
+title: Pagination
+description: A pagination with page navigation, next and previous links.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/pagination
+---
+
+<ComponentPreview name="p-pagination-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/pagination
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/pagination.ts" title="components/ui/coss/pagination.ts" />
+
+<ComponentSource src="wc/generated/source/pagination.css" title="components/ui/coss/pagination.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/pagination"
+```
+
+```html
+<ui-pagination aria-label="pagination" page-count="10" default-page="2">
+  <ui-pagination-list>
+    <ui-pagination-item>
+      <ui-pagination-previous>
+        <a class="coss-button" href="#" aria-label="Go to previous page">
+          Previous
+        </a>
+      </ui-pagination-previous>
+    </ui-pagination-item>
+    <ui-pagination-item>
+      <ui-pagination-link page="1">
+        <a class="coss-button" data-variant="ghost" data-size="icon" href="#">
+          1
+        </a>
+      </ui-pagination-link>
+    </ui-pagination-item>
+    <ui-pagination-item>
+      <ui-pagination-ellipsis></ui-pagination-ellipsis>
+    </ui-pagination-item>
+    <ui-pagination-item>
+      <ui-pagination-next>
+        <a class="coss-button" href="#" aria-label="Go to next page">Next</a>
+      </ui-pagination-next>
+    </ui-pagination-item>
+  </ui-pagination-list>
+</ui-pagination>
+```
+
+Write the page links out with a `page` attribute on each
+`ui-pagination-link`, or put one link in a `<template>` in the list
+and let the element render the range from `page-count`, with the
+page number in each empty button. The current page's link gets
+`aria-current="page"` and `data-current`. Wrap a `<button>`, or an
+`<a>` when the pagination's `getHref` property maps pages to URLs.
+
+## Anatomy
+
+```html
+<ui-pagination aria-label="pagination">
+  <ui-pagination-list>
+    <ui-pagination-item>
+      <ui-pagination-previous>
+        <button></button>
+      </ui-pagination-previous>
+    </ui-pagination-item>
+    <ui-pagination-item>
+      <ui-pagination-link page="1">
+        <button></button>
+      </ui-pagination-link>
+    </ui-pagination-item>
+    <ui-pagination-item>
+      <ui-pagination-ellipsis></ui-pagination-ellipsis>
+    </ui-pagination-item>
+    <ui-pagination-item>
+      <ui-pagination-next>
+        <button></button>
+      </ui-pagination-next>
+    </ui-pagination-item>
+  </ui-pagination-list>
+</ui-pagination>
+```
+
+## API Reference
+
+The behaviour comes from UI SDK's [Pagination](https://ui-sdk.dev/docs/web-components/components/pagination).
+
+### Pagination
+
+The `ui-pagination` root element, a navigation landmark.
+
+| Attribute | Values | Default |
+| --------- | ------ | ------- |
+| `page-count` | Number of pages | |
+| `total`, `page-size` | Item count and items per page, for `page-count` | |
+| `default-page` | Page it starts on, from 1 | `1` |
+| `siblings` | Pages shown on each side of the current one | |
+| `boundaries` | Pages always shown at each end | |
+| `disabled` | Boolean attribute: every page and step does nothing | `false` |
+| `page` | Property for control | |
+
+Listen for `pagechange` on the root; its detail is
+`{ value, reason, event, source }`, and calling `preventDefault()`
+keeps the current page and stops a link from navigating.
+
+### PaginationLink
+
+`ui-pagination-link`, wrapping a button or link, with a `page`
+attribute when written out by hand. The look comes from the wrapped
+element: give it `coss-button` with `data-variant="ghost"` and
+`data-size="icon"` for a page number.
+
+### PaginationPrevious and PaginationNext
+
+`ui-pagination-previous` and `ui-pagination-next`, wrapping a
+button or link with an aria-label, a chevron and a text span. At the
+end they go to, the wrapped element gets `aria-disabled` and
+`data-disabled` and does nothing, while staying in the tab order.
+The text span hides on small screens, below the `sm` breakpoint.

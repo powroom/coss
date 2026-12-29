@@ -1,0 +1,54 @@
+<div class="flex gap-2">
+  <ui-popover-trigger for="p-popover-3-pop" payload="notifications">
+    <ui-button>
+      <button
+        data-variant="outline"
+        data-size="icon"
+        aria-label="Notifications"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bell" aria-hidden="true"><path d="M10.268 21a2 2 0 0 0 3.464 0"></path><path d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"></path></svg>
+      </button>
+    </ui-button>
+  </ui-popover-trigger>
+  <ui-popover-trigger for="p-popover-3-pop" payload="profile">
+    <ui-button>
+      <button data-variant="outline" data-size="icon" aria-label="Profile">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      </button>
+    </ui-button>
+  </ui-popover-trigger>
+  <ui-popover id="p-popover-3-pop">
+    <ui-popover-content class="min-w-auto" hidden>
+      <div data-payload="notifications">
+        <ui-popover-title class="text-base/(--text-base--line-height)">
+          Notifications
+        </ui-popover-title>
+        <ui-popover-description>
+          You have no new notifications at this time.
+        </ui-popover-description>
+      </div>
+      <div class="w-48" data-payload="profile" hidden>
+        <div class="flex items-center gap-3">
+          <ui-avatar>
+            <img
+              alt="Mark Andersson"
+              src="https://images.unsplash.com/photo-1543610892-0b1f7e6d8ac1?w=128&amp;h=128&amp;dpr=2&amp;q=80"
+            />
+            <ui-avatar-fallback>MA</ui-avatar-fallback>
+          </ui-avatar>
+          <div class="min-w-0 flex-1">
+            <h4 class="line-clamp-1 font-medium text-sm">Mark Andersson</h4>
+            <div class="flex items-center gap-3 text-muted-foreground text-xs">
+              Product Designer
+            </div>
+          </div>
+        </div>
+        <ui-button>
+          <button class="mt-3 w-full" data-variant="outline" data-size="sm">
+            Log out
+          </button>
+        </ui-button>
+      </div>
+    </ui-popover-content>
+  </ui-popover>
+</div>

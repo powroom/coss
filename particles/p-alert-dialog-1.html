@@ -1,0 +1,29 @@
+<ui-alert-dialog>
+  <ui-alert-dialog-trigger>
+    <ui-button>
+      <button data-variant="destructive-outline">Delete Account</button>
+    </ui-button>
+  </ui-alert-dialog-trigger>
+  <ui-alert-dialog-backdrop hidden></ui-alert-dialog-backdrop>
+  <ui-alert-dialog-content hidden>
+    <coss-alert-dialog-header>
+      <ui-alert-dialog-title>Are you absolutely sure?</ui-alert-dialog-title>
+      <ui-alert-dialog-description>
+        This action cannot be undone. This will permanently delete your account
+        and remove your data from our servers.
+      </ui-alert-dialog-description>
+    </coss-alert-dialog-header>
+    <coss-alert-dialog-footer>
+      <ui-alert-dialog-close>
+        <ui-button>
+          <button data-variant="ghost">Cancel</button>
+        </ui-button>
+      </ui-alert-dialog-close>
+      <ui-alert-dialog-close>
+        <ui-button>
+          <button data-variant="destructive">Delete Account</button>
+        </ui-button>
+      </ui-alert-dialog-close>
+    </coss-alert-dialog-footer>
+  </ui-alert-dialog-content>
+</ui-alert-dialog>

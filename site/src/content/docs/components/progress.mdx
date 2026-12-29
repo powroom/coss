@@ -1,0 +1,128 @@
+---
+title: Progress
+description: Displays the status of a task that takes a long time.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/progress
+---
+
+<ComponentPreview name="p-progress-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/progress
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/progress.ts" title="components/ui/coss/progress.ts" />
+
+<ComponentSource src="wc/generated/source/progress.css" title="components/ui/coss/progress.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/progress"
+```
+
+```html
+<ui-progress value="40">
+  <ui-progress-track>
+    <ui-progress-indicator></ui-progress-indicator>
+  </ui-progress-track>
+</ui-progress>
+```
+
+If you write children inside `ui-progress`, include
+`ui-progress-track` and `ui-progress-indicator` in them. Without any
+children, the element renders a default track and indicator for you.
+
+`ui-progress-value` fills itself with the formatted value. Set the
+root's `format` property to a function or to `Intl.NumberFormat`
+options to format it yourself, as in the last example below.
+
+## Anatomy
+
+```html
+<ui-progress value="60">
+  <ui-progress-label></ui-progress-label>
+  <ui-progress-value></ui-progress-value>
+  <ui-progress-track>
+    <ui-progress-indicator></ui-progress-indicator>
+  </ui-progress-track>
+</ui-progress>
+```
+
+Label and value are optional.
+
+## API Reference
+
+### Progress
+
+The `ui-progress` root element.
+
+| Attribute | Values                         | Default |
+| --------- | ------------------------------ | ------- |
+| `value`   | Number                         |         |
+| `min`     | Number                         | `0`     |
+| `max`     | Number                         | `100`   |
+| `format`  | Property: function or `Intl.NumberFormat` options | Percent |
+
+### ProgressTrack
+
+`ui-progress-track`, the container for the indicator.
+
+### ProgressIndicator
+
+`ui-progress-indicator`, the visual bar showing the current progress.
+
+### ProgressLabel
+
+`ui-progress-label`, the label text. It names the progress bar for
+screen readers.
+
+### ProgressValue
+
+`ui-progress-value`, filled with the formatted value.
+
+## Examples
+
+### With Label and Value
+
+<ComponentPreview name="p-progress-2" />
+
+### With Formatted Value
+
+<ComponentPreview name="p-progress-3" />
+
+The value shows `502 / 512`, from setting the root's `format`
+property to `` (value) => `${value} / 512` `` in the particle's script.

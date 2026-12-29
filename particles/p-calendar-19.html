@@ -1,0 +1,143 @@
+<div class="flex max-sm:flex-col">
+  <ui-calendar weekday-format="two-letter" class="max-sm:pb-3 sm:pe-5">
+    <ui-calendar-previous>
+      <button aria-label="Go to the Previous Month">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+      </button>
+    </ui-calendar-previous>
+    <ui-calendar-heading></ui-calendar-heading>
+    <ui-calendar-next>
+      <button aria-label="Go to the Next Month">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+      </button>
+    </ui-calendar-next>
+    <ui-calendar-grid>
+      <ui-calendar-weekdays>
+        <template>
+          <ui-calendar-weekday></ui-calendar-weekday>
+        </template>
+      </ui-calendar-weekdays>
+      <ui-calendar-weeks>
+        <template>
+          <ui-calendar-day></ui-calendar-day>
+        </template>
+      </ui-calendar-weeks>
+    </ui-calendar-grid>
+  </ui-calendar>
+  <div class="relative w-full max-sm:h-48 sm:w-40">
+    <div class="absolute inset-0 max-sm:border-t">
+      <ui-scroll-area
+        class="h-full sm:border-s"
+        data-overscroll-contain
+        data-scrollbar-gutter
+        data-scroll-fade
+      >
+        <ui-scroll-area-viewport>
+          <ui-scroll-area-content>
+            <div class="flex flex-col gap-3 py-3 sm:pt-0 sm:pb-2">
+              <div
+                class="flex shrink-0 items-center font-medium text-sm sm:h-8 sm:px-5"
+                data-day
+              ></div>
+              <ui-toggle-group class="grid w-full gap-1.5 max-sm:grid-cols-2 sm:px-5">
+                <ui-toggle disabled value="09:00">
+                  <button data-size="sm" data-variant="outline" type="button">
+                    09:00
+                  </button>
+                </ui-toggle>
+                <ui-toggle disabled value="09:30">
+                  <button data-size="sm" data-variant="outline" type="button">
+                    09:30
+                  </button>
+                </ui-toggle>
+                <ui-toggle value="10:00">
+                  <button data-size="sm" data-variant="outline" type="button">
+                    10:00
+                  </button>
+                </ui-toggle>
+                <ui-toggle value="10:30">
+                  <button data-size="sm" data-variant="outline" type="button">
+                    10:30
+                  </button>
+                </ui-toggle>
+                <ui-toggle value="11:00">
+                  <button data-size="sm" data-variant="outline" type="button">
+                    11:00
+                  </button>
+                </ui-toggle>
+                <ui-toggle value="11:30">
+                  <button data-size="sm" data-variant="outline" type="button">
+                    11:30
+                  </button>
+                </ui-toggle>
+                <ui-toggle disabled value="12:00">
+                  <button data-size="sm" data-variant="outline" type="button">
+                    12:00
+                  </button>
+                </ui-toggle>
+                <ui-toggle value="12:30">
+                  <button data-size="sm" data-variant="outline" type="button">
+                    12:30
+                  </button>
+                </ui-toggle>
+                <ui-toggle value="13:00">
+                  <button data-size="sm" data-variant="outline" type="button">
+                    13:00
+                  </button>
+                </ui-toggle>
+                <ui-toggle value="13:30">
+                  <button data-size="sm" data-variant="outline" type="button">
+                    13:30
+                  </button>
+                </ui-toggle>
+                <ui-toggle value="14:00">
+                  <button data-size="sm" data-variant="outline" type="button">
+                    14:00
+                  </button>
+                </ui-toggle>
+                <ui-toggle disabled value="14:30">
+                  <button data-size="sm" data-variant="outline" type="button">
+                    14:30
+                  </button>
+                </ui-toggle>
+                <ui-toggle disabled value="15:00">
+                  <button data-size="sm" data-variant="outline" type="button">
+                    15:00
+                  </button>
+                </ui-toggle>
+                <ui-toggle value="15:30">
+                  <button data-size="sm" data-variant="outline" type="button">
+                    15:30
+                  </button>
+                </ui-toggle>
+                <ui-toggle value="16:00">
+                  <button data-size="sm" data-variant="outline" type="button">
+                    16:00
+                  </button>
+                </ui-toggle>
+                <ui-toggle value="16:30">
+                  <button data-size="sm" data-variant="outline" type="button">
+                    16:30
+                  </button>
+                </ui-toggle>
+                <ui-toggle value="17:00">
+                  <button data-size="sm" data-variant="outline" type="button">
+                    17:00
+                  </button>
+                </ui-toggle>
+                <ui-toggle value="17:30">
+                  <button data-size="sm" data-variant="outline" type="button">
+                    17:30
+                  </button>
+                </ui-toggle>
+              </ui-toggle-group>
+            </div>
+          </ui-scroll-area-content>
+        </ui-scroll-area-viewport>
+        <ui-scroll-area-scrollbar orientation="vertical">
+          <ui-scroll-area-thumb></ui-scroll-area-thumb>
+        </ui-scroll-area-scrollbar>
+      </ui-scroll-area>
+    </div>
+  </div>
+</div>

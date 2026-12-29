@@ -1,0 +1,82 @@
+<coss-composer>
+  <form data-slot="composer" data-layout="stacked" class="w-full max-w-xl">
+    <ui-scroll-area data-overscroll-contain data-scroll-fade>
+      <ui-scroll-area-viewport>
+        <ui-scroll-area-content>
+          <coss-composer-input
+            contenteditable="true"
+            role="textbox"
+            aria-multiline="true"
+            aria-label="Message"
+            aria-placeholder="Write a message…"
+            data-placeholder="Write a message…"
+            data-empty
+          ></coss-composer-input>
+        </ui-scroll-area-content>
+      </ui-scroll-area-viewport>
+      <ui-scroll-area-scrollbar orientation="vertical">
+        <ui-scroll-area-thumb></ui-scroll-area-thumb>
+      </ui-scroll-area-scrollbar>
+    </ui-scroll-area>
+    <ui-popover>
+      <ui-popover-content
+        side="top"
+        align="start"
+        side-offset="4"
+        initial-focus="none"
+        final-focus="none"
+        hidden
+      >
+        <ui-scroll-area
+          data-overscroll-contain
+          data-scrollbar-gutter
+          data-scroll-fade
+        >
+          <ui-scroll-area-viewport>
+            <ui-scroll-area-content>
+              <coss-composer-list></coss-composer-list>
+            </ui-scroll-area-content>
+          </ui-scroll-area-viewport>
+          <ui-scroll-area-scrollbar orientation="vertical">
+            <ui-scroll-area-thumb></ui-scroll-area-thumb>
+          </ui-scroll-area-scrollbar>
+        </ui-scroll-area>
+      </ui-popover-content>
+    </ui-popover>
+    <coss-composer-actions>
+      <coss-composer-action-group>
+        <ui-button>
+          <button
+            data-variant="ghost"
+            data-size="icon"
+            type="button"
+            aria-label="Mention someone"
+            data-trigger="@"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-at-sign" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M16 8v5a3 3 0 0 0 6 0v-1a10 10 0 1 0-4 8"></path></svg>
+          </button>
+        </ui-button>
+        <ui-button>
+          <button
+            data-variant="ghost"
+            data-size="icon"
+            type="button"
+            aria-label="Insert an action"
+            data-trigger="/"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-square-slash" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><line x1="9" x2="15" y1="15" y2="9"></line></svg>
+          </button>
+        </ui-button>
+      </coss-composer-action-group>
+      <coss-composer-action-group data-align="end">
+        <coss-composer-submit>
+          <ui-button disabled>
+            <button data-size="icon" aria-label="Send message">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg>
+            </button>
+          </ui-button>
+        </coss-composer-submit>
+      </coss-composer-action-group>
+    </coss-composer-actions>
+  </form>
+</coss-composer>

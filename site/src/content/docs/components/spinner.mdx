@@ -1,0 +1,79 @@
+---
+title: Spinner
+description: An indicator that can be used to show a loading state.
+---
+
+<ComponentPreview name="p-spinner-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/spinner
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/spinner.ts" title="components/ui/coss/spinner.ts" />
+
+<ComponentSource src="wc/generated/source/spinner.css" title="components/ui/coss/spinner.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/spinner"
+```
+
+```html
+<coss-spinner></coss-spinner>
+```
+
+Size it with utilities on the element, for example `class="size-4"`.
+
+## Anatomy
+
+```html
+<coss-spinner></coss-spinner>
+```
+
+## API Reference
+
+### Spinner
+
+The `coss-spinner` element. It renders a spinning loader SVG inside
+itself.
+
+| Attribute | Values          | Default |
+| --------- | --------------- | ------- |
+| `class`   | Utility classes |         |
+
+## Examples
+
+### Input Group
+
+<ComponentPreview name="p-input-12" />
+
+### Button
+
+<ComponentPreview name="p-button-18" />

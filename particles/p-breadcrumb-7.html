@@ -1,0 +1,35 @@
+<nav aria-label="breadcrumb" data-slot="breadcrumb">
+  <ol data-slot="breadcrumb-list">
+    <li data-slot="breadcrumb-item">
+      <a data-slot="breadcrumb-link" href="/">Databases</a>
+    </li>
+    <li aria-hidden="true" data-slot="breadcrumb-separator" role="presentation">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right rtl:rotate-180" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+    </li>
+    <li data-slot="breadcrumb-item">
+      <ui-select default-value="orion">
+        <ui-select-trigger>
+          <button data-size="sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-database" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></svg>
+            <ui-select-value></ui-select-value>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevrons-up-down" aria-hidden="true"><path d="m7 15 5 5 5-5"></path><path d="m7 9 5-5 5 5"></path></svg>
+          </button>
+        </ui-select-trigger>
+        <ui-select-content>
+          <ui-select-item value="orion">
+            <ui-select-item-indicator></ui-select-item-indicator>
+            <ui-select-item-text>Orion</ui-select-item-text>
+          </ui-select-item>
+          <ui-select-item value="sigma">
+            <ui-select-item-indicator></ui-select-item-indicator>
+            <ui-select-item-text>Sigma</ui-select-item-text>
+          </ui-select-item>
+          <ui-select-item value="dorado">
+            <ui-select-item-indicator></ui-select-item-indicator>
+            <ui-select-item-text>Dorado</ui-select-item-text>
+          </ui-select-item>
+        </ui-select-content>
+      </ui-select>
+    </li>
+  </ol>
+</nav>

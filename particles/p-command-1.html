@@ -1,0 +1,120 @@
+<ui-dialog data-command-dialog>
+  <ui-dialog-trigger>
+    <ui-button>
+      <button data-variant="outline">
+        Open Command Palette
+        <kbd data-slot="kbd-group">
+          <kbd data-slot="kbd">⌘</kbd>
+          <kbd data-slot="kbd">J</kbd>
+        </kbd>
+      </button>
+    </ui-button>
+  </ui-dialog-trigger>
+  <ui-dialog-backdrop hidden></ui-dialog-backdrop>
+  <ui-dialog-viewport hidden>
+    <ui-dialog-content aria-label="Command palette" hidden>
+      <ui-command filter="contains">
+        <ui-command-input>
+          <coss-command-start-addon aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+          </coss-command-start-addon>
+          <input
+            aria-label="Search for apps and commands..."
+            placeholder="Search for apps and commands..."
+          />
+        </ui-command-input>
+        <coss-command-panel>
+          <ui-command-empty>No results found.</ui-command-empty>
+          <ui-scroll-area
+            data-overscroll-contain
+            data-scrollbar-gutter
+            data-scroll-fade
+          >
+            <ui-scroll-area-viewport>
+              <ui-scroll-area-content>
+                <ui-command-list>
+                  <ui-command-group>
+                    <ui-command-group-label>Suggestions</ui-command-group-label>
+                    <ui-command-item value="linear">
+                      <span class="flex-1">Linear</span>
+                      <kbd data-slot="command-shortcut">⌘L</kbd>
+                    </ui-command-item>
+                    <ui-command-item value="figma">
+                      <span class="flex-1">Figma</span>
+                      <kbd data-slot="command-shortcut">⌘F</kbd>
+                    </ui-command-item>
+                    <ui-command-item value="slack">
+                      <span class="flex-1">Slack</span>
+                      <kbd data-slot="command-shortcut">⌘S</kbd>
+                    </ui-command-item>
+                    <ui-command-item value="youtube">
+                      <span class="flex-1">YouTube</span>
+                      <kbd data-slot="command-shortcut">⌘Y</kbd>
+                    </ui-command-item>
+                    <ui-command-item value="raycast">
+                      <span class="flex-1">Raycast</span>
+                      <kbd data-slot="command-shortcut">⌘R</kbd>
+                    </ui-command-item>
+                  </ui-command-group>
+                  <ui-command-separator></ui-command-separator>
+                  <ui-command-group>
+                    <ui-command-group-label>Commands</ui-command-group-label>
+                    <ui-command-item value="clipboard-history">
+                      <span class="flex-1">Clipboard History</span>
+                      <kbd data-slot="command-shortcut">⌘⇧C</kbd>
+                    </ui-command-item>
+                    <ui-command-item value="import-extension">
+                      <span class="flex-1">Import Extension</span>
+                      <kbd data-slot="command-shortcut">⌘I</kbd>
+                    </ui-command-item>
+                    <ui-command-item value="create-snippet">
+                      <span class="flex-1">Create Snippet</span>
+                      <kbd data-slot="command-shortcut">⌘N</kbd>
+                    </ui-command-item>
+                    <ui-command-item value="system-preferences">
+                      <span class="flex-1">System Preferences</span>
+                      <kbd data-slot="command-shortcut">⌘,</kbd>
+                    </ui-command-item>
+                    <ui-command-item value="window-management">
+                      <span class="flex-1">Window Management</span>
+                      <kbd data-slot="command-shortcut">⌘⇧W</kbd>
+                    </ui-command-item>
+                  </ui-command-group>
+                  <ui-command-separator></ui-command-separator>
+                </ui-command-list>
+              </ui-scroll-area-content>
+            </ui-scroll-area-viewport>
+            <ui-scroll-area-scrollbar orientation="vertical">
+              <ui-scroll-area-thumb></ui-scroll-area-thumb>
+            </ui-scroll-area-scrollbar>
+          </ui-scroll-area>
+        </coss-command-panel>
+        <coss-command-footer>
+          <div class="flex items-center gap-4">
+            <div class="flex items-center gap-2">
+              <kbd data-slot="kbd-group">
+                <kbd data-slot="kbd">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg>
+                </kbd>
+                <kbd data-slot="kbd">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg>
+                </kbd>
+              </kbd>
+              <span>Navigate</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <kbd data-slot="kbd">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-corner-down-left" aria-hidden="true"><path d="M20 4v7a4 4 0 0 1-4 4H4"></path><path d="m9 10-5 5 5 5"></path></svg>
+              </kbd>
+              <span>Open</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <kbd data-slot="kbd">Esc</kbd>
+            <span>Close</span>
+          </div>
+        </coss-command-footer>
+      </ui-command>
+    </ui-dialog-content>
+  </ui-dialog-viewport>
+</ui-dialog>

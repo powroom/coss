@@ -1,0 +1,307 @@
+@reference "../../styles/reference.css";
+
+@layer coss.components {
+  [data-slot="combobox-input"]:not(:where([data-slot="combobox-chips"] *)) {
+    /* coss draws the 1px border on a wrapper around an h-8.5 (sm: h-7.5) input;
+       here the border is on the input itself, so each height adds the 2px border.
+       The line is as tall as the field, so that a selection fills it as in coss.
+       The faint line coss paints over the wrapper's border is in the border's
+       own colour, since an input has no ::before. */
+    @apply relative block h-9 w-full min-w-0 rounded-lg border border-input
+      bg-background px-[calc(--spacing(3)-1px)] text-base text-foreground
+      shadow-xs/5 ring-ring/24 transition-shadow outline-none leading-9
+      not-dark:bg-clip-padding
+      not-data-disabled:not-focus-visible:not-aria-invalid:border-b-[color-mix(in_srgb,black_4%,var(--input))]
+      dark:not-data-disabled:not-focus-visible:not-aria-invalid:border-b-input
+      dark:not-data-disabled:not-focus-visible:not-aria-invalid:border-t-[color-mix(in_srgb,white_6%,var(--input))]
+      placeholder:text-muted-foreground/72 autofill:bg-foreground/4
+      autofill:[-webkit-text-fill-color:var(--foreground)]
+      aria-invalid:border-destructive/36 focus-visible:border-ring
+      focus-visible:ring-[3px] focus-visible:aria-invalid:border-destructive/64
+      focus-visible:aria-invalid:ring-destructive/16 data-disabled:opacity-64
+      sm:h-8 sm:text-sm sm:leading-8 dark:bg-input/32
+      dark:autofill:bg-foreground/8 dark:aria-invalid:ring-destructive/24
+      [:disabled,:focus-visible,[aria-invalid]]:shadow-none;
+
+    &[data-size="sm"] {
+      @apply h-8 px-[calc(--spacing(2.5)-1px)] leading-8 sm:h-7 sm:leading-7;
+    }
+
+    &[data-size="lg"] {
+      @apply h-10 leading-10 sm:h-9 sm:leading-9;
+    }
+
+    &[type="search"] {
+      @apply [&::-webkit-search-cancel-button]:appearance-none
+        [&::-webkit-search-decoration]:appearance-none
+        [&::-webkit-search-results-button]:appearance-none
+        [&::-webkit-search-results-decoration]:appearance-none;
+    }
+
+    &[type="file"] {
+      @apply text-muted-foreground file:me-3 file:bg-transparent
+        file:font-medium file:text-foreground file:text-sm;
+    }
+  }
+
+  :is(coss-combobox-input-group, [data-slot="combobox-input-group"]) {
+    @apply relative block w-full text-foreground has-disabled:opacity-64;
+
+    /* The group fades as a whole, so the input inside it does not. */
+    & [data-slot="combobox-input"] {
+      @apply data-disabled:opacity-100;
+    }
+  }
+
+  [data-slot="combobox-input-group"] > [data-slot="combobox-start-addon"] {
+    @apply pointer-events-none absolute inset-y-0 start-px z-10 flex
+      items-center ps-[calc(--spacing(3)-1px)] opacity-80
+      has-[+*_[data-size=sm]]:ps-[calc(--spacing(2.5)-1px)]
+      [&_svg:not([class*='size-'])]:size-4.5
+      sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:-mx-0.5;
+  }
+
+  [data-slot="combobox-chips"] > [data-slot="combobox-start-addon"] {
+    @apply flex shrink-0 items-center ps-2 opacity-80
+      has-[~*_[data-size=sm]]:ps-1.5
+      has-[~*_[data-size=sm]]:has-[+[data-slot=combobox-chip]]:pe-1.5
+      has-[+[data-slot=combobox-chip]]:pe-2
+      [&_svg:not([class*='size-'])]:size-4.5
+      sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none
+      [&_svg]:-ms-0.5 [&_svg]:-me-1.5;
+  }
+
+  [data-slot="combobox-input-group"]:has([data-slot="combobox-start-addon"])
+    [data-slot="combobox-input"] {
+    @apply ps-[calc(--spacing(8.5)-1px)] sm:ps-[calc(--spacing(8)-1px)];
+  }
+
+  [data-slot="combobox-input-group"]:has([data-slot="combobox-start-addon"])
+    [data-slot="combobox-input"][data-size="sm"] {
+    @apply ps-[calc(--spacing(7.5)-1px)] sm:ps-[calc(--spacing(7)-1px)];
+  }
+
+  [data-slot="combobox-input-group"]:has(
+      [data-slot="combobox-trigger"],
+      [data-slot="combobox-clear"]
+    )
+    [data-slot="combobox-input"] {
+    @apply pe-7;
+  }
+
+  [data-slot="combobox-input-group"]:has(
+      [data-slot="combobox-trigger"],
+      [data-slot="combobox-clear"]
+    )
+    [data-slot="combobox-input"][data-size="sm"] {
+    @apply pe-6.5;
+  }
+
+  [data-slot="combobox-input-group"] [data-slot="combobox-trigger"] {
+    @apply absolute top-1/2 inline-flex size-8 shrink-0 -translate-y-1/2
+      cursor-pointer items-center justify-center rounded-md border
+      border-transparent opacity-80 outline-none transition-opacity end-0.5
+      pointer-coarse:after:absolute pointer-coarse:after:min-h-11
+      pointer-coarse:after:min-w-11 hover:opacity-100 sm:size-7
+      [&_svg:not([class*='size-'])]:size-4.5
+      sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none
+      [&_svg]:shrink-0;
+  }
+
+  [data-slot="combobox-input-group"] [data-slot="combobox-clear"] {
+    @apply absolute top-1/2 inline-flex size-8 shrink-0 -translate-y-1/2
+      cursor-pointer items-center justify-center rounded-md border
+      border-transparent opacity-80 outline-none transition-opacity end-0.5
+      pointer-coarse:after:absolute pointer-coarse:after:min-h-11
+      pointer-coarse:after:min-w-11 hover:opacity-100 sm:size-7
+      [&_svg:not([class*='size-'])]:size-4.5
+      sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none
+      [&_svg]:shrink-0;
+  }
+
+  /* The clear button takes the trigger's place while there is a value. */
+  [data-slot="combobox-input-group"]:has(
+      [data-slot="combobox-clear"]:not([hidden])
+    )
+    [data-slot="combobox-trigger"] {
+    @apply hidden;
+  }
+
+  [data-slot="combobox-input-group"]:has([data-size="sm"])
+    [data-slot="combobox-trigger"],
+  [data-slot="combobox-input-group"]:has([data-size="sm"])
+    [data-slot="combobox-clear"] {
+    @apply end-0;
+  }
+
+  [data-slot="combobox-chips"] {
+    @apply relative inline-flex min-h-9 w-full flex-wrap gap-1 rounded-lg border
+      border-input bg-background p-[calc(--spacing(1)-1px)] text-base
+      shadow-xs/5 outline-none ring-ring/24 transition-shadow
+      not-dark:bg-clip-padding *:min-h-7 before:pointer-events-none
+      before:absolute before:inset-0 before:rounded-[calc(var(--radius-lg)-1px)]
+      not-has-disabled:not-focus-within:not-aria-invalid:before:shadow-[0_1px_--theme(--color-black/4%)]
+      focus-within:border-ring focus-within:ring-[3px]
+      has-disabled:pointer-events-none has-data-[size=lg]:min-h-10
+      has-data-[size=sm]:min-h-8 has-aria-invalid:border-destructive/36
+      has-disabled:opacity-64
+      has-[:disabled,:focus-within,[aria-invalid]]:shadow-none
+      focus-within:has-aria-invalid:border-destructive/64
+      focus-within:has-aria-invalid:ring-destructive/16
+      has-data-[size=lg]:*:min-h-8 has-data-[size=sm]:*:min-h-6 sm:min-h-8
+      sm:text-sm sm:has-data-[size=lg]:min-h-9 sm:has-data-[size=sm]:min-h-7
+      sm:*:min-h-6 sm:has-data-[size=lg]:*:min-h-7
+      sm:has-data-[size=sm]:*:min-h-5 dark:not-has-disabled:bg-input/32
+      dark:has-aria-invalid:ring-destructive/24
+      dark:not-has-disabled:not-focus-within:not-aria-invalid:before:shadow-[0_-1px_--theme(--color-white/6%)];
+  }
+
+  [data-slot="combobox-chips"] [data-slot="combobox-input"] {
+    @apply block h-auto min-h-7 min-w-12 flex-1
+      text-base/(--text-base--line-height) text-foreground outline-none
+      sm:min-h-6 sm:text-sm/(--text-sm--line-height);
+
+    &[data-size="sm"] {
+      @apply min-h-6 sm:min-h-5;
+    }
+
+    &[data-size="lg"] {
+      @apply min-h-8 sm:min-h-7;
+    }
+
+    &:not([data-size="sm"]) {
+      @apply ps-2;
+    }
+
+    &[data-size="sm"] {
+      @apply ps-1.5;
+    }
+  }
+
+  [data-slot="combobox-chips"]:has(> [data-slot="combobox-chip"])
+    [data-slot="combobox-input"] {
+    @apply ps-0.5;
+  }
+
+  [data-slot="combobox-chip"] {
+    @apply flex items-center rounded-[calc(var(--radius-md)-1px)] bg-accent ps-2
+      font-medium text-accent-foreground text-sm outline-none
+      sm:text-xs/(--text-xs--line-height) [&_svg:not([class*='size-'])]:size-4
+      sm:[&_svg:not([class*='size-'])]:size-3.5;
+  }
+
+  [data-slot="combobox-chip-remove"] {
+    @apply h-full shrink-0 cursor-pointer px-1.5 opacity-80 hover:opacity-100
+      [&_svg:not([class*='size-'])]:size-4
+      sm:[&_svg:not([class*='size-'])]:size-3.5;
+  }
+
+  /* coss caps an element inside the popup's 1px border, so the popup is
+     the cap plus 2px. overflow-visible: a browser clips a popover, and the
+     faint line is drawn over the border. */
+  [data-slot="combobox-content"] {
+    @apply relative flex overflow-visible
+      max-h-[calc(min(var(--available-height),23rem)+2px)]
+      min-w-(--anchor-width) max-w-(--available-width)
+      origin-(--transform-origin) select-none flex-col rounded-lg border
+      bg-popover text-foreground not-dark:bg-clip-padding shadow-lg/5
+      transition-[scale,opacity] before:pointer-events-none before:absolute
+      before:inset-0 before:rounded-[calc(var(--radius-lg)-1px)]
+      before:shadow-[0_1px_--theme(--color-black/4%)]
+      dark:before:shadow-[0_-1px_--theme(--color-white/6%)];
+
+    &[hidden] {
+      display: none;
+    }
+
+    /* The list is anchored inside the input's border. */
+    :is(coss-combobox-input-group, :has(coss-combobox-input-group)) ~ & {
+      @apply min-w-[calc(var(--anchor-width)-2px)];
+    }
+
+    & > [data-slot="scroll-area"] {
+      @apply flex min-h-0 flex-1 flex-col;
+    }
+
+    & > [data-slot="scroll-area"] > [data-slot="scroll-area-viewport"] {
+      @apply min-h-0 flex-1;
+    }
+  }
+
+  /* Items that do not match stay in the list, hidden, so the list is empty
+     when it shows none. */
+  [data-slot="combobox-list"] {
+    @apply block;
+
+    &:has(> :not([hidden], template)) {
+      @apply scroll-py-1 p-1;
+    }
+  }
+
+  [data-slot="combobox-item"] {
+    @apply grid min-h-8
+      in-data-[side=none]:min-w-[calc(var(--anchor-width)+1.25rem)]
+      cursor-default grid-cols-[1rem_minmax(0,1fr)] items-center gap-2
+      rounded-sm py-1 ps-2 pe-4 text-base outline-none
+      data-disabled:pointer-events-none data-highlighted:bg-accent
+      data-highlighted:text-accent-foreground data-disabled:opacity-64
+      sm:min-h-7 sm:text-sm [&_svg:not([class*='size-'])]:size-4.5
+      sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none
+      [&_svg]:shrink-0;
+
+    & [data-slot="combobox-item-indicator"] {
+      @apply col-start-1 flex items-center;
+
+      &:not(:has(svg))::before {
+        @apply size-4.5 shrink-0 bg-current content-['']
+          [mask:var(--coss-icon-check)_center/contain_no-repeat] sm:size-4;
+      }
+    }
+
+    & [data-slot="combobox-item-icon"] {
+      @apply col-start-2 row-start-1 flex items-center;
+    }
+  }
+
+  [data-slot="combobox-item"] mark {
+    background: transparent;
+    color: inherit;
+    font-weight: inherit;
+  }
+
+  [data-slot="combobox-item-text"] {
+    @apply wrap-anywhere col-start-2 min-w-0;
+  }
+
+  [data-slot="combobox-list"][data-has-icons] [data-slot="combobox-item-text"] {
+    @apply row-start-1 ps-[26px] sm:ps-6;
+  }
+
+  [data-slot="combobox-separator"] {
+    @apply mx-2 my-1 block h-px bg-border last:hidden;
+  }
+
+  [data-slot="combobox-group"] {
+    @apply block [[role=group]+&]:mt-1.5;
+  }
+
+  /* UI SDK hides the separators while a search narrows the list. As in coss, a line stays
+     between two groups in view: the second one draws it. */
+  [data-slot="combobox-group"]:not([hidden])
+    ~ [data-slot="combobox-separator"][hidden]
+    + [data-slot="combobox-group"]::before {
+    @apply mx-2 my-1 block h-px bg-border content-[""];
+  }
+
+  [data-slot="combobox-group-label"] {
+    @apply block px-2 py-1.5 font-medium text-muted-foreground text-xs;
+  }
+
+  [data-slot="combobox-empty"] {
+    @apply block not-empty:p-2 text-center text-base text-muted-foreground sm:text-sm;
+  }
+
+  [data-slot="combobox-status"] {
+    @apply block px-3 py-2 font-medium text-muted-foreground text-xs empty:m-0 empty:p-0;
+  }
+}

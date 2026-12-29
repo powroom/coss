@@ -1,0 +1,46 @@
+<nav aria-label="breadcrumb" data-slot="breadcrumb">
+  <ol data-slot="breadcrumb-list">
+    <li data-slot="breadcrumb-item">
+      <a data-slot="breadcrumb-link" href="/">Home</a>
+    </li>
+    <li aria-hidden="true" data-slot="breadcrumb-separator" role="presentation">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right rtl:rotate-180" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+    </li>
+    <li data-slot="breadcrumb-item">
+      <ui-menu>
+        <ui-menu-trigger>
+          <ui-button>
+            <button
+              aria-label="More pages"
+              class="-m-1.5 text-muted-foreground"
+              data-size="icon-sm"
+              data-variant="ghost"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-folders" aria-hidden="true"><path d="M20 5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h2.5a1.5 1.5 0 0 1 1.2.6l.6.8a1.5 1.5 0 0 0 1.2.6z"></path><path d="M3 8.268a2 2 0 0 0-1 1.738V19a2 2 0 0 0 2 2h11a2 2 0 0 0 1.732-1"></path></svg>
+            </button>
+          </ui-button>
+        </ui-menu-trigger>
+        <ui-menu-content align="start">
+          <ui-menu-item as-child>
+            <a href="/docs">Docs</a>
+          </ui-menu-item>
+          <ui-menu-item as-child>
+            <a href="/particles">Particles</a>
+          </ui-menu-item>
+        </ui-menu-content>
+      </ui-menu>
+    </li>
+    <li aria-hidden="true" data-slot="breadcrumb-separator" role="presentation">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right rtl:rotate-180" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+    </li>
+    <li data-slot="breadcrumb-item">
+      <a data-slot="breadcrumb-link" href="/docs/">Components</a>
+    </li>
+    <li aria-hidden="true" data-slot="breadcrumb-separator" role="presentation">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right rtl:rotate-180" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+    </li>
+    <li data-slot="breadcrumb-item">
+      <coss-breadcrumb-page>Breadcrumb</coss-breadcrumb-page>
+    </li>
+  </ol>
+</nav>

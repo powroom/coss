@@ -1,0 +1,209 @@
+---
+title: Alert Dialog
+description: A dialog that requires user response to proceed.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/alert-dialog
+---
+
+<ComponentPreview name="p-alert-dialog-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/alert-dialog
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/alert-dialog.ts" title="components/ui/coss/alert-dialog.ts" />
+
+<ComponentSource src="wc/generated/source/alert-dialog.css" title="components/ui/coss/alert-dialog.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/alert-dialog"
+```
+
+```html
+<ui-alert-dialog>
+  <ui-alert-dialog-trigger>
+    <ui-button>
+      <button data-variant="destructive-outline">Delete Account</button>
+    </ui-button>
+  </ui-alert-dialog-trigger>
+  <ui-alert-dialog-backdrop hidden></ui-alert-dialog-backdrop>
+  <ui-alert-dialog-content hidden>
+    <coss-alert-dialog-header>
+      <ui-alert-dialog-title>Are you absolutely sure?</ui-alert-dialog-title>
+      <ui-alert-dialog-description>
+        This action cannot be undone. This will permanently delete your account
+        and remove your data from our servers.
+      </ui-alert-dialog-description>
+    </coss-alert-dialog-header>
+    <coss-alert-dialog-footer>
+      <ui-alert-dialog-close>
+        <ui-button>
+          <button data-variant="ghost">Cancel</button>
+        </ui-button>
+      </ui-alert-dialog-close>
+      <ui-alert-dialog-close>
+        <ui-button>
+          <button data-variant="destructive">Delete Account</button>
+        </ui-button>
+      </ui-alert-dialog-close>
+    </coss-alert-dialog-footer>
+  </ui-alert-dialog-content>
+</ui-alert-dialog>
+```
+
+Start the backdrop and content with the `hidden` attribute; the
+elements remove it when the dialog opens.
+
+## Anatomy
+
+```html
+<ui-alert-dialog>
+  <ui-alert-dialog-trigger>
+    <button></button>
+  </ui-alert-dialog-trigger>
+  <ui-alert-dialog-backdrop hidden></ui-alert-dialog-backdrop>
+  <ui-alert-dialog-content hidden>
+    <coss-alert-dialog-header>
+      <ui-alert-dialog-title></ui-alert-dialog-title>
+      <ui-alert-dialog-description></ui-alert-dialog-description>
+    </coss-alert-dialog-header>
+    <coss-alert-dialog-footer>
+      <ui-alert-dialog-close>
+        <button></button>
+      </ui-alert-dialog-close>
+    </coss-alert-dialog-footer>
+  </ui-alert-dialog-content>
+</ui-alert-dialog>
+```
+
+## API Reference
+
+### AlertDialog
+
+The `ui-alert-dialog` root element.
+
+### AlertDialogTrigger
+
+`ui-alert-dialog-trigger`, wrapping the native button that opens the
+dialog.
+
+### AlertDialogContent
+
+`ui-alert-dialog-content`, the popup container that displays the
+alert dialog content. Also exported as `AlertDialogPopup` in the
+React API. Start it with the `hidden` attribute.
+
+### AlertDialogHeader
+
+`coss-alert-dialog-header`, the container for the alert dialog title
+and description.
+
+### AlertDialogFooter
+
+`coss-alert-dialog-footer`, the footer section for action buttons.
+
+Unlike [Dialog](/docs/components/dialog), alert dialog has no
+`AlertDialogPanel`. Put title and description in
+`coss-alert-dialog-header`, actions in `coss-alert-dialog-footer`,
+and use a plain element with utility classes if you need extra body
+content between them.
+
+| Attribute | Values | Default | Description |
+| --------- | ------ | ------- | ----------- |
+| `data-variant` | `"default"`, `"bare"` | `"default"` | Controls the footer styling. `default` includes border and background, `bare` removes them |
+
+**Example:**
+
+```html
+<coss-alert-dialog-footer>
+  <ui-alert-dialog-close>
+    <ui-button>
+      <button data-variant="ghost">Cancel</button>
+    </ui-button>
+  </ui-alert-dialog-close>
+  <ui-alert-dialog-close>
+    <ui-button>
+      <button data-variant="destructive">Delete</button>
+    </ui-button>
+  </ui-alert-dialog-close>
+</coss-alert-dialog-footer>
+```
+
+```html
+<coss-alert-dialog-footer data-variant="bare">
+  <ui-alert-dialog-close>
+    <ui-button>
+      <button data-variant="ghost">Cancel</button>
+    </ui-button>
+  </ui-alert-dialog-close>
+  <ui-alert-dialog-close>
+    <ui-button>
+      <button data-variant="destructive">Delete</button>
+    </ui-button>
+  </ui-alert-dialog-close>
+</coss-alert-dialog-footer>
+```
+
+### AlertDialogTitle
+
+`ui-alert-dialog-title`, the title component.
+
+### AlertDialogDescription
+
+`ui-alert-dialog-description`, the description component.
+
+### AlertDialogClose
+
+`ui-alert-dialog-close`, wrapping the native button that closes the
+dialog.
+
+### AlertDialogBackdrop
+
+`ui-alert-dialog-backdrop`, the backdrop/overlay. Also exported as
+`AlertDialogOverlay` in the React API. Start it with the `hidden`
+attribute.
+
+## Examples
+
+### Alert Dialog with Bare Footer
+
+<ComponentPreview name="p-alert-dialog-2" />
+
+### Close Confirmation
+
+<ComponentPreview name="p-dialog-4" />

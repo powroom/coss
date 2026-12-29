@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ pageTitle }}</title>
+    <meta name="description" content="{{ pageDescription }}">
+    {% if canonicalUrl %}
+      <link rel="canonical" href="{{ canonicalUrl }}">
+    {% endif %}
+    <script>
+      {% include "theme.js" %}
+    </script>
+
+    {# The page shows once, whole: painting waits for the end of #page, which
+       holds the right column and the stored choices. #}
+    <link rel="expect" href="#page" blocking="render">
+
+    {% for font in ["CalSansVF", "PaperMono-Regular"] %}
+      <link
+        rel="preload"
+        href="/fonts/{{ font }}.woff2"
+        as="font"
+        type="font/woff2"
+        crossorigin
+      >
+    {% endfor %}
+    {% if previewGroup %}
+      <script
+        data-tailwind-sheet="{{ cossWcCss.full }}"
+        data-css-sheet="{{ cossWcCss.base }}"
+      >
+        {% include "preload-previews.js" %}
+      </script>
+    {% endif %}
+    {% for href in entry | entryPreloads %}
+      <link rel="modulepreload" href="{{ href }}">
+    {% endfor %}
+
+    {% for href in "chrome" | entryCss %}
+      <link rel="stylesheet" href="{{ href }}">
+    {% endfor %}
+    <link rel="stylesheet" href="{{ siteCssUrl }}">
+    {% for href in entry | pageCss %}
+      <link rel="stylesheet" href="{{ href }}">
+    {% endfor %}
+  </head>
+
+  <body class="relative bg-sidebar font-sans text-foreground antialiased">
+    <div
+      class="relative isolate flex min-h-svh flex-col overflow-clip [--header-height:4rem]"
+      id="page"
+    >
+      {% pageLines %}
+      {% siteHeader canonicalPath %}
+      {{ content | safe }}
+      <script>
+        {% include "stored-choices.js" %}
+      </script>
+
+      {# The browser prepares the next page while the pointer rests on its link. #}
+      <script type="speculationrules">
+        {% include "speculation-rules.json" %}
+      </script>
+      <script type="module" data-start-page data-entry="{{ entry | entryFile }}">
+        {% include "start-page.js" %}
+      </script>
+    </div>
+  </body>
+</html>

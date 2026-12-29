@@ -1,0 +1,114 @@
+---
+title: Checkbox Group
+description: A set of checkboxes controlled as a group.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/checkbox
+---
+
+<ComponentPreview name="p-checkbox-group-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/checkbox-group
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/checkbox-group.ts" title="components/ui/coss/checkbox-group.ts" />
+
+<ComponentSource src="wc/generated/source/checkbox-group.css" title="components/ui/coss/checkbox-group.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/checkbox-group"
+```
+
+```html
+<ui-checkbox-group aria-label="Select frameworks" default-value="next">
+  <ui-label>
+    <ui-checkbox value="next">
+      <ui-checkbox-indicator></ui-checkbox-indicator>
+    </ui-checkbox>
+    Next.js
+  </ui-label>
+  <ui-label>
+    <ui-checkbox value="vite">
+      <ui-checkbox-indicator></ui-checkbox-indicator>
+    </ui-checkbox>
+    Vite
+  </ui-label>
+</ui-checkbox-group>
+```
+
+Values are a comma-separated list. Give the checkbox its own `value` attribute.
+
+## API Reference
+
+The behaviour comes from UI SDK's [Checkbox](https://ui-sdk.dev/docs/web-components/components/checkbox).
+
+### `<ui-checkbox-group>`
+
+| Attribute       | On                   | Values                        | Default | Description                                                         |
+| --------------- | -------------------- | ----------------------------- | ------- | ------------------------------------------------------------------- |
+| `value`         | `<ui-checkbox-group>` | `string` (comma-separated)    | -       | The checked values, for a controlled group                          |
+| `default-value` | `<ui-checkbox-group>` | `string` (comma-separated)    | -       | The values it starts with; a form reset returns                     |
+| `all-values`    | `<ui-checkbox-group>` | `string` (comma-separated)    | -       | Every value the group can hold, used by a parent checkbox           |
+| `name`          | `<ui-checkbox-group>` | `string`                      | -       | The form field name each checked value submits under                |
+| `disabled`      | `<ui-checkbox-group>` | `boolean`                     | -       | Prevents focus and changes on every checkbox in the group           |
+
+| Event         | On                   | Description                                                                                   |
+| ------------- | -------------------- | --------------------------------------------------------------------------------------------- |
+| `valuechange` | `<ui-checkbox-group>` | Fires when the checked values want to change. `event.detail` has the `value` list and the `reason`; `event.preventDefault()` keeps the current values |
+
+### Parent checkbox
+
+A checkbox with the `parent` attribute inside a group stands for the whole group: pressing it checks every value in `all-values`, and it shows the minus icon while some (but not all) values are checked. Give it a `name` to submit every checked value under that name.
+
+## Examples
+
+### With Disabled Item
+
+<ComponentPreview name="p-checkbox-group-2" />
+
+### Parent Checkbox
+
+<ComponentPreview name="p-checkbox-group-3" />
+
+### Nested Parent Checkbox
+
+<ComponentPreview name="p-checkbox-group-4" />
+
+### Form Integration
+
+<ComponentPreview name="p-checkbox-group-5" />

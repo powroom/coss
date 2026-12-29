@@ -1,0 +1,247 @@
+---
+title: Select
+description: A common form component for choosing a predefined value in a dropdown menu.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/select
+---
+
+<ComponentPreview name="p-select-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/select
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/select.ts" title="components/ui/coss/select.ts" />
+
+<ComponentSource src="wc/generated/source/select.css" title="components/ui/coss/select.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/select"
+```
+
+```html
+<ui-select default-value="next">
+  <ui-select-trigger>
+    <button aria-label="Select framework">
+      <ui-select-value></ui-select-value>
+      <svg data-slot="select-icon">…</svg>
+    </button>
+  </ui-select-trigger>
+  <ui-select-content>
+    <ui-select-item value="next">
+      <ui-select-item-indicator></ui-select-item-indicator>
+      <ui-select-item-text>Next.js</ui-select-item-text>
+    </ui-select-item>
+  </ui-select-content>
+</ui-select>
+```
+
+The trigger is a native button. An empty `ui-select-value` shows the
+selected item's label, or its `placeholder` while nothing is selected.
+Each item holds an indicator and a text part; the indicator draws the
+check.
+
+## API Reference
+
+The behaviour comes from UI SDK's [Select](https://ui-sdk.dev/docs/web-components/components/select). The coss look is set with data attributes on the native elements inside the parts.
+
+### Select
+
+`ui-select`, the root element. It holds the value and submits it under
+its `name` in a form.
+
+| Attribute | Values | Default | Description |
+| --------- | ------ | ------- | ----------- |
+| `default-value` | Item values; with `multiple`, comma-separated | | The value selected at first |
+| `multiple` | Boolean attribute | `false` | Several items can be selected; the list stays open while choosing |
+| `name` | String | | The name the value submits under |
+| `required` | Boolean attribute | `false` | Blocks form submission until a value is selected |
+| `disabled` | Boolean attribute | `false` | Prevents focus and changes, and submits nothing |
+
+Listen for `valuechange` on `ui-select`; its detail is
+`{ value, reason, event, source }`. With `multiple`, `value` is an
+array of item values.
+
+### SelectTrigger
+
+`ui-select-trigger`, wrapping the native button. The button gets
+`data-slot="select-trigger"`.
+
+| Attribute | On | Values | Default | Description |
+| --------- | --- | ------ | ------- | ----------- |
+| `data-size` | `<button>` | `"sm" \| "default" \| "lg"` | `"default"` | Controls the trigger size |
+| `disabled` | `ui-select-trigger` | Boolean attribute | `false` | Stops the trigger from opening the list |
+
+### SelectValue
+
+`ui-select-value`, inside the trigger button.
+
+| Attribute | Values | Default | Description |
+| --------- | ------ | ------- | ----------- |
+| `placeholder` | String | | Shown while nothing is selected |
+
+To offer the empty choice in the list, give it an item with `value=""`
+and set `default-value=""` on `ui-select`. As in a native select, its
+label then shows in the placeholder color.
+
+Put your own markup inside `ui-select-value` to show more than the
+item's label in the trigger, such as an icon or a description. It then
+keeps that markup as the value changes, so update it in a
+`valuechange` listener on the select, as the Options with Icon and
+With Object Values examples do.
+
+### SelectContent
+
+`ui-select-content`, the popup list.
+
+| Attribute | Values | Default | Description |
+| --------- | ------ | ------- | ----------- |
+| `align-item-with-trigger` | `"true" \| "false"` | `"true"` | Overlaps the trigger so the selected item sits on it |
+| `side-offset` | Number | `4` | Gap between the trigger and the list, in pixels |
+
+A list that can outgrow the screen gets scroll arrows, as in the
+[groups example](#with-groups). Put its items in a `ui-select-list`
+between the two arrows; `items` set as data go there too:
+
+```html
+<ui-select-content>
+  <ui-select-scroll-up-arrow>
+    <svg></svg>
+  </ui-select-scroll-up-arrow>
+  <ui-select-list></ui-select-list>
+  <ui-select-scroll-down-arrow>
+    <svg></svg>
+  </ui-select-scroll-down-arrow>
+</ui-select-content>
+```
+
+The arrows show only while the list can scroll that way. On touch
+screens the list scrolls with the browser's own bar instead.
+
+### SelectItem
+
+`ui-select-item`, one option. It needs a `value` attribute.
+
+| Attribute | Values | Description |
+| --------- | ------ | ----------- |
+| `value` | String | What choosing the item selects |
+| `label` | String | The text the trigger shows and typing finds, when the item's content is not plain text |
+| `disabled` | Boolean attribute | The item cannot be chosen |
+
+### SelectGroup, SelectLabel, SelectGroupLabel and SelectSeparator
+
+`ui-select-group` groups items, `ui-select-group-label` names a group
+inside the list, `ui-select-label` names the whole select above its
+trigger, and `ui-select-separator` adds a visual break between items.
+
+### SelectButton
+
+A standalone button styled like a select trigger: the
+`coss-select-button` class on a native button. Use it in other triggers,
+such as `ui-combobox-trigger` or `ui-menu-trigger`, to give them the look
+of a select.
+
+| Attribute | Values | Default | Description |
+| --------- | ------ | ------- | ----------- |
+| `data-size` | `"sm" \| "default" \| "lg"` | `"default"` | Controls the button size |
+| `data-placeholder` | Boolean attribute | | Draws the label as a placeholder, while nothing is selected |
+
+Put the label in a `<span>` and the chevrons icon after it:
+
+```html
+<ui-combobox-trigger>
+  <button class="coss-select-button" data-placeholder>
+    <span>Select a fruit</span>
+    <!-- Lucide chevrons-up-down -->
+  </button>
+</ui-combobox-trigger>
+```
+
+## Examples
+
+For accessible labelling and validation, prefer using the `Field` component to wrap selects. See the related example: [Select field](/docs/components/field#select-field).
+
+### Small Size
+
+<ComponentPreview name="p-select-2" />
+
+### Large Size
+
+<ComponentPreview name="p-select-3" />
+
+### Disabled
+
+<ComponentPreview name="p-select-4" />
+
+### Without Item Alignment
+
+<ComponentPreview name="p-select-5" />
+
+### With Groups
+
+<ComponentPreview name="p-select-6" />
+
+### With Label
+
+<ComponentPreview name="p-select-23" />
+
+### Multiple Selection
+
+<ComponentPreview name="p-select-7" />
+
+### With Icon
+
+<ComponentPreview name="p-select-8" />
+
+### Options with Icon
+
+<ComponentPreview name="p-select-9" />
+
+### With Object Values
+
+<ComponentPreview name="p-select-10" />
+
+### SelectButton with Combobox
+
+Give a combobox trigger button the `coss-select-button` class to create a combobox that looks like a select.
+
+<ComponentPreview name="p-combobox-18" />
+
+### Form Integration
+
+<ComponentPreview name="p-select-11" />

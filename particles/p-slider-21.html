@@ -1,0 +1,118 @@
+<ui-field-set>
+  <fieldset class="flex w-full flex-col gap-4">
+    <ui-field-legend data-slot="field-legend">Object position</ui-field-legend>
+    <div class="flex flex-col gap-2">
+      <div class="flex items-center gap-2">
+        <label
+          data-slot="label"
+          class="w-3 text-muted-foreground max-sm:text-xs"
+        >
+          X
+        </label>
+        <ui-slider
+          class="flex-1"
+          data-axis="x"
+          default-value="-2"
+          max="10"
+          min="-10"
+        >
+          <ui-slider-control>
+            <ui-slider-track>
+              <ui-slider-indicator></ui-slider-indicator>
+              <ui-slider-thumb aria-label="X position"></ui-slider-thumb>
+            </ui-slider-track>
+          </ui-slider-control>
+        </ui-slider>
+        <ui-number-input
+          class="w-16"
+          default-value="-2"
+          max="10"
+          min="-10"
+          data-size="sm"
+        >
+          <ui-number-input-group>
+            <ui-number-input-control>
+              <input aria-label="Enter X value" />
+            </ui-number-input-control>
+          </ui-number-input-group>
+        </ui-number-input>
+      </div>
+      <div class="flex items-center gap-2">
+        <label
+          data-slot="label"
+          class="w-3 text-muted-foreground max-sm:text-xs"
+        >
+          Y
+        </label>
+        <ui-slider
+          class="flex-1"
+          data-axis="y"
+          default-value="4"
+          max="10"
+          min="-10"
+        >
+          <ui-slider-control>
+            <ui-slider-track>
+              <ui-slider-indicator></ui-slider-indicator>
+              <ui-slider-thumb aria-label="Y position"></ui-slider-thumb>
+            </ui-slider-track>
+          </ui-slider-control>
+        </ui-slider>
+        <ui-number-input
+          class="w-16"
+          default-value="4"
+          max="10"
+          min="-10"
+          data-size="sm"
+        >
+          <ui-number-input-group>
+            <ui-number-input-control>
+              <input aria-label="Enter Y value" />
+            </ui-number-input-control>
+          </ui-number-input-group>
+        </ui-number-input>
+      </div>
+      <div class="flex items-center gap-2">
+        <label
+          data-slot="label"
+          class="w-3 text-muted-foreground max-sm:text-xs"
+        >
+          Z
+        </label>
+        <ui-slider
+          class="flex-1"
+          data-axis="z"
+          default-value="2"
+          max="10"
+          min="-10"
+        >
+          <ui-slider-control>
+            <ui-slider-track>
+              <ui-slider-indicator></ui-slider-indicator>
+              <ui-slider-thumb aria-label="Z position"></ui-slider-thumb>
+            </ui-slider-track>
+          </ui-slider-control>
+        </ui-slider>
+        <ui-number-input
+          class="w-16"
+          default-value="2"
+          max="10"
+          min="-10"
+          data-size="sm"
+        >
+          <ui-number-input-group>
+            <ui-number-input-control>
+              <input aria-label="Enter Z value" />
+            </ui-number-input-control>
+          </ui-number-input-group>
+        </ui-number-input>
+      </div>
+    </div>
+    <ui-button>
+      <button class="w-full" data-variant="outline">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-rotate-ccw opacity-64" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5"></path></svg>
+        Reset
+      </button>
+    </ui-button>
+  </fieldset>
+</ui-field-set>

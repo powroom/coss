@@ -1,0 +1,59 @@
+<ui-checkbox-group
+  all-values="view-dashboard,access-reports,create-user,edit-user,delete-user,assign-roles"
+  aria-labelledby="user-permissions-caption"
+>
+  <ui-label id="user-permissions-caption">
+    <ui-checkbox parent>
+      <ui-checkbox-indicator></ui-checkbox-indicator>
+    </ui-checkbox>
+    User Permissions
+  </ui-label>
+  <ui-label class="ms-4">
+    <ui-checkbox value="view-dashboard">
+      <ui-checkbox-indicator></ui-checkbox-indicator>
+    </ui-checkbox>
+    View Dashboard
+  </ui-label>
+  <ui-label class="ms-4">
+    <ui-checkbox value="access-reports">
+      <ui-checkbox-indicator></ui-checkbox-indicator>
+    </ui-checkbox>
+    Access Reports
+  </ui-label>
+  <ui-checkbox-group
+    all-values="create-user,edit-user,delete-user,assign-roles"
+    aria-labelledby="manage-users-caption"
+    class="ms-4"
+  >
+    <ui-label id="manage-users-caption">
+      <ui-checkbox parent>
+        <ui-checkbox-indicator></ui-checkbox-indicator>
+      </ui-checkbox>
+      Manage Users
+    </ui-label>
+    <ui-label class="ms-4">
+      <ui-checkbox value="create-user">
+        <ui-checkbox-indicator></ui-checkbox-indicator>
+      </ui-checkbox>
+      Create User
+    </ui-label>
+    <ui-label class="ms-4">
+      <ui-checkbox value="edit-user">
+        <ui-checkbox-indicator></ui-checkbox-indicator>
+      </ui-checkbox>
+      Edit User
+    </ui-label>
+    <ui-label class="ms-4">
+      <ui-checkbox value="delete-user">
+        <ui-checkbox-indicator></ui-checkbox-indicator>
+      </ui-checkbox>
+      Delete User
+    </ui-label>
+    <ui-label class="ms-4">
+      <ui-checkbox value="assign-roles">
+        <ui-checkbox-indicator></ui-checkbox-indicator>
+      </ui-checkbox>
+      Assign Roles
+    </ui-label>
+  </ui-checkbox-group>
+</ui-checkbox-group>

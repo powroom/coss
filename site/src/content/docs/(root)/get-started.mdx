@@ -1,0 +1,112 @@
+---
+title: Get Started
+description: A quick guide to adding your first component.
+---
+
+This guide provides the essentials for adding **coss-wc** components to any web project.
+
+## Prerequisites
+
+The components are TypeScript entries that import their CSS, so your project needs a bundler that handles CSS imports: Vite, Next.js, webpack, Rspack or Parcel. Tailwind CSS and React are not needed.
+
+## Adding Components
+
+You can add components **with the shadcn CLI** or **manually by copying the files**.
+
+### With the CLI
+
+Add the coss-wc registry to your `components.json`:
+
+```json
+{
+  "registries": {
+    "@coss-wc": "https://<your coss-wc host>/r/{name}.json"
+  }
+}
+```
+
+Then add components by name. Each component page shows its command:
+
+```bash
+npx shadcn@latest add @coss-wc/button @coss-wc/dialog
+```
+
+Each component installs into `<your ui folder>/coss/` as a `.ts` entry and a `.css` file, together with `theme.css` and the `@ui-sdk/web` and `@ui-sdk/core` packages. Projects with `"tsx": false` get `.js` entries.
+
+### With Tailwind CSS
+
+The examples come in two versions, one with Tailwind classes and one with plain CSS. To use the Tailwind ones, add the coss theme for Tailwind:
+
+```bash
+npx shadcn@latest add @coss-wc/tailwind
+```
+
+Then declare the layers and import it in your global stylesheet:
+
+```css
+@layer ui-sdk, theme, base, coss, components, utilities;
+
+@import "tailwindcss";
+@import "../components/ui/coss/tailwind.css";
+```
+
+See [Styling](/docs/styling#tailwind-css) for what each line does.
+
+### Manually
+
+1. **Install** `@ui-sdk/web` and `@ui-sdk/core`.
+2. **Copy the [theme](#theme)** into `components/ui/coss/theme.css`.
+3. **Copy the component's files** from the **Manual** tab of its page.
+
+## Usage
+
+Import each entry once, from your app's browser code:
+
+```ts
+import "@/components/ui/coss/dialog"
+```
+
+Then write the markup. UI SDK parts (`ui-*`) carry the behaviour and the ARIA, `coss-*` elements carry the static parts, and `data-variant` and `data-size` pick a look:
+
+```html
+<ui-dialog>
+  <ui-dialog-trigger>
+    <ui-button>
+      <button data-variant="outline">Edit profile</button>
+    </ui-button>
+  </ui-dialog-trigger>
+  <ui-dialog-backdrop hidden></ui-dialog-backdrop>
+  <ui-dialog-viewport hidden>
+    <ui-dialog-content>
+      <coss-dialog-header>
+        <ui-dialog-title>Edit profile</ui-dialog-title>
+        <ui-dialog-description>Save when you are done.</ui-dialog-description>
+      </coss-dialog-header>
+      <coss-dialog-footer>
+        <ui-dialog-close>
+          <ui-button>
+            <button data-variant="ghost">Cancel</button>
+          </ui-button>
+        </ui-dialog-close>
+        <ui-button>
+          <button>Save</button>
+        </ui-button>
+      </coss-dialog-footer>
+    </ui-dialog-content>
+  </ui-dialog-viewport>
+</ui-dialog>
+```
+
+In React, Vue, Svelte or Angular, write the same elements in your templates. Read and write state through their attributes and events, as UI SDK documents for each [component](https://ui-sdk.dev/docs/web-components).
+
+## Theme
+
+`theme.css` holds the coss tokens as CSS variables (`--background`, `--primary`, `--radius`, ...), the icons the components draw, and a small reset scoped to the components. Every entry imports it. Dark mode follows a `dark` class on any ancestor, as in coss ui.
+
+<ComponentSource src="wc/generated/source/theme.css" title="components/ui/coss/theme.css" />
+
+Some components also use `define-slot.ts`, a small helper that defines their static `coss-*` elements:
+
+<ComponentSource src="wc/generated/source/define-slot.ts" title="components/ui/coss/define-slot.ts" />
+
+See [Styling](/docs/styling) to change the tokens.

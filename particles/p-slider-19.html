@@ -1,0 +1,23 @@
+<div class="flex flex-col items-center justify-center gap-4">
+  <ui-slider default-value="25" orientation="vertical">
+    <ui-slider-control>
+      <ui-slider-track>
+        <ui-slider-indicator></ui-slider-indicator>
+        <ui-slider-thumb aria-label="Slider value"></ui-slider-thumb>
+      </ui-slider-track>
+    </ui-slider-control>
+  </ui-slider>
+  <ui-number-input
+    class="w-16"
+    default-value="25"
+    max="100"
+    min="0"
+    data-size="sm"
+  >
+    <ui-number-input-group>
+      <ui-number-input-control>
+        <input aria-label="Enter slider value" />
+      </ui-number-input-control>
+    </ui-number-input-group>
+  </ui-number-input>
+</div>

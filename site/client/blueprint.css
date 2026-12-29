@@ -1,0 +1,14 @@
+/* The animated drawing replaces the static one once the client adds data-live. */
+.bp-animation {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bp-drawing[data-live] .bp-animation {
+    display: block;
+  }
+
+  .bp-drawing[data-live] .bp-original {
+    visibility: hidden;
+  }
+}

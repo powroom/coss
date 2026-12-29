@@ -1,0 +1,302 @@
+---
+title: Command
+description: A command palette component built with Dialog and Autocomplete for searching and executing commands.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/command
+---
+
+<ComponentPreview name="p-command-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/command
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/command.ts" title="components/ui/coss/command.ts" />
+
+<ComponentSource src="wc/generated/source/command.css" title="components/ui/coss/command.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/command"
+```
+
+```html
+<ui-dialog data-command-dialog>
+  <ui-dialog-trigger>
+    <ui-button>
+      <button data-variant="outline">Open Command Palette</button>
+    </ui-button>
+  </ui-dialog-trigger>
+  <ui-dialog-backdrop hidden></ui-dialog-backdrop>
+  <ui-dialog-viewport hidden>
+    <ui-dialog-content aria-label="Command palette" hidden>
+      <ui-command filter="contains">
+        <ui-command-input>
+          <coss-command-start-addon aria-hidden="true"></coss-command-start-addon>
+          <input
+            aria-label="Search for apps and commands..."
+            placeholder="Search for apps and commands..."
+          />
+        </ui-command-input>
+        <coss-command-panel>
+          <ui-command-empty>No results found.</ui-command-empty>
+          <ui-command-list>
+            <ui-command-group>
+              <ui-command-group-label>Suggestions</ui-command-group-label>
+              <ui-command-item value="linear">
+                <span class="flex-1">Linear</span>
+              </ui-command-item>
+            </ui-command-group>
+          </ui-command-list>
+        </coss-command-panel>
+      </ui-command>
+    </ui-dialog-content>
+  </ui-dialog-viewport>
+</ui-dialog>
+```
+
+Typing filters the items, arrow keys move the highlight, and
+Enter runs the highlighted command. `filter="contains"` keeps the
+items that contain the text; without it the filter is fuzzy, so
+`cs` also finds Create Snippet. Listen for `action` on
+`ui-command` to close the dialog when one runs:
+
+```ts
+command.addEventListener("action", () => {
+  dialog.open = false
+})
+```
+
+## Anatomy
+
+```html
+<ui-dialog data-command-dialog>
+  <ui-dialog-trigger>
+    <button></button>
+  </ui-dialog-trigger>
+  <ui-dialog-backdrop hidden></ui-dialog-backdrop>
+  <ui-dialog-viewport hidden>
+    <ui-dialog-content hidden>
+      <ui-command>
+        <ui-command-input>
+          <coss-command-start-addon aria-hidden="true"></coss-command-start-addon>
+          <input />
+        </ui-command-input>
+        <coss-command-panel>
+          <ui-command-empty></ui-command-empty>
+          <ui-command-list>
+            <ui-command-group>
+              <ui-command-group-label></ui-command-group-label>
+              <ui-command-item value="item-1"></ui-command-item>
+            </ui-command-group>
+            <ui-command-separator></ui-command-separator>
+          </ui-command-list>
+        </coss-command-panel>
+        <coss-command-footer></coss-command-footer>
+      </ui-command>
+    </ui-dialog-content>
+  </ui-dialog-viewport>
+</ui-dialog>
+```
+
+## API Reference
+
+The behaviour comes from UI SDK's [Command](https://ui-sdk.dev/docs/web-components/components/command) inside its [Dialog](https://ui-sdk.dev/docs/web-components/components/dialog).
+
+### Command
+
+The `ui-command` root element. It stays open while searching:
+typing filters, arrow keys highlight, and the `action` event
+reports the value of the command that ran.
+
+### CommandDialog
+
+A `ui-dialog` with `data-command-dialog`, giving it the palette
+viewport and popup look. It takes the dialog attributes (`open`,
+`default-open`, `modal`, `dismissible`); listen for
+`openchange`.
+
+### CommandDialogTrigger
+
+`ui-dialog-trigger`, wrapping the native button that opens the
+palette. Put `shortcut="mod+k"` on it for a built-in keyboard
+shortcut, with a `ui-dialog-shortcut` part in the button to
+display the keys.
+
+### CommandDialogPopup
+
+`ui-dialog-backdrop`, `ui-dialog-viewport` and
+`ui-dialog-content`, each starting with the `hidden` attribute.
+Give the content an `aria-label` naming the palette.
+
+### CommandInput
+
+`ui-command-input`, wrapping the native input with a search
+icon addon before it:
+
+```html
+<ui-command-input>
+  <coss-command-start-addon aria-hidden="true"></coss-command-start-addon>
+  <input
+    aria-label="Search for apps and commands..."
+    placeholder="Search for apps and commands..."
+  />
+</ui-command-input>
+```
+
+The input highlights the first match as you type. Give the input
+an accessible name.
+
+### CommandList
+
+`ui-command-list` inside a scroll area in the panel, holding
+groups and items.
+
+### CommandPanel
+
+`coss-command-panel`, the bordered panel under the input holding
+the empty message and the list.
+
+### CommandEmpty
+
+`ui-command-empty`, shown when filtering leaves no commands.
+Keep it outside the list.
+
+### CommandGroup
+
+`ui-command-group`, naming a related set of commands. Groups
+disappear when filtering leaves them empty.
+
+### CommandGroupLabel
+
+`ui-command-group-label`, the group's name at its top.
+
+### CommandItem
+
+`ui-command-item` with a `value`, an optional `keywords`
+attribute with extra search terms, and `disabled` to keep a
+command visible but unselectable. Put the label in a
+`<span class="flex-1">` and an optional shortcut at the end.
+
+### CommandSeparator
+
+`ui-command-separator`, a line between groups. Separators
+disappear with their empty group.
+
+### CommandShortcut
+
+A `<kbd data-slot="command-shortcut">` with the shortcut text,
+at the end of an item.
+
+### CommandFooter
+
+`coss-command-footer`, the keyboard hints row under the panel.
+
+### CommandCollection
+
+In React this renders its children's items; in markup the items
+are written out in the group.
+
+## Examples
+
+### With Keyboard Shortcut
+
+You can add a keyboard shortcut to open the command palette:
+
+```ts
+const down = (e: KeyboardEvent) => {
+  if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
+    e.preventDefault()
+    dialog.open = !dialog.open
+  }
+}
+
+document.addEventListener("keydown", down)
+return () => document.removeEventListener("keydown", down)
+```
+
+### With Grouped Items
+
+```html
+<ui-command>
+  <ui-command-input>
+    <coss-command-start-addon aria-hidden="true"></coss-command-start-addon>
+    <input aria-label="Search" placeholder="Search..." />
+  </ui-command-input>
+  <ui-command-empty>No results found.</ui-command-empty>
+  <ui-command-list>
+    <ui-command-group>
+      <ui-command-group-label>Suggestions</ui-command-group-label>
+      <ui-command-item value="linear">
+        <span class="flex-1">Linear</span>
+      </ui-command-item>
+      <ui-command-item value="figma">
+        <span class="flex-1">Figma</span>
+      </ui-command-item>
+    </ui-command-group>
+    <ui-command-separator></ui-command-separator>
+    <ui-command-group>
+      <ui-command-group-label>Commands</ui-command-group-label>
+      <ui-command-item value="clipboard">
+        <span class="flex-1">Clipboard History</span>
+      </ui-command-item>
+      <ui-command-item value="settings">
+        <span class="flex-1">System Preferences</span>
+      </ui-command-item>
+    </ui-command-group>
+  </ui-command-list>
+</ui-command>
+```
+
+### Standalone Command (Without Dialog)
+
+You can use the Command component without a dialog wrapper:
+
+```html
+<ui-command>
+  <ui-command-input>
+    <coss-command-start-addon aria-hidden="true"></coss-command-start-addon>
+    <input aria-label="Type a command..." placeholder="Type a command..." />
+  </ui-command-input>
+  <ui-command-empty>No results found.</ui-command-empty>
+  <ui-command-list>
+    <ui-command-item value="linear">
+      <span class="flex-1">Linear</span>
+    </ui-command-item>
+  </ui-command-list>
+</ui-command>
+```

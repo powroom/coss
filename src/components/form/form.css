@@ -1,0 +1,6 @@
+@reference "../../styles/reference.css";
+
+@layer coss.components {
+  [data-slot="form"] {
+  }
+}

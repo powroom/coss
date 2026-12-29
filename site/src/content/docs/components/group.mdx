@@ -1,0 +1,170 @@
+---
+title: Group
+description: A component for visually grouping a series of controls.
+---
+
+<ComponentPreview name="p-group-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/group
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/group.ts" title="components/ui/coss/group.ts" />
+
+<ComponentSource src="wc/generated/source/group.css" title="components/ui/coss/group.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/group"
+```
+
+```html
+<coss-group aria-label="Media controls">
+  <ui-button>
+    <button data-variant="outline">Play</button>
+  </ui-button>
+  <ui-separator
+    class="coss-group-separator"
+    orientation="vertical"
+  ></ui-separator>
+  <ui-button>
+    <button data-variant="outline">Pause</button>
+  </ui-button>
+</coss-group>
+```
+
+The group joins its controls into one bordered control: each child
+keeps its own look, and the group removes the inner corners and adds
+dividers between them. Name the group with `aria-label` or
+`aria-labelledby`.
+
+## Accessibility
+
+- The `Group` component has the `role` attribute set to `group`.
+- Use `Tab` to navigate between the controls in the group.
+- Use `aria-label` or `aria-labelledby` to label the group.
+
+### Group vs ToggleGroup
+
+- Use the `Group` component when you want to group controls that perform an action.
+- Use the `ToggleGroup` component when you want to group controls that toggle a state.
+
+## API Reference
+
+Group has no behaviour of its own. It is a `coss-group` element whose
+children are the controls, usually `ui-button`, `ui-input`,
+`ui-select` and `ui-number-input` elements, which keep their own
+behaviour.
+
+### Group
+
+`coss-group`, the container. It has `role="group"`.
+
+| Attribute | Values | Default | Description |
+| --------- | ------ | ------- | ----------- |
+| `aria-label` | String | | Names the group for screen readers |
+| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` | Stacks the controls vertically |
+
+Groups nest: a group inside a group joins its controls the same way,
+for controls that belong together inside a larger group.
+
+### GroupSeparator
+
+A `ui-separator` with the `coss-group-separator` class between
+controls: `orientation="vertical"` in a horizontal group, and
+`orientation="horizontal"` in a vertical one. Extra classes such as a
+background colour go beside the group separator class.
+
+### GroupText
+
+`coss-group-text` for a stretch of text that sits in the group like a
+control, such as a domain prefix. It can hold a native `label` with
+`data-slot="label"` and a `for` attribute naming the input beside it,
+so the text labels the field.
+
+## Examples
+
+### With Input
+
+<ComponentPreview name="p-group-2" />
+
+### Small Size
+
+<ComponentPreview name="p-group-3" />
+
+### Large Size
+
+<ComponentPreview name="p-group-4" />
+
+### With Disabled Button
+
+<ComponentPreview name="p-group-5" />
+
+### With Default Buttons
+
+<ComponentPreview name="p-group-6" />
+
+### With Start Labeled Text
+
+<ComponentPreview name="p-group-7" />
+
+### With End Text
+
+<ComponentPreview name="p-group-8" />
+
+### Vertical
+
+<ComponentPreview name="p-group-9" />
+
+### Nested Groups
+
+<ComponentPreview name="p-group-10" />
+
+### With Popup
+
+<ComponentPreview name="p-group-11" />
+
+### With Input Group
+
+<ComponentPreview name="p-group-12" />
+
+### With Menu
+
+<ComponentPreview name="p-group-13" />
+
+### With Select
+
+<ComponentPreview name="p-group-14" />

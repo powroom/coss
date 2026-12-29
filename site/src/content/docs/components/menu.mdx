@@ -1,0 +1,238 @@
+---
+title: Menu
+description: A list of actions in a dropdown, enhanced with keyboard navigation.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/menu
+---
+
+<ComponentPreview name="p-menu-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/menu
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/menu.ts" title="components/ui/coss/menu.ts" />
+
+<ComponentSource src="wc/generated/source/menu.css" title="components/ui/coss/menu.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/menu"
+```
+
+```html
+<ui-menu>
+  <ui-menu-trigger>
+    <ui-button>
+      <button data-variant="outline">Open menu</button>
+    </ui-button>
+  </ui-menu-trigger>
+  <ui-menu-content align="start">
+    <ui-menu-item value="profile">Profile</ui-menu-item>
+    <ui-menu-separator></ui-menu-separator>
+    <ui-menu-checkbox-item value="shuffle">
+      <ui-menu-item-indicator></ui-menu-item-indicator>
+      <span>Shuffle</span>
+    </ui-menu-checkbox-item>
+  </ui-menu-content>
+</ui-menu>
+```
+
+Plain items close the menu when selected. Checkbox and radio
+items keep it open. Listen for `action` on the root for plain
+items, `checkedchange` for checkbox items, and `valuechange` for
+radio groups.
+
+## Anatomy
+
+```html
+<ui-menu>
+  <ui-menu-trigger>
+    <button></button>
+  </ui-menu-trigger>
+  <ui-menu-content>
+    <ui-menu-group>
+      <ui-menu-group-label></ui-menu-group-label>
+      <ui-menu-item value="item-1"></ui-menu-item>
+    </ui-menu-group>
+    <ui-menu-separator></ui-menu-separator>
+    <ui-menu-sub>
+      <ui-menu-sub-trigger></ui-menu-sub-trigger>
+      <ui-menu-sub-content></ui-menu-sub-content>
+    </ui-menu-sub>
+  </ui-menu-content>
+</ui-menu>
+```
+
+## API Reference
+
+The behaviour comes from UI SDK's [Menu](https://ui-sdk.dev/docs/web-components/components/menu).
+
+### Menu
+
+The `ui-menu` root element.
+
+| Attribute | Values | Default |
+| --------- | ------ | ------- |
+| `loop` | Boolean attribute: arrow keys wrap | `false` |
+| `delay` | Milliseconds the pointer rests before a submenu opens | `100` |
+| `open` | Property for control; the attribute sets the start | `false` |
+| `default-open` | Boolean attribute | `false` |
+
+Events on the root: `openchange` (`{ value, reason, event }`),
+`action` (a plain item's `value`), `checkedchange` (a checkbox
+item's `value`), and `valuechange` (a radio group's change, with
+the group in `detail.group`). Calling `preventDefault()` on
+`openchange` keeps the current state.
+
+### MenuTrigger
+
+`ui-menu-trigger`, wrapping the native button that opens the
+menu. Outside a menu, give it `for` with a menu's `id`.
+
+Set `open-on-hover` on `ui-menu-trigger` to open on hover, as in
+the example below. `delay` (default `100`) is how long, in
+milliseconds, the pointer rests on the trigger before opening;
+`close-delay` (default `0`) is how long after leaving the trigger
+and the popup the menu closes. Moving from the trigger to the
+popup keeps it open, and so does a click on the trigger; the
+next click closes it. Hover opening does not apply to touch
+pointers.
+
+### MenuContent and MenuSubContent
+
+`ui-menu-content`, and `ui-menu-sub-content` inside
+`ui-menu-sub`. Both start hidden.
+
+| Attribute | Values | Default |
+| --------- | ------ | ------- |
+| `side` | `"top"`, `"bottom"`, `"left"`, `"right"` | `"bottom"` |
+| `align` | `"start"`, `"center"`, `"end"` | `"center"` (`"start"` for submenus) |
+| `side-offset` | Pixels from the trigger | `4` (`0` for submenus) |
+| `align-offset` | Pixels along the trigger | `0` |
+| `collision-padding` | Pixels kept from the window edges | |
+
+### MenuItem
+
+`ui-menu-item`, one action. It takes a `value` (reported by
+`action`), `disabled`, and `data-variant="destructive"` for the
+destructive look. Add `data-inset` when mixing items with and
+without icons. A link item wraps its anchor with `as-child`:
+
+```html
+<ui-menu-item as-child>
+  <a href="/docs">Docs</a>
+</ui-menu-item>
+```
+
+### MenuCheckboxItem
+
+`ui-menu-checkbox-item`, with a `value` and an indicator part.
+`data-variant="switch"` shows a switch instead of a checkmark;
+the item stays a checkbox. Put the label in a `<span>` after the
+indicator for the checkmark look, or before a `keep-mounted`
+indicator with an inner `<span>` for the switch look.
+`default-checked` starts it checked.
+
+### MenuRadioGroup and MenuRadioItem
+
+`ui-menu-radio-group` with `default-value` for the first
+selection, holding `ui-menu-radio-item` elements with values and
+indicators like the checkbox items. A group label goes inside
+the group.
+
+### MenuGroup, MenuGroupLabel and MenuSeparator
+
+`ui-menu-group` groups related items, `ui-menu-group-label`
+names the group (add `data-inset` to align it with icon items),
+and `ui-menu-separator` draws a line between items.
+
+### MenuShortcut
+
+A `<kbd data-slot="menu-shortcut">` with the shortcut text, at
+the end of an item.
+
+### MenuSub, MenuSubTrigger and MenuSubPopup
+
+`ui-menu-sub` holds a `ui-menu-sub-trigger` (with a chevron icon
+at the end) and a `ui-menu-sub-content`. Add `data-inset` to the
+trigger to align it with icon items.
+
+## Examples
+
+### Open on Hover
+
+Set `open-on-hover` on the trigger to open the menu on hover. It
+closes after the pointer leaves both the trigger and the popup.
+
+<ComponentPreview name="p-menu-2" />
+
+### With Checkbox
+
+<ComponentPreview name="p-menu-3" />
+
+### With Switch
+
+`MenuCheckboxItem` supports a `data-variant="switch"` attribute that displays a decorative switch indicator instead of a checkmark. This is a purely visual variant - the item remains a checkbox item with the same functionality.
+
+<ComponentPreview name="p-menu-9" />
+
+### With Radio Group
+
+<ComponentPreview name="p-menu-4" />
+
+### With Link
+
+<ComponentPreview name="p-menu-5" />
+
+### With Group Label
+
+<ComponentPreview name="p-menu-6" />
+
+### Nested Menu
+
+<ComponentPreview name="p-menu-7" />
+
+### Close on Click
+
+Plain items close the menu when selected, by default.
+
+<ComponentPreview name="p-menu-8" />
+
+### Open a Dialog
+
+<ComponentPreview name="p-dialog-2" />

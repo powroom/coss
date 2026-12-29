@@ -1,0 +1,273 @@
+---
+title: Toast
+description: A small pop-up that appears quickly and does not require interaction.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/toast
+---
+
+<ComponentPreview name="p-toast-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/toast
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/toast.ts" title="components/ui/coss/toast.ts" />
+
+<ComponentSource src="wc/generated/source/toast.css" title="components/ui/coss/toast.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/toast"
+import { createToaster } from "@ui-sdk/web/toast"
+```
+
+```html
+<ui-button>
+  <button data-variant="outline">Default Toast</button>
+</ui-button>
+<ui-toast-region>
+  <template>
+    <ui-toast>
+      <coss-toast-main>
+        <coss-toast-icon></coss-toast-icon>
+        <coss-toast-text>
+          <ui-toast-title></ui-toast-title>
+          <ui-toast-description></ui-toast-description>
+        </coss-toast-text>
+      </coss-toast-main>
+      <ui-toast-action>
+        <button class="coss-button" data-size="xs"></button>
+      </ui-toast-action>
+    </ui-toast>
+  </template>
+</ui-toast-region>
+```
+
+```ts
+const toast = createToaster()
+region.toaster = toast
+toast("Event has been created", {
+  description: "Monday, January 3rd at 6:00pm",
+})
+```
+
+Place one region near your app's root. Each particle creates its
+own toaster and assigns it to its region, so preview toasts do
+not mix.
+
+### Stacked Toasts
+
+By default, toasts appear in the **bottom-right** corner. Set
+`side` and `align` on the region to move them:
+
+```html
+<ui-toast-region side="top" align="center"></ui-toast-region>
+```
+
+### Deduplicated toasts (upsert)
+
+Pass a stable `id` when showing a toast. If a toast with that
+`id` already exists, it updates in place and its timer restarts
+instead of stacking another. Each update plays a short animation:
+
+```ts
+toast.success("Saved", {
+  id: "save-status",
+  description: "Your draft was updated.",
+})
+```
+
+<ComponentPreview name="p-toast-10" />
+
+### Anchored Toasts
+
+For toasts positioned relative to a specific element, add a second region with `data-anchored` and a toaster of its own:
+
+```html
+<ui-toast-region data-anchored>
+  <template>
+    <ui-toast>
+      <ui-toast-title></ui-toast-title>
+      <ui-toast-description></ui-toast-description>
+    </ui-toast>
+  </template>
+</ui-toast-region>
+```
+
+Pass the element as `anchor` in the toast's `data`:
+
+```ts
+const anchoredToast = createToaster()
+anchoredRegion.toaster = anchoredToast
+anchoredToast("Copied!", { data: { anchor: button } })
+```
+
+You can also style anchored toasts like tooltips with `tooltipStyle: true`. When using tooltip style, only the `title` is displayed:
+
+```ts
+anchoredToast("Copied!", { data: { anchor: button, tooltipStyle: true } })
+```
+
+<ComponentPreview name="p-toast-12" />
+
+## Anatomy
+
+```html
+<ui-toast-region>
+  <template>
+    <ui-toast>
+      <coss-toast-main>
+        <coss-toast-icon></coss-toast-icon>
+        <coss-toast-text>
+          <ui-toast-title></ui-toast-title>
+          <ui-toast-description></ui-toast-description>
+        </coss-toast-text>
+      </coss-toast-main>
+      <ui-toast-action>
+        <button></button>
+      </ui-toast-action>
+    </ui-toast>
+  </template>
+</ui-toast-region>
+```
+
+## API Reference
+
+The behaviour comes from UI SDK's [Toast](https://ui-sdk.dev/docs/web-components/components/toast).
+
+### Toast Region
+
+The `ui-toast-region` element. It clones the `ui-toast` in its
+`<template>` for each toast in its queue.
+
+| Attribute | Values | Default |
+| --------- | ------ | ------- |
+| `side` | `"bottom"`, `"top"` | `"bottom"` |
+| `align` | `"end"`, `"start"`, `"center"` | `"end"` |
+| `max-visible` | Number of toasts shown at once | `3` |
+| `expanded` | Boolean attribute: keep the stack expanded | `false` |
+
+Set its `toaster` property to the queue that shows its toasts.
+Without a template, the region renders each toast's title,
+description, action and cancel button with unstyled parts.
+
+### Toast Manager
+
+`createToaster()` from `@ui-sdk/web/toast` returns the queue
+function. Call it with a title and options, or with options
+alone, to show a toast; `.success`, `.error`, `.info`,
+`.warning` and `.loading` set its type. It returns the toast's
+id. `toast.update(id, options)` changes a showing toast,
+`toast.dismiss(id)` closes one, and `toast.dismiss()` closes
+every one. `toast.promise(promise, { loading, success, error })`
+shows a loading toast and updates it when the promise settles.
+Pass the same `id` to update a toast in place instead of
+stacking another.
+
+Toast options: `id`, `title`, `description`, `type`,
+`duration` (milliseconds, `Infinity` to stay), `priority`
+(`"assertive"` for errors, `"polite"` otherwise), `action`
+(`{ label, onAction, href, dismiss }`), `cancel`
+(`{ label, onCancel }`), `dismissible`, and `data`.
+
+### Anchored Toasts
+
+A `ui-toast-region` with `data-anchored` shows each toast beside the `anchor` in its `data`:
+
+| Data | Values | Default |
+| ---- | ------ | ------- |
+| `anchor` | An element, a point such as `{ x, y }`, or an object with `getBoundingClientRect()` | Required |
+| `side` | `"top"`, `"bottom"`, `"left"`, `"right"`, `"start"`, `"end"` | `"top"` |
+| `align` | `"start"`, `"center"`, `"end"` | `"center"` |
+| `sideOffset`, `alignOffset` | Pixels | `4`, `0` |
+| `tooltipStyle` | `true` shows only the title and looks like a tooltip | `false` |
+
+### Custom Rendering
+
+The component sets each region's `renderToast`, which plays the update animation and places anchored toasts. If you set your own, call the exported `renderToast(toast, el)` from it.
+
+### Toast
+
+`ui-toast`, one cloned toast. It carries `data-type` for its
+type. Each type's icon goes in `coss-toast-icon` with a
+`data-show` attribute naming its type; the matching icon shows.
+
+### ToastTitle and ToastDescription
+
+`ui-toast-title` and `ui-toast-description`, filled from the
+toast's data when the template leaves them empty.
+
+### ToastAction
+
+`ui-toast-action`, wrapping the native button for the toast's
+action. Without a button of your own, the region renders one
+from the action's label.
+
+### ToastClose
+
+`ui-toast-close`, wrapping the native button that dismisses the
+toast. The default stacked toast shows no close button.
+
+## Examples
+
+### With Status
+
+<ComponentPreview name="p-toast-2" />
+
+### Loading
+
+<ComponentPreview name="p-toast-3" />
+
+### With Action
+
+<ComponentPreview name="p-toast-4" />
+
+### Promise
+
+<ComponentPreview name="p-toast-5" />
+
+### With Varying Heights
+
+<ComponentPreview name="p-toast-6" />
+
+### Copy Button with Anchored Toast
+
+<ComponentPreview name="p-toast-7" />
+
+### Submit Button with Error Toast
+
+<ComponentPreview name="p-toast-8" />

@@ -1,0 +1,127 @@
+---
+title: Empty
+description: A container for displaying empty state information.
+---
+
+<ComponentPreview name="p-empty-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/empty
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/empty.ts" title="components/ui/coss/empty.ts" />
+
+<ComponentSource src="wc/generated/source/empty.css" title="components/ui/coss/empty.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/empty"
+```
+
+```html
+<coss-empty>
+  <coss-empty-header>
+    <coss-empty-media data-variant="icon">
+      <svg>…</svg>
+    </coss-empty-media>
+    <coss-empty-title>No data</coss-empty-title>
+    <coss-empty-description>No data found</coss-empty-description>
+  </coss-empty-header>
+  <coss-empty-content>
+    <ui-button>
+      <button>Add data</button>
+    </ui-button>
+  </coss-empty-content>
+</coss-empty>
+```
+
+## Anatomy
+
+```html
+<coss-empty>
+  <coss-empty-header>
+    <coss-empty-media></coss-empty-media>
+    <coss-empty-title></coss-empty-title>
+    <coss-empty-description></coss-empty-description>
+  </coss-empty-header>
+  <coss-empty-content></coss-empty-content>
+</coss-empty>
+```
+
+The API design of this component is modeled after
+[shadcn/ui's empty component](https://ui.shadcn.com/docs/components/empty)
+to ensure familiarity and consistency for developers already using
+shadcn. This standardization makes it easier to adopt **coss ui**
+while maintaining API parity with the patterns developers already
+know and love.
+
+## API Reference
+
+### Empty
+
+`coss-empty`, the main component. It wraps `coss-empty-header` and
+`coss-empty-content`.
+
+### EmptyHeader
+
+`coss-empty-header`, wraps the media, title and description.
+
+### EmptyMedia
+
+`coss-empty-media`, for the media of the empty state such as an icon
+or an image. You can also put other components such as an avatar in
+it.
+
+| Attribute | Values                  | Default   |
+| --------- | ----------------------- | --------- |
+| `data-variant` | `"default"`, `"icon"` | `"default"` |
+
+The `icon` variant draws two stacked cards behind the icon.
+
+```html
+<coss-empty-media>
+  <ui-avatar>
+    <img src="…" />
+    <ui-avatar-fallback>JD</ui-avatar-fallback>
+  </ui-avatar>
+</coss-empty-media>
+```
+
+### EmptyTitle
+
+`coss-empty-title`, the title of the empty state.
+
+### EmptyDescription
+
+`coss-empty-description`, the description of the empty state.
+
+### EmptyContent
+
+`coss-empty-content`, for content such as a button, input or link.

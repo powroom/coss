@@ -1,0 +1,85 @@
+---
+title: Styling
+description: A guide to styling components with the coss color system.
+---
+
+## Overview
+
+The components use the coss ui color tokens, which give crisp, contrasted borders and visual depth. They build on [shadcn/ui's CSS variables approach](https://ui.shadcn.com/docs/theming).
+
+The components use translucent borders instead of solid ones, so borders stay crisp even when backgrounds lack contrast. These borders mix with bottom shadows to add contrast and depth.
+
+## Tokens
+
+`theme.css` sets every token on `:root` and on `.dark`. To change the theme, set the variables in your own stylesheet, after the theme:
+
+```css
+:root {
+  --primary: oklch(0.55 0.2 260);
+  --radius: 0.5rem;
+}
+
+.dark {
+  --primary: oklch(0.7 0.15 260);
+}
+```
+
+Besides the shadcn/ui tokens, coss adds a few for more control:
+
+- `--destructive-foreground`: destructive-outline buttons, destructive menu items, badges and field errors
+- `--info` and `--info-foreground`: info badges, toasts and alerts
+- `--success` and `--success-foreground`: success badges, toasts and alerts
+- `--warning` and `--warning-foreground`: warning badges, toasts and alerts
+
+## Dark Mode
+
+Dark mode follows a `dark` class on any ancestor, as in coss ui. Toggle it on `<html>`:
+
+```ts
+document.documentElement.classList.toggle("dark")
+```
+
+## Font Variables
+
+The components use three font variables:
+
+- `--font-sans`: body text, buttons, labels and most of the UI
+- `--font-mono`: code and other monospace text
+- `--font-heading`: dialog and alert dialog titles; it follows `--font-sans` unless you set it
+
+```css
+:root {
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, monospace;
+}
+```
+
+## Cascade Layers
+
+Every style sits in the `coss.theme`, `coss.base` and `coss.components` layers, after UI SDK's `ui-sdk` layer. Your own unlayered CSS always wins over them.
+
+## Tailwind CSS
+
+The components need no Tailwind. In a project that has it, put these lines at the top of your global stylesheet:
+
+```css
+@layer ui-sdk, theme, base, coss, components, utilities;
+
+@import "tailwindcss";
+@import "../components/ui/coss/tailwind.css";
+```
+
+- The layer order puts coss between Tailwind's base and its utilities, so Tailwind's preflight does not reset the components and a utility class still overrides them.
+- `tailwind.css`, which `npx shadcn@latest add @coss-wc/tailwind` adds, turns the coss tokens into Tailwind theme values, so utilities such as `text-muted-foreground`, `bg-info` and `dark:` work in your markup. It also gives every element the coss border color and the page the coss background and text color.
+
+<ComponentSource src="wc/generated/source/tailwind.css" title="components/ui/coss/tailwind.css" />
+
+## Customizing a Component
+
+Each component's stylesheet is yours after you add it. Change the look in `components/ui/coss/<name>.css`, or override it from your own CSS with the part's `data-slot`:
+
+```css
+[data-slot="button"][data-variant="outline"] {
+  border-radius: 9999px;
+}
+```

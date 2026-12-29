@@ -1,0 +1,106 @@
+<div class="flex w-full flex-col gap-2">
+  <ui-combobox auto-highlight multiple default-value="jenny, paul">
+    <coss-combobox-input-group>
+      <coss-combobox-start-addon aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+      </coss-combobox-start-addon>
+      <ui-combobox-input>
+        <input aria-label="Add team members" placeholder="Add team members…" />
+      </ui-combobox-input>
+      <ui-combobox-trigger>
+        <button aria-label="Show options">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevrons-up-down" aria-hidden="true"><path d="m7 15 5 5 5-5"></path><path d="m7 9 5-5 5 5"></path></svg>
+        </button>
+      </ui-combobox-trigger>
+    </coss-combobox-input-group>
+    <ui-combobox-content hidden>
+      <ui-scroll-area
+        data-overscroll-contain
+        data-scrollbar-gutter
+        data-scroll-fade
+      >
+        <ui-scroll-area-viewport>
+          <ui-scroll-area-content>
+            <ui-combobox-list>
+              <ui-combobox-item value="jenny" label="Jenny Hamilton">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Jenny Hamilton</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="paul" label="Paul Smith">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Paul Smith</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="luna" label="Luna Wyen">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Luna Wyen</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="alex" label="Alex Chen">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Alex Chen</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="sarah" label="Sarah Johnson">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Sarah Johnson</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="emma" label="Emma Davis">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Emma Davis</ui-combobox-item-text>
+              </ui-combobox-item>
+            </ui-combobox-list>
+            <ui-combobox-empty>No team members found.</ui-combobox-empty>
+            <ui-combobox-status></ui-combobox-status>
+          </ui-scroll-area-content>
+        </ui-scroll-area-viewport>
+        <ui-scroll-area-scrollbar orientation="vertical">
+          <ui-scroll-area-thumb></ui-scroll-area-thumb>
+        </ui-scroll-area-scrollbar>
+      </ui-scroll-area>
+    </ui-combobox-content>
+  </ui-combobox>
+  <ul class="flex flex-col gap-2 empty:hidden">
+    <li class="flex items-center gap-2 rounded-lg border border-input p-1 ps-2 text-base sm:text-sm">
+      <ui-avatar class="[--avatar-size:--spacing(5)]">
+        <img
+          alt="Jenny Hamilton"
+          src="https://images.unsplash.com/photo-1543610892-0b1f7e6d8ac1?w=72&h=72&dpr=2&q=80"
+        />
+        <ui-avatar-fallback>JH</ui-avatar-fallback>
+      </ui-avatar>
+      <span class="truncate font-medium">Jenny Hamilton</span>
+      <coss-badge class="ms-auto" data-variant="outline">Highest</coss-badge>
+      <span class="text-muted-foreground tabular-nums">200%</span>
+      <ui-button>
+        <button
+          data-variant="ghost"
+          data-size="icon-xs"
+          aria-label="Remove Jenny Hamilton"
+          data-remove="jenny"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+        </button>
+      </ui-button>
+    </li>
+    <li class="flex items-center gap-2 rounded-lg border border-input p-1 ps-2 text-base sm:text-sm">
+      <ui-avatar class="[--avatar-size:--spacing(5)]">
+        <img
+          alt="Paul Smith"
+          src="https://images.unsplash.com/photo-1628157588553-5eeea00af15c?w=72&h=72&dpr=2&q=80"
+        />
+        <ui-avatar-fallback>PS</ui-avatar-fallback>
+      </ui-avatar>
+      <span class="truncate font-medium">Paul Smith</span>
+      <coss-badge class="ms-auto" data-variant="outline">Medium</coss-badge>
+      <span class="text-muted-foreground tabular-nums">100%</span>
+      <ui-button>
+        <button
+          data-variant="ghost"
+          data-size="icon-xs"
+          aria-label="Remove Paul Smith"
+          data-remove="paul"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+        </button>
+      </ui-button>
+    </li>
+  </ul>
+</div>

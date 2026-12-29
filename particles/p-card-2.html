@@ -1,0 +1,32 @@
+<coss-card class="w-full max-w-xs">
+  <coss-card-header>
+    <coss-card-title>Login to your account</coss-card-title>
+    <coss-card-action>
+      <a
+        class="text-muted-foreground text-sm leading-4.5 hover:underline"
+        href="#"
+      >
+        Sign up
+      </a>
+    </coss-card-action>
+  </coss-card-header>
+  <coss-card-panel>
+    <form class="flex w-full flex-col gap-4" data-slot="form">
+      <ui-field>
+        <ui-field-label>Email</ui-field-label>
+        <ui-input>
+          <input placeholder="Enter your email" type="email" />
+        </ui-input>
+      </ui-field>
+      <ui-field>
+        <ui-field-label>Password</ui-field-label>
+        <ui-input>
+          <input placeholder="Enter your password" type="password" />
+        </ui-input>
+      </ui-field>
+      <ui-button>
+        <button class="w-full" type="submit">Login</button>
+      </ui-button>
+    </form>
+  </coss-card-panel>
+</coss-card>

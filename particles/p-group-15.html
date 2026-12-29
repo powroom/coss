@@ -1,0 +1,70 @@
+<coss-group aria-label="URL search">
+  <ui-select default-value="both">
+    <ui-select-trigger>
+      <button class="w-fit min-w-auto" aria-label="Protocol">
+        <ui-select-value></ui-select-value>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevrons-up-down" aria-hidden="true"><path d="m7 15 5 5 5-5"></path><path d="m7 9 5-5 5 5"></path></svg>
+      </button>
+    </ui-select-trigger>
+    <ui-select-content>
+      <ui-select-item value="http">
+        <ui-select-item-indicator></ui-select-item-indicator>
+        <ui-select-item-text>http</ui-select-item-text>
+      </ui-select-item>
+      <ui-select-item value="https">
+        <ui-select-item-indicator></ui-select-item-indicator>
+        <ui-select-item-text>https</ui-select-item-text>
+      </ui-select-item>
+      <ui-select-item value="both">
+        <ui-select-item-indicator></ui-select-item-indicator>
+        <ui-select-item-text>http + https</ui-select-item-text>
+      </ui-select-item>
+    </ui-select-content>
+  </ui-select>
+  <ui-separator
+    class="coss-group-separator"
+    orientation="vertical"
+  ></ui-separator>
+  <ui-input class="flex-1">
+    <input aria-label="URL" value="coss.com" type="text" />
+  </ui-input>
+  <ui-separator
+    class="coss-group-separator"
+    orientation="vertical"
+  ></ui-separator>
+  <ui-select default-value="">
+    <ui-select-trigger>
+      <button class="w-fit min-w-auto" aria-label="Subdomain">
+        <ui-select-value></ui-select-value>
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevrons-up-down" aria-hidden="true"><path d="m7 15 5 5 5-5"></path><path d="m7 9 5-5 5 5"></path></svg>
+      </button>
+    </ui-select-trigger>
+    <ui-select-content>
+      <ui-select-item value="">
+        <ui-select-item-indicator></ui-select-item-indicator>
+        <ui-select-item-text>Subdomains</ui-select-item-text>
+      </ui-select-item>
+      <ui-select-item value="www">
+        <ui-select-item-indicator></ui-select-item-indicator>
+        <ui-select-item-text>www</ui-select-item-text>
+      </ui-select-item>
+      <ui-select-item value="api">
+        <ui-select-item-indicator></ui-select-item-indicator>
+        <ui-select-item-text>api</ui-select-item-text>
+      </ui-select-item>
+      <ui-select-item value="cdn">
+        <ui-select-item-indicator></ui-select-item-indicator>
+        <ui-select-item-text>cdn</ui-select-item-text>
+      </ui-select-item>
+    </ui-select-content>
+  </ui-select>
+  <ui-separator
+    class="coss-group-separator"
+    orientation="vertical"
+  ></ui-separator>
+  <ui-button>
+    <button aria-label="Search" data-variant="outline" data-size="icon">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+    </button>
+  </ui-button>
+</coss-group>

@@ -1,0 +1,88 @@
+---
+title: Separator
+description: A separator element accessible to screen readers.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/separator
+---
+
+<ComponentPreview name="p-separator-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/separator
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/separator.ts" title="components/ui/coss/separator.ts" />
+
+<ComponentSource src="wc/generated/source/separator.css" title="components/ui/coss/separator.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/separator"
+```
+
+```html
+<ui-separator></ui-separator>
+```
+
+For a vertical separator, set `orientation="vertical"`. It takes the
+height of its row, as in the first example above.
+
+## Anatomy
+
+```html
+<ui-separator></ui-separator>
+```
+
+## API Reference
+
+### Separator
+
+The `ui-separator` element. A horizontal line by default, with a muted
+background color.
+
+| Attribute     | Values                       | Default      |
+| ------------- | ---------------------------- | ------------ |
+| `orientation` | `"horizontal"`, `"vertical"` | `"horizontal"` |
+| `decorative`  | Boolean attribute            | `false`      |
+
+Set `decorative` to remove the separator from the accessibility tree
+(`role="none"` and `aria-hidden`).
+
+## Examples
+
+No further examples on the original page. The first preview above is
+the only separator particle.

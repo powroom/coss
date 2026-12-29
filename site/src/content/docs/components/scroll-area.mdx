@@ -1,0 +1,193 @@
+---
+title: Scroll Area
+description: A native scroll container with custom scrollbars.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/scroll-area
+---
+
+<ComponentPreview name="p-scroll-area-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/scroll-area
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/scroll-area.ts" title="components/ui/coss/scroll-area.ts" />
+
+<ComponentSource src="wc/generated/source/scroll-area.css" title="components/ui/coss/scroll-area.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/scroll-area"
+```
+
+```html
+<ui-scroll-area class="h-64 rounded-lg border">
+  <ui-scroll-area-viewport>
+    <ui-scroll-area-content>
+      <div class="px-4 py-2">Content to scroll</div>
+    </ui-scroll-area-content>
+  </ui-scroll-area-viewport>
+  <ui-scroll-area-scrollbar orientation="vertical">
+    <ui-scroll-area-thumb></ui-scroll-area-thumb>
+  </ui-scroll-area-scrollbar>
+  <ui-scroll-area-scrollbar orientation="horizontal">
+    <ui-scroll-area-thumb></ui-scroll-area-thumb>
+  </ui-scroll-area-scrollbar>
+  <ui-scroll-area-corner></ui-scroll-area-corner>
+</ui-scroll-area>
+```
+
+Give the root a size. The viewport is the real scroller, and a
+thumb appears when its axis overflows. Render only the scrollbars
+you want; with none, the browser's own scrollbars stay.
+
+## Anatomy
+
+```html
+<ui-scroll-area>
+  <ui-scroll-area-viewport>
+    <ui-scroll-area-content></ui-scroll-area-content>
+  </ui-scroll-area-viewport>
+  <ui-scroll-area-scrollbar orientation="vertical">
+    <ui-scroll-area-thumb></ui-scroll-area-thumb>
+  </ui-scroll-area-scrollbar>
+  <ui-scroll-area-corner></ui-scroll-area-corner>
+</ui-scroll-area>
+```
+
+## API Reference
+
+The behaviour comes from UI SDK's [Scroll Area](https://ui-sdk.dev/docs/web-components/components/scroll-area).
+
+### ScrollArea
+
+The `ui-scroll-area` root element.
+
+| Attribute | Values | Default |
+| --------- | ------ | ------- |
+| `data-scroll-fade` | Masks the viewport edges so content fades at the ends that overflow | Off |
+| `data-scrollbar-gutter` | Reserves space for the scrollbar so layout does not shift | Off |
+| `data-overscroll-contain` | Stops scroll chaining into a parent scroller at the ends | Off |
+| `data-fill` | The content fills the viewport, for flex layouts with a pinned footer | Off |
+| `data-clamp-content-min-width="false"` | Lets the content keep its minimum width instead of clamping to `0` | Clamped |
+
+### ScrollAreaViewport
+
+`ui-scroll-area-viewport`, the scrollable region. Give it a
+`role="region"` and an `aria-label` when it stands on its own.
+
+### ScrollAreaScrollbar and ScrollAreaThumb
+
+`ui-scroll-area-scrollbar` with an `orientation` of `"vertical"`
+or `"horizontal"`, holding a `ui-scroll-area-thumb`. The scrollbar
+shows while its axis overflows and the area is hovered or scrolling.
+
+### ScrollAreaCorner
+
+`ui-scroll-area-corner`, shown where both scrollbars meet.
+
+## Examples
+
+### Scroll Fade
+
+Use `data-scroll-fade` to mask the viewport edges so content subtly fades in and out as you scroll, hinting that more content is available without adding extra UI chrome.
+
+<ComponentPreview name="p-scroll-area-4" />
+
+### Horizontal Scroll
+
+<ComponentPreview name="p-scroll-area-2" />
+
+### Scrollbar Gutter
+
+Enable `data-scrollbar-gutter` to reserve space for the scrollbar when overflow appears, preventing layout shifts as the bar shows or hides.
+
+<ComponentPreview name="p-scroll-area-5" />
+
+### Both Scrollbars
+
+<ComponentPreview name="p-scroll-area-3" />
+
+### Fill viewport (flex layouts)
+
+Use `data-fill` when the scroll area wraps a flex column that should stretch to the full viewport height, for example, pinning a footer with `mt-auto` inside a sidebar. The built-in sidebar content already sets it; opt in manually for custom layouts:
+
+```html
+<ui-scroll-area class="flex-1 min-h-0" data-fill>
+  <ui-scroll-area-viewport>
+    <ui-scroll-area-content>
+      <div class="flex h-full flex-col">
+        <nav></nav>
+        <footer class="mt-auto"></footer>
+      </div>
+    </ui-scroll-area-content>
+  </ui-scroll-area-viewport>
+  <ui-scroll-area-scrollbar orientation="vertical">
+    <ui-scroll-area-thumb></ui-scroll-area-thumb>
+  </ui-scroll-area-scrollbar>
+</ui-scroll-area>
+```
+
+Leave it off for content-sized areas such as lists, comboboxes, and dialogs where overflow should track child height.
+
+### Overscroll contain
+
+Use `data-overscroll-contain` to stop wheel and touch scrolling from chaining into a parent scroller once the viewport hits its edge. Dialog, sheet, drawer, combobox, autocomplete, and sidebar already set it on their inner scroll areas; pass it yourself for custom nested scroll surfaces.
+
+```html
+<ui-scroll-area class="h-64" data-overscroll-contain>
+  <ui-scroll-area-viewport>
+    <ui-scroll-area-content>
+      <div class="p-4">Long content</div>
+    </ui-scroll-area-content>
+  </ui-scroll-area-viewport>
+  <ui-scroll-area-scrollbar orientation="vertical">
+    <ui-scroll-area-thumb></ui-scroll-area-thumb>
+  </ui-scroll-area-scrollbar>
+</ui-scroll-area>
+```
+
+Leave it off for standalone scroll areas where natural scroll chaining is preferred.
+
+### Content min-width
+
+The content clamps to `min-width: 0` by default, which keeps vertical lists and panels from gaining a spurious horizontal scrollbar. Horizontal scroll still works when children define their own width (for example `w-max` or a table min-width). Set `data-clamp-content-min-width="false"` only if horizontal scroll stops working and the child has no explicit width.
+
+## Changelog
+
+- [July 31, 2026](/docs/changelog#scroll-area--overscroll-contain) — **ScrollArea** no longer applies overscroll contain by default; pass optional **`overscrollContain`** for nested surfaces. Dialog, sheet, drawer, combobox, autocomplete, and sidebar already opt in.
+- [May 29, 2026](/docs/changelog#scroll-area) — **ScrollArea** adds optional **`fill`** (default **`false`**); pass **`fill`** for flex layouts that need the content wrapper to stretch (e.g. sidebar footers with **`mt-auto`**).

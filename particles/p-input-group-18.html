@@ -1,0 +1,27 @@
+<ui-input-group>
+  <ui-input>
+    <input placeholder="Enter email" type="email" value="hello@coss.com" />
+  </ui-input>
+  <coss-input-group-addon data-align="inline-end">
+    <coss-badge data-variant="info">Primary</coss-badge>
+    <ui-menu>
+      <ui-menu-trigger>
+        <ui-button>
+          <button
+            aria-label="Open menu"
+            data-size="icon-xs"
+            data-variant="ghost"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-ellipsis" aria-hidden="true"><circle cx="12" cy="12" r="1"></circle><circle cx="19" cy="12" r="1"></circle><circle cx="5" cy="12" r="1"></circle></svg>
+          </button>
+        </ui-button>
+      </ui-menu-trigger>
+      <ui-menu-content align="end" align-offset="-4" side-offset="8">
+        <ui-menu-item value="make-primary" disabled>Make Primary</ui-menu-item>
+        <ui-menu-item value="delete" data-variant="destructive">
+          Delete
+        </ui-menu-item>
+      </ui-menu-content>
+    </ui-menu>
+  </coss-input-group-addon>
+</ui-input-group>

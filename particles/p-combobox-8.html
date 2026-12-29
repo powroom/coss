@@ -1,0 +1,212 @@
+<ui-combobox>
+  <div class="flex flex-col items-start gap-2">
+    <coss-combobox-input-group>
+      <ui-combobox-input>
+        <input aria-label="Search tags" placeholder="e.g. feature" />
+      </ui-combobox-input>
+      <ui-combobox-trigger>
+        <button aria-label="Show options">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevrons-up-down" aria-hidden="true"><path d="m7 15 5 5 5-5"></path><path d="m7 9 5-5 5 5"></path></svg>
+        </button>
+      </ui-combobox-trigger>
+    </coss-combobox-input-group>
+  </div>
+  <ui-combobox-content hidden>
+    <ui-scroll-area
+      data-overscroll-contain
+      data-scrollbar-gutter
+      data-scroll-fade
+    >
+      <ui-scroll-area-viewport>
+        <ui-scroll-area-content>
+          <ui-combobox-list>
+            <ui-combobox-group>
+              <ui-combobox-group-label>Status</ui-combobox-group-label>
+              <ui-combobox-item value="s-open" label="Open">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Open</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="s-in-progress" label="In progress">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>In progress</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="s-blocked" label="Blocked">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Blocked</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="s-resolved" label="Resolved">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Resolved</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="s-closed" label="Closed">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Closed</ui-combobox-item-text>
+              </ui-combobox-item>
+            </ui-combobox-group>
+            <ui-combobox-separator></ui-combobox-separator>
+            <ui-combobox-group>
+              <ui-combobox-group-label>Priority</ui-combobox-group-label>
+              <ui-combobox-item value="p-low" label="Low">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Low</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="p-medium" label="Medium">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Medium</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="p-high" label="High">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>High</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="p-urgent" label="Urgent">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Urgent</ui-combobox-item-text>
+              </ui-combobox-item>
+            </ui-combobox-group>
+            <ui-combobox-separator></ui-combobox-separator>
+            <ui-combobox-group>
+              <ui-combobox-group-label>Team</ui-combobox-group-label>
+              <ui-combobox-item value="t-design" label="Design">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Design</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="t-frontend" label="Frontend">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Frontend</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="t-backend" label="Backend">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Backend</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="t-devops" label="DevOps">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>DevOps</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="t-qa" label="QA">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>QA</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="t-mobile" label="Mobile">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Mobile</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="t-data" label="Data">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Data</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="t-security" label="Security">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Security</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="t-platform" label="Platform">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Platform</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="t-infra" label="Infrastructure">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Infrastructure</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="t-product" label="Product">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Product</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="t-marketing" label="Marketing">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Marketing</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="t-sales" label="Sales">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Sales</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="t-support" label="Support">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Support</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="t-research" label="Research">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Research</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="t-content" label="Content">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Content</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="t-analytics" label="Analytics">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Analytics</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="t-operations" label="Operations">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Operations</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="t-finance" label="Finance">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Finance</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="t-hr" label="HR">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>HR</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="t-legal" label="Legal">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Legal</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="t-growth" label="Growth">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Growth</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="t-partner" label="Partner">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Partner</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="t-community" label="Community">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Community</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="t-docs" label="Docs">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Docs</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="t-l10n" label="Localization">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Localization</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="t-a11y" label="Accessibility">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Accessibility</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="t-sre" label="SRE">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>SRE</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="t-release" label="Release">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Release</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="t-architecture" label="Architecture">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Architecture</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="t-ux" label="UX">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>UX</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="t-ui" label="UI">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>UI</ui-combobox-item-text>
+              </ui-combobox-item>
+              <ui-combobox-item value="t-management" label="Management">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <ui-combobox-item-text>Management</ui-combobox-item-text>
+              </ui-combobox-item>
+            </ui-combobox-group>
+          </ui-combobox-list>
+          <ui-combobox-empty>No tags found.</ui-combobox-empty>
+          <ui-combobox-status></ui-combobox-status>
+        </ui-scroll-area-content>
+      </ui-scroll-area-viewport>
+      <ui-scroll-area-scrollbar orientation="vertical">
+        <ui-scroll-area-thumb></ui-scroll-area-thumb>
+      </ui-scroll-area-scrollbar>
+    </ui-scroll-area>
+  </ui-combobox-content>
+</ui-combobox>

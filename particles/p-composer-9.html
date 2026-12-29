@@ -1,0 +1,63 @@
+<div class="flex w-full max-w-xl flex-col gap-2">
+  <coss-composer>
+    <form
+      data-slot="composer"
+      data-layout="adaptive"
+      class="rounded-[calc(--spacing(6.5)+1px)] before:rounded-[--spacing(6.5)]
+        sm:rounded-[calc(--spacing(6)+1px)] sm:before:rounded-[--spacing(6)]"
+    >
+      <ui-scroll-area data-overscroll-contain data-scroll-fade>
+        <ui-scroll-area-viewport>
+          <ui-scroll-area-content>
+            <coss-composer-input
+              contenteditable="true"
+              role="textbox"
+              aria-multiline="true"
+              aria-label="Message"
+              aria-placeholder="Write a message…"
+              data-placeholder="Write a message…"
+              data-empty
+            ></coss-composer-input>
+          </ui-scroll-area-content>
+        </ui-scroll-area-viewport>
+        <ui-scroll-area-scrollbar orientation="vertical">
+          <ui-scroll-area-thumb></ui-scroll-area-thumb>
+        </ui-scroll-area-scrollbar>
+      </ui-scroll-area>
+      <coss-composer-actions>
+        <coss-composer-action-group>
+          <ui-button>
+            <button
+              class="rounded-full"
+              data-variant="ghost"
+              data-size="icon"
+              type="button"
+              aria-label="Add an attachment"
+              data-notice-button
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-plus" aria-hidden="true"><path d="M5 12h14"></path><path d="M12 5v14"></path></svg>
+            </button>
+          </ui-button>
+        </coss-composer-action-group>
+        <coss-composer-action-group data-align="end">
+          <coss-composer-submit>
+            <ui-button disabled>
+              <button
+                class="rounded-full"
+                data-size="icon"
+                aria-label="Send message"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg>
+              </button>
+            </ui-button>
+          </coss-composer-submit>
+        </coss-composer-action-group>
+      </coss-composer-actions>
+    </form>
+  </coss-composer>
+  <p
+    class="min-h-5 text-muted-foreground text-sm"
+    role="status"
+    data-notice
+  ></p>
+</div>

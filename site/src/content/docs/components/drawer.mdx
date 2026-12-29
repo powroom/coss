@@ -1,0 +1,315 @@
+---
+title: Drawer
+description: A panel that slides in from the edge of the screen with swipe gestures, snap points, and nested drawer support.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/drawer
+---
+
+<ComponentPreview name="p-drawer-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/drawer
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/drawer.ts" title="components/ui/coss/drawer.ts" />
+
+<ComponentSource src="wc/generated/source/drawer.css" title="components/ui/coss/drawer.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/drawer"
+```
+
+```html
+<ui-drawer>
+  <ui-drawer-trigger>
+    <ui-button>
+      <button data-variant="outline">Open drawer</button>
+    </ui-button>
+  </ui-drawer-trigger>
+  <ui-drawer-backdrop hidden></ui-drawer-backdrop>
+  <ui-drawer-content hidden>
+    <coss-drawer-header>
+      <ui-drawer-title>Notifications</ui-drawer-title>
+      <ui-drawer-description>
+        This is the description of the drawer.
+      </ui-drawer-description>
+    </coss-drawer-header>
+    <coss-drawer-footer>
+      <ui-drawer-close>
+        <ui-button>
+          <button data-variant="outline">Close</button>
+        </ui-button>
+      </ui-drawer-close>
+    </coss-drawer-footer>
+  </ui-drawer-content>
+</ui-drawer>
+```
+
+Drag the sheet toward its edge to close it, or press Escape or
+outside it. Set `side` on the root to choose the edge. The
+backdrop and content start with the `hidden` attribute.
+
+## Anatomy
+
+```html
+<ui-drawer>
+  <ui-drawer-trigger>
+    <button></button>
+  </ui-drawer-trigger>
+  <ui-drawer-backdrop hidden></ui-drawer-backdrop>
+  <ui-drawer-content hidden>
+    <coss-drawer-header>
+      <ui-drawer-title></ui-drawer-title>
+      <ui-drawer-description></ui-drawer-description>
+    </coss-drawer-header>
+    <ui-scroll-area data-overscroll-contain data-scroll-fade>
+      <ui-scroll-area-viewport>
+        <ui-scroll-area-content>
+          <coss-drawer-panel></coss-drawer-panel>
+        </ui-scroll-area-content>
+      </ui-scroll-area-viewport>
+      <ui-scroll-area-scrollbar orientation="vertical">
+        <ui-scroll-area-thumb></ui-scroll-area-thumb>
+      </ui-scroll-area-scrollbar>
+    </ui-scroll-area>
+    <coss-drawer-footer></coss-drawer-footer>
+    <ui-drawer-close>
+      <button></button>
+    </ui-drawer-close>
+    <coss-drawer-bar></coss-drawer-bar>
+  </ui-drawer-content>
+</ui-drawer>
+```
+
+## API Reference
+
+The behaviour comes from UI SDK's [Drawer](https://ui-sdk.dev/docs/web-components/components/drawer).
+
+### Drawer
+
+The `ui-drawer` root element.
+
+| Attribute | Values | Default |
+| --------- | ------ | ------- |
+| `side` | `"bottom"`, `"top"`, `"start"`, `"end"`, `"left"`, `"right"` | `"bottom"` |
+| `snap-points` | Comma-separated resting points: fractions, pixels, rem, percentages or `content` | `content` |
+| `default-snap-point` | Point it opens at | First snap point |
+| `modal` | `"false"` keeps the page behind usable | `true` |
+| `dismissible` | `"false"` refuses swipes, Escape and outside presses | `true` |
+| `open` | Property for control; the attribute sets the start | `false` |
+| `default-open` | Boolean attribute | `false` |
+
+`start` and `end` follow the text direction, as `position="left"`
+and `position="right"` do in coss ui. `left` and `right` stay on
+that edge.
+
+Listen for `openchange` and `snappointchange` on the root.
+Set the `snapPoint` property to move between snap points. With
+snap points, put an empty `ui-drawer-outlet` in the backdrop: the
+page then stays clear at the smaller point and dims on the way to
+the largest.
+
+### DrawerTrigger
+
+`ui-drawer-trigger`, wrapping the native button that opens the
+drawer. Outside a drawer, give it `for` with a drawer's `id`.
+
+### DrawerPopup
+
+`ui-drawer-backdrop` and `ui-drawer-content`, each starting with
+the `hidden` attribute. Set the variant on the content:
+
+| Attribute | On | Values | Default | Description |
+| --------- | -- | ------ | ------- | ----------- |
+| `data-variant` | `ui-drawer-content` | `"default"`, `"straight"`, `"inset"` | `"default"` | `straight` removes rounded corners, `inset` adds spacing around the drawer on desktop screens |
+| `aria-label` | `ui-drawer-content` | Text | | Names a drawer with no title |
+
+`showBar` in React is a `<coss-drawer-bar></coss-drawer-bar>` as
+the last child of the content. `showCloseButton` is an
+`absolute end-2 top-2` `ui-drawer-close` with a ghost icon button
+labelled Close, before the bar.
+
+### DrawerHeader
+
+`coss-drawer-header`, the container for the title and description.
+
+### DrawerFooter
+
+`coss-drawer-footer`, the section for action buttons.
+
+| Attribute | Values | Default | Description |
+| --------- | ------ | ------- | ----------- |
+| `data-variant` | `"default"`, `"bare"` | `"default"` | `default` includes a border and background, `bare` removes them |
+
+### DrawerTitle and DrawerDescription
+
+`ui-drawer-title` and `ui-drawer-description`.
+
+### DrawerPanel
+
+`coss-drawer-panel` inside a scroll area with overscroll
+containment and a scroll fade, for content that scrolls when it
+exceeds the drawer height.
+
+### DrawerMenu
+
+A `<nav data-slot="drawer-menu">` inside a drawer panel, holding
+the menu parts below. It mirrors the [Menu](/docs/components/menu) parts for mobile menus.
+
+### DrawerMenuItem
+
+A `<button type="button" data-slot="drawer-menu-item">` with
+`data-variant="destructive"` for the destructive look. Wrap it
+with `ui-drawer-close` when selecting it should close the drawer;
+the example closes the closest drawer from its script.
+
+### DrawerMenuSeparator
+
+`coss-drawer-menu-separator`, a line between menu items.
+
+### DrawerMenuGroup and DrawerMenuGroupLabel
+
+`coss-drawer-menu-group` groups menu items, and
+`coss-drawer-menu-group-label` names the group. In nested
+drawers, use the label as a section title at the top of the menu.
+
+### DrawerMenuTrigger
+
+A nested `ui-drawer` whose trigger is a
+`<button class="coss-drawer-menu-trigger">` with a trailing
+chevron icon. Selecting it opens the nested drawer.
+
+### DrawerMenuCheckboxItem
+
+A `ui-checkbox` with class `coss-drawer-menu-checkbox-item` and
+an indicator. `data-variant="switch"` on it shows a switch
+indicator instead of a checkmark; the item stays a checkbox.
+`default-checked` starts it checked, and `disabled` disables it.
+
+### DrawerMenuRadioGroup and DrawerMenuRadioItem
+
+A `ui-radio-group` with class `coss-drawer-menu-radio-group` and
+`default-value`, holding `ui-radio`
+elements with class `coss-drawer-menu-radio-item`, a `value`, an
+indicator and a label span.
+
+### DrawerClose
+
+`ui-drawer-close`, wrapping the native button that closes the
+drawer.
+
+### DrawerBar
+
+`coss-drawer-bar`, the drag handle indicator, shown when the
+React popup has `showBar`. It is decorative; dragging anywhere on
+the sheet moves it.
+
+### DrawerSwipeArea
+
+`coss-drawer-swipe-area`, an edge strip inside `ui-drawer` that
+opens the drawer with a swipe from the drawer's edge (32 px or
+more toward the opening direction). It carries `data-open` or
+`data-closed` with the drawer's state, and `data-position` follows
+the drawer's side unless you set it yourself. Place the strip so
+it does not cover links and buttons that should stay tappable.
+
+
+## Examples
+
+### Inset variant
+
+<ComponentPreview name="p-drawer-4" />
+
+### Straight variant
+
+<ComponentPreview name="p-drawer-5" />
+
+### Scrollable content
+
+<ComponentPreview name="p-drawer-6" />
+
+### Software keyboard
+
+Bottom drawers automatically handle software-keyboard focus and spacing for inputs, textareas, and contenteditable fields. No additional prop is needed. Drawers without a focused input keep their normal layout. With snap points, the drawer moves up as needed while the keyboard is open and returns to the selected snap point when it closes.
+
+Put scrolling fields in `DrawerPanel`. For a persistent input or action row, place it after the panel, outside its scroll area. Set `--drawer-height` on `ui-drawer-content` when the layout needs a fixed height; keyboard handling does not set the drawer height.
+
+<ComponentPreview name="p-drawer-15" />
+
+```html
+<ui-drawer>
+  <ui-drawer-trigger>
+    <ui-button>
+      <button data-variant="outline">Open chat</button>
+    </ui-button>
+  </ui-drawer-trigger>
+  <ui-drawer-backdrop hidden></ui-drawer-backdrop>
+  <ui-drawer-content class="[--drawer-height:calc(100dvh-3rem)]" hidden>
+    <coss-drawer-header>
+      <ui-drawer-title>Chat</ui-drawer-title>
+    </coss-drawer-header>
+    <div class="min-h-0 flex-1">
+      <coss-drawer-panel>Conversation</coss-drawer-panel>
+    </div>
+  </ui-drawer-content>
+</ui-drawer>
+```
+
+### Nested drawers
+
+<ComponentPreview name="p-drawer-7" />
+
+### Snap points
+
+<ComponentPreview name="p-drawer-9" />
+
+### Mobile menu
+
+<ComponentPreview name="p-drawer-11" />
+
+### Responsive dialog
+
+Use `ui-drawer` on small screens and `ui-dialog` on larger ones to show the same content in a modal on desktop and a bottom sheet on mobile.
+
+<ComponentPreview name="p-drawer-12" />
+
+### Responsive menu
+
+Pair the menu with a drawer so actions appear in a dropdown on desktop and a swipe-up sheet on mobile. A nested drawer trigger opens another drawer on mobile. Nested drawers use `coss-drawer-menu-group-label` as section titles; swipe to go back.
+
+<ComponentPreview name="p-drawer-13" />

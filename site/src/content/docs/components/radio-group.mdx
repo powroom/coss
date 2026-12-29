@@ -1,0 +1,122 @@
+---
+title: Radio Group
+description: A set of radio buttons controlled as a group.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/radio
+---
+
+<ComponentPreview name="p-radio-group-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/radio-group
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/radio-group.ts" title="components/ui/coss/radio-group.ts" />
+
+<ComponentSource src="wc/generated/source/radio-group.css" title="components/ui/coss/radio-group.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/radio-group"
+```
+
+```html
+<ui-radio-group aria-label="Framework" default-value="next">
+  <ui-label>
+    <ui-radio value="next">
+      <ui-radio-indicator></ui-radio-indicator>
+    </ui-radio>
+    Next.js
+  </ui-label>
+  <ui-label>
+    <ui-radio value="vite">
+      <ui-radio-indicator></ui-radio-indicator>
+    </ui-radio>
+    Vite
+  </ui-label>
+</ui-radio-group>
+```
+
+Give each radio its own `value` attribute. One radio can be checked at a time; arrow keys move between them.
+
+## API Reference
+
+The behaviour comes from UI SDK's [Radio](https://ui-sdk.dev/docs/web-components/components/radio).
+
+### `<ui-radio-group>`
+
+| Attribute       | On                 | Values     | Default | Description                                       |
+| --------------- | ------------------ | ---------- | ------- | ------------------------------------------------- |
+| `value`         | `<ui-radio-group>` | `string`   | -       | The checked radio's value, for a controlled group |
+| `default-value` | `<ui-radio-group>` | `string`   | -       | The value it starts with; a form reset returns    |
+| `name`          | `<ui-radio-group>` | `string`   | -       | The form field name the checked value submits under |
+| `disabled`      | `<ui-radio-group>` | `boolean`  | -       | Prevents focus and changes on every radio in the group |
+
+| Event         | On                 | Description                                                                                   |
+| ------------- | ------------------ | --------------------------------------------------------------------------------------------- |
+| `valuechange` | `<ui-radio-group>` | Fires when the checked value wants to change. `event.detail` has the `value` and the `reason`; `event.preventDefault()` keeps the current value |
+
+### `<ui-radio>`
+
+| Attribute    | On          | Values     | Default | Description                            |
+| ------------ | ----------- | ---------- | ------- | -------------------------------------- |
+| `value`      | `<ui-radio>` | `string`   | -       | The value this radio checks            |
+| `disabled`   | `<ui-radio>` | `boolean`  | -       | Prevents focus and changes             |
+
+### `<ui-radio-indicator>`
+
+Draws the dot of the checked radio. It can also be written as a plain element with `data-slot="radio-indicator"`.
+
+For a segmented appearance, use [Segmented Control](/docs/components/segmented-control) instead.
+
+## Examples
+
+### Disabled
+
+<ComponentPreview name="p-radio-group-2" />
+
+### With Description
+
+<ComponentPreview name="p-radio-group-3" />
+
+### Card Style
+
+<ComponentPreview name="p-radio-group-4" />
+
+### Form Integration
+
+<ComponentPreview name="p-radio-group-5" />

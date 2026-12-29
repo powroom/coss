@@ -1,0 +1,53 @@
+<ui-tabs default-value="tab-1">
+  <ui-tabs-list>
+    <ui-tabs-tab value="tab-1">
+      <button type="button">
+        All
+        <coss-badge
+          data-variant="outline"
+          class="not-in-data-selected:text-muted-foreground"
+        >
+          128
+        </coss-badge>
+      </button>
+    </ui-tabs-tab>
+    <ui-tabs-tab value="tab-2">
+      <button type="button">
+        Pending
+        <coss-badge
+          data-variant="outline"
+          class="not-in-data-selected:text-muted-foreground"
+        >
+          8
+        </coss-badge>
+      </button>
+    </ui-tabs-tab>
+    <ui-tabs-tab value="tab-3">
+      <button type="button">
+        Completed
+        <coss-badge
+          data-variant="outline"
+          class="not-in-data-selected:text-muted-foreground"
+        >
+          120
+        </coss-badge>
+      </button>
+    </ui-tabs-tab>
+    <ui-tabs-indicator></ui-tabs-indicator>
+  </ui-tabs-list>
+  <ui-tabs-panel value="tab-1">
+    <p class="p-4 text-center text-muted-foreground text-xs">
+      All items content
+    </p>
+  </ui-tabs-panel>
+  <ui-tabs-panel value="tab-2" hidden>
+    <p class="p-4 text-center text-muted-foreground text-xs">
+      Pending items content
+    </p>
+  </ui-tabs-panel>
+  <ui-tabs-panel value="tab-3" hidden>
+    <p class="p-4 text-center text-muted-foreground text-xs">
+      Completed items content
+    </p>
+  </ui-tabs-panel>
+</ui-tabs>

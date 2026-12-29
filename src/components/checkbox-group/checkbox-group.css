@@ -1,0 +1,7 @@
+@reference "../../styles/reference.css";
+
+@layer coss.components {
+  [data-slot="checkbox-group"] {
+    @apply flex flex-col items-start gap-3;
+  }
+}

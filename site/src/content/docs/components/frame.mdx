@@ -1,0 +1,110 @@
+---
+title: Frame
+description: A framed container for grouping related information.
+---
+
+<ComponentPreview name="p-frame-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/frame
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/frame.ts" title="components/ui/coss/frame.ts" />
+
+<ComponentSource src="wc/generated/source/frame.css" title="components/ui/coss/frame.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/frame"
+```
+
+```html
+<coss-frame>
+  <header data-slot="frame-panel-header">
+    <coss-frame-panel-title>Title</coss-frame-panel-title>
+    <coss-frame-panel-description>Description</coss-frame-panel-description>
+  </header>
+  <coss-frame-panel>Content</coss-frame-panel>
+  <footer data-slot="frame-panel-footer">Footer</footer>
+</coss-frame>
+```
+
+The header and footer keep their native `<header>` and `<footer>`
+semantics, so write `data-slot="frame-panel-header"` and
+`data-slot="frame-panel-footer"` on them yourself.
+
+## Anatomy
+
+```html
+<coss-frame>
+  <header data-slot="frame-panel-header">
+    <coss-frame-panel-title></coss-frame-panel-title>
+    <coss-frame-panel-description></coss-frame-panel-description>
+  </header>
+  <coss-frame-panel></coss-frame-panel>
+  <footer data-slot="frame-panel-footer"></footer>
+</coss-frame>
+```
+
+## API Reference
+
+### Frame
+
+`coss-frame`, the main container.
+
+### FramePanel
+
+`coss-frame-panel`, a panel container for frame content.
+
+### FrameHeader
+
+A native `<header data-slot="frame-panel-header">`. Put
+`coss-frame-panel-title` and `coss-frame-panel-description` inside it.
+
+### FrameTitle
+
+`coss-frame-panel-title`, the title text for the frame header.
+
+### FrameDescription
+
+`coss-frame-panel-description`, the description text for the frame
+header.
+
+### FrameFooter
+
+A native `<footer data-slot="frame-panel-footer">`.
+
+## Examples
+
+### Separated Panels
+
+By default, multiple panels are separated with spacing between them.
+
+<ComponentPreview name="p-frame-3" />

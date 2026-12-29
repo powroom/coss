@@ -1,0 +1,110 @@
+<ui-drawer>
+  <ui-drawer-trigger>
+    <ui-button>
+      <button data-variant="outline">Nested drawers</button>
+    </ui-button>
+  </ui-drawer-trigger>
+  <ui-drawer-backdrop hidden></ui-drawer-backdrop>
+  <ui-drawer-content hidden>
+    <coss-drawer-header class="text-center">
+      <ui-drawer-title>First step</ui-drawer-title>
+      <ui-drawer-description>
+        This is the first step. Tap the button below to continue to the next
+        screen.
+      </ui-drawer-description>
+    </coss-drawer-header>
+    <coss-drawer-footer
+      class="justify-center sm:justify-center"
+      data-variant="bare"
+    >
+      <ui-drawer-close>
+        <ui-button>
+          <button data-variant="ghost">Cancel</button>
+        </ui-button>
+      </ui-drawer-close>
+      <ui-drawer>
+        <ui-drawer-trigger>
+          <ui-button>
+            <button data-variant="outline">Continue</button>
+          </ui-button>
+        </ui-drawer-trigger>
+        <ui-drawer-backdrop hidden></ui-drawer-backdrop>
+        <ui-drawer-content hidden>
+          <coss-drawer-header class="text-center">
+            <ui-drawer-title>Second step</ui-drawer-title>
+            <ui-drawer-description>
+              You've reached the second step. Tap the button below to continue
+              to the next screen.
+            </ui-drawer-description>
+          </coss-drawer-header>
+          <ui-scroll-area
+            class="touch-auto"
+            data-overscroll-contain
+            data-scroll-fade
+          >
+            <ui-scroll-area-viewport>
+              <ui-scroll-area-content>
+                <coss-drawer-panel>
+                  <div class="flex justify-center">
+                    <div class="size-48 shrink-0 rounded-xl border bg-muted"></div>
+                  </div>
+                </coss-drawer-panel>
+              </ui-scroll-area-content>
+            </ui-scroll-area-viewport>
+            <ui-scroll-area-scrollbar orientation="vertical">
+              <ui-scroll-area-thumb></ui-scroll-area-thumb>
+            </ui-scroll-area-scrollbar>
+          </ui-scroll-area>
+          <coss-drawer-footer
+            class="justify-center sm:justify-center"
+            data-variant="bare"
+          >
+            <ui-drawer-close>
+              <ui-button>
+                <button data-variant="ghost">Back</button>
+              </ui-button>
+            </ui-drawer-close>
+            <ui-drawer>
+              <ui-drawer-trigger>
+                <ui-button>
+                  <button data-variant="outline">Continue</button>
+                </ui-button>
+              </ui-drawer-trigger>
+              <ui-drawer-backdrop hidden></ui-drawer-backdrop>
+              <ui-drawer-content hidden>
+                <coss-drawer-header class="text-center">
+                  <ui-drawer-title>Third step</ui-drawer-title>
+                  <ui-drawer-description>
+                    You've reached the final step. You can close this drawer or
+                    go back.
+                  </ui-drawer-description>
+                </coss-drawer-header>
+                <ui-scroll-area
+                  class="touch-auto"
+                  data-overscroll-contain
+                  data-scroll-fade
+                >
+                  <ui-scroll-area-viewport>
+                    <ui-scroll-area-content>
+                      <coss-drawer-panel>
+                        <div class="flex justify-center">
+                          <div class="size-32 shrink-0 rounded-full border bg-muted"></div>
+                        </div>
+                      </coss-drawer-panel>
+                    </ui-scroll-area-content>
+                  </ui-scroll-area-viewport>
+                  <ui-scroll-area-scrollbar orientation="vertical">
+                    <ui-scroll-area-thumb></ui-scroll-area-thumb>
+                  </ui-scroll-area-scrollbar>
+                </ui-scroll-area>
+                <coss-drawer-bar></coss-drawer-bar>
+              </ui-drawer-content>
+            </ui-drawer>
+          </coss-drawer-footer>
+          <coss-drawer-bar></coss-drawer-bar>
+        </ui-drawer-content>
+      </ui-drawer>
+    </coss-drawer-footer>
+    <coss-drawer-bar></coss-drawer-bar>
+  </ui-drawer-content>
+</ui-drawer>

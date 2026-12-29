@@ -1,0 +1,167 @@
+<coss-card-frame class="w-full">
+  <coss-table-container data-variant="card">
+    <table data-slot="table">
+      <thead data-slot="table-header">
+        <tr data-slot="table-row">
+          <th data-slot="table-head">
+            <ui-checkbox aria-label="Select all">
+              <ui-checkbox-indicator></ui-checkbox-indicator>
+            </ui-checkbox>
+          </th>
+          <th data-slot="table-head">Project</th>
+          <th data-slot="table-head">Status</th>
+          <th data-slot="table-head">Team</th>
+          <th class="text-right" data-slot="table-head">
+            <div class="text-right">Budget</div>
+          </th>
+        </tr>
+      </thead>
+      <tbody data-slot="table-body">
+        <tr data-slot="table-row">
+          <td data-slot="table-cell">
+            <ui-checkbox aria-label="Select row">
+              <ui-checkbox-indicator></ui-checkbox-indicator>
+            </ui-checkbox>
+          </td>
+          <td data-slot="table-cell">
+            <div class="font-medium">Website Redesign</div>
+          </td>
+          <td data-slot="table-cell">
+            <coss-badge data-variant="outline">
+              <span
+                aria-hidden="true"
+                class="size-1.5 rounded-full bg-emerald-500"
+              ></span>
+              Paid
+            </coss-badge>
+          </td>
+          <td data-slot="table-cell">Frontend Team</td>
+          <td data-slot="table-cell">
+            <div class="text-right">$12,500</div>
+          </td>
+        </tr>
+        <tr data-slot="table-row">
+          <td data-slot="table-cell">
+            <ui-checkbox aria-label="Select row">
+              <ui-checkbox-indicator></ui-checkbox-indicator>
+            </ui-checkbox>
+          </td>
+          <td data-slot="table-cell">
+            <div class="font-medium">Mobile App</div>
+          </td>
+          <td data-slot="table-cell">
+            <coss-badge data-variant="outline">
+              <span
+                aria-hidden="true"
+                class="size-1.5 rounded-full bg-muted-foreground/64"
+              ></span>
+              Unpaid
+            </coss-badge>
+          </td>
+          <td data-slot="table-cell">Mobile Team</td>
+          <td data-slot="table-cell">
+            <div class="text-right">$8,750</div>
+          </td>
+        </tr>
+        <tr data-slot="table-row">
+          <td data-slot="table-cell">
+            <ui-checkbox aria-label="Select row">
+              <ui-checkbox-indicator></ui-checkbox-indicator>
+            </ui-checkbox>
+          </td>
+          <td data-slot="table-cell">
+            <div class="font-medium">API Integration</div>
+          </td>
+          <td data-slot="table-cell">
+            <coss-badge data-variant="outline">
+              <span
+                aria-hidden="true"
+                class="size-1.5 rounded-full bg-amber-500"
+              ></span>
+              Pending
+            </coss-badge>
+          </td>
+          <td data-slot="table-cell">Backend Team</td>
+          <td data-slot="table-cell">
+            <div class="text-right">$5,200</div>
+          </td>
+        </tr>
+        <tr data-slot="table-row">
+          <td data-slot="table-cell">
+            <ui-checkbox aria-label="Select row">
+              <ui-checkbox-indicator></ui-checkbox-indicator>
+            </ui-checkbox>
+          </td>
+          <td data-slot="table-cell">
+            <div class="font-medium">Database Migration</div>
+          </td>
+          <td data-slot="table-cell">
+            <coss-badge data-variant="outline">
+              <span
+                aria-hidden="true"
+                class="size-1.5 rounded-full bg-emerald-500"
+              ></span>
+              Paid
+            </coss-badge>
+          </td>
+          <td data-slot="table-cell">DevOps Team</td>
+          <td data-slot="table-cell">
+            <div class="text-right">$3,800</div>
+          </td>
+        </tr>
+        <tr data-slot="table-row">
+          <td data-slot="table-cell">
+            <ui-checkbox aria-label="Select row">
+              <ui-checkbox-indicator></ui-checkbox-indicator>
+            </ui-checkbox>
+          </td>
+          <td data-slot="table-cell">
+            <div class="font-medium">User Dashboard</div>
+          </td>
+          <td data-slot="table-cell">
+            <coss-badge data-variant="outline">
+              <span
+                aria-hidden="true"
+                class="size-1.5 rounded-full bg-emerald-500"
+              ></span>
+              Paid
+            </coss-badge>
+          </td>
+          <td data-slot="table-cell">UX Team</td>
+          <td data-slot="table-cell">
+            <div class="text-right">$7,200</div>
+          </td>
+        </tr>
+        <tr data-slot="table-row">
+          <td data-slot="table-cell">
+            <ui-checkbox aria-label="Select row">
+              <ui-checkbox-indicator></ui-checkbox-indicator>
+            </ui-checkbox>
+          </td>
+          <td data-slot="table-cell">
+            <div class="font-medium">Security Audit</div>
+          </td>
+          <td data-slot="table-cell">
+            <coss-badge data-variant="outline">
+              <span
+                aria-hidden="true"
+                class="size-1.5 rounded-full bg-red-500"
+              ></span>
+              Failed
+            </coss-badge>
+          </td>
+          <td data-slot="table-cell">Security Team</td>
+          <td data-slot="table-cell">
+            <div class="text-right">$2,100</div>
+          </td>
+        </tr>
+      </tbody>
+      <tfoot data-slot="table-footer">
+        <tr data-slot="table-row">
+          <td colspan="4" data-slot="table-cell">Total Budget</td>
+          <td class="text-right" data-slot="table-cell">$39,550</td>
+        </tr>
+      </tfoot>
+    </table>
+  </coss-table-container>
+</coss-card-frame>

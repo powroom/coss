@@ -1,0 +1,11 @@
+---
+layout: base.njk
+pagination:
+  data: particlePages
+  size: 1
+  alias: particlePage
+permalink: "{{ particlePage.file }}"
+headTitle: "Build more with Particles – coss-wc"
+entryScript: particles
+---
+{% particlesContent particlePage.tag %}

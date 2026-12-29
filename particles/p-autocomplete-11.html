@@ -1,0 +1,25 @@
+<ui-autocomplete filter="false">
+  <coss-autocomplete-input-group>
+    <ui-autocomplete-input>
+      <input placeholder="e.g. feature" />
+    </ui-autocomplete-input>
+  </coss-autocomplete-input-group>
+  <ui-autocomplete-content hidden>
+    <ui-scroll-area
+      data-overscroll-contain
+      data-scrollbar-gutter
+      data-scroll-fade
+    >
+      <ui-scroll-area-viewport>
+        <ui-scroll-area-content>
+          <ui-autocomplete-list></ui-autocomplete-list>
+          <ui-autocomplete-empty>No tags found.</ui-autocomplete-empty>
+        </ui-scroll-area-content>
+      </ui-scroll-area-viewport>
+      <ui-scroll-area-scrollbar orientation="vertical">
+        <ui-scroll-area-thumb></ui-scroll-area-thumb>
+      </ui-scroll-area-scrollbar>
+    </ui-scroll-area>
+    <ui-autocomplete-status></ui-autocomplete-status>
+  </ui-autocomplete-content>
+</ui-autocomplete>

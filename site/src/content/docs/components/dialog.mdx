@@ -1,0 +1,237 @@
+---
+title: Dialog
+description: A popup that opens on top of the entire page.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/dialog
+---
+
+<ComponentPreview name="p-dialog-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/dialog
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/dialog.ts" title="components/ui/coss/dialog.ts" />
+
+<ComponentSource src="wc/generated/source/dialog.css" title="components/ui/coss/dialog.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/dialog"
+```
+
+```html
+<ui-dialog>
+  <ui-dialog-trigger>
+    <ui-button>
+      <button data-variant="outline">Open Dialog</button>
+    </ui-button>
+  </ui-dialog-trigger>
+  <ui-dialog-backdrop hidden></ui-dialog-backdrop>
+  <ui-dialog-viewport hidden>
+    <ui-dialog-content class="sm:max-w-sm" hidden>
+      <coss-dialog-header>
+        <ui-dialog-title>Edit profile</ui-dialog-title>
+        <ui-dialog-description>
+          Make changes to your profile here.
+        </ui-dialog-description>
+      </coss-dialog-header>
+      <coss-dialog-footer>
+        <ui-dialog-close>
+          <ui-button>
+            <button data-variant="ghost">Cancel</button>
+          </ui-button>
+        </ui-dialog-close>
+        <ui-button>
+          <button type="submit">Save</button>
+        </ui-button>
+      </coss-dialog-footer>
+      <ui-dialog-close>
+        <ui-button>
+          <button
+            data-variant="ghost"
+            data-size="icon"
+            aria-label="Close"
+          ></button>
+        </ui-button>
+      </ui-dialog-close>
+    </ui-dialog-content>
+  </ui-dialog-viewport>
+</ui-dialog>
+```
+
+The backdrop, viewport and content start with the `hidden`
+attribute. Leave the top-right close button out to hide it.
+
+## Anatomy
+
+```html
+<ui-dialog>
+  <ui-dialog-trigger>
+    <button></button>
+  </ui-dialog-trigger>
+  <ui-dialog-backdrop hidden></ui-dialog-backdrop>
+  <ui-dialog-viewport hidden>
+    <ui-dialog-content hidden>
+      <coss-dialog-header>
+        <ui-dialog-title></ui-dialog-title>
+        <ui-dialog-description></ui-dialog-description>
+      </coss-dialog-header>
+      <ui-scroll-area data-overscroll-contain data-scroll-fade>
+        <ui-scroll-area-viewport>
+          <ui-scroll-area-content>
+            <coss-dialog-panel></coss-dialog-panel>
+          </ui-scroll-area-content>
+        </ui-scroll-area-viewport>
+        <ui-scroll-area-scrollbar orientation="vertical">
+          <ui-scroll-area-thumb></ui-scroll-area-thumb>
+        </ui-scroll-area-scrollbar>
+      </ui-scroll-area>
+      <coss-dialog-footer></coss-dialog-footer>
+      <ui-dialog-close>
+        <button></button>
+      </ui-dialog-close>
+    </ui-dialog-content>
+  </ui-dialog-viewport>
+</ui-dialog>
+```
+
+## API Reference
+
+The behaviour comes from UI SDK's [Dialog](https://ui-sdk.dev/docs/web-components/components/dialog).
+
+### Dialog
+
+The `ui-dialog` root element.
+
+| Attribute | Values | Default |
+| --------- | ------ | ------- |
+| `modal` | Boolean attribute, or `"trap-focus"` | `true` |
+| `dismissible` | `"false"` refuses Escape and outside presses; see `dismissattempt` | `true` |
+| `close-on-outside-press` | `"false"` keeps it open on an outside press | `true` |
+| `open` | Property for control; the attribute sets the start | `false` |
+| `default-open` | Boolean attribute | `false` |
+
+Listen for `openchange` on the root; its detail is
+`{ value, reason, event }`, and calling `preventDefault()` keeps
+the current state. `openchangecomplete` fires after the animation.
+
+### DialogTrigger
+
+`ui-dialog-trigger`, wrapping the native button that opens the
+dialog. Outside a dialog, give it `for` with a dialog's `id` to
+show that dialog.
+
+### DialogContent
+
+`ui-dialog-backdrop`, `ui-dialog-viewport` and
+`ui-dialog-content`, each starting with the `hidden` attribute.
+Size the content with a utility class, like `sm:max-w-sm`. To
+show no close button, leave the top-right `ui-dialog-close` out.
+On small screens the content sticks to the bottom unless
+`data-bottom-stick-on-mobile="false"` is set on it.
+
+### DialogHeader
+
+`coss-dialog-header`, the container for the title and description.
+
+### DialogFooter
+
+`coss-dialog-footer`, the section for action buttons.
+
+| Attribute | Values | Default | Description |
+| --------- | ------ | ------- | ----------- |
+| `data-variant` | `"default"`, `"bare"` | `"default"` | `default` includes a border and background, `bare` removes them |
+
+### DialogTitle and DialogDescription
+
+`ui-dialog-title` and `ui-dialog-description`.
+
+### DialogPanel
+
+`coss-dialog-panel` inside a scroll area, for content that scrolls
+when it exceeds the dialog height. Omit `data-scroll-fade` on that
+scroll area for no fade at the scroll edges.
+
+### DialogClose
+
+`ui-dialog-close`, wrapping the native button that closes the
+dialog. A `value` attribute is reported as `returnValue` in
+`openchange`.
+
+## Examples
+
+### Open from a Menu
+
+Open the dialog from code by setting its `open` property in a menu
+item's click handler:
+
+```ts
+item.addEventListener("click", () => {
+  dialog.open = true
+})
+```
+
+<ComponentPreview name="p-dialog-2" />
+
+### Dialog with Bare Footer
+
+<ComponentPreview name="p-dialog-6" />
+
+### Dialog with scroll inside
+
+<ComponentPreview name="p-dialog-5" />
+
+### Nested Dialogs
+
+<ComponentPreview name="p-dialog-3" />
+
+### Close Confirmation
+
+Cancel the close in `openchange` while the message has text, and
+open an alert dialog instead:
+
+```ts
+dialog.addEventListener("openchange", (event) => {
+  if (!event.detail.value && textarea.value) {
+    event.preventDefault()
+    alert.open = true
+  }
+})
+```
+
+<ComponentPreview name="p-dialog-4" />

@@ -1,0 +1,74 @@
+<ui-field name="theme">
+  <ui-field-set>
+    <fieldset class="gap-4">
+      <ui-field-legend data-slot="field-legend" class="font-medium text-sm">
+        Choose a theme
+      </ui-field-legend>
+      <ui-radio-group class="flex-row gap-4" default-value="system">
+        <ui-field class="coss-field-item">
+          <ui-field-label class="cursor-pointer flex-col">
+            <ui-radio value="system" class="peer sr-only absolute">
+              <ui-radio-indicator></ui-radio-indicator>
+            </ui-radio>
+            <span
+              class="relative block h-[70px] w-[88px] overflow-hidden rounded-lg
+                not-peer-data-checked:opacity-80 shadow-xs transition-shadow
+                peer-data-disabled:cursor-not-allowed
+                peer-data-disabled:opacity-64 peer-data-checked:ring-2
+                peer-data-checked:ring-primary/48
+                peer-data-checked:ring-offset-1
+                peer-data-checked:ring-offset-background"
+            >
+              <svg aria-hidden="true" class="size-full" fill="none" viewBox="0 0 88 70" xmlns="http://www.w3.org/2000/svg"><path class="fill-neutral-200" d="M0 0h44v70H0z"></path><path class="fill-neutral-900" d="M44 0h44v70H44z"></path><path class="fill-white shadow-sm" d="M10 12a4 4 0 0 1 4-4h30v62H10V12Z"></path><circle class="fill-neutral-300" cx="28" cy="26" r="8"></circle><path class="fill-neutral-200" d="M20 44a2 2 0 0 1 2-2h22v4H22a2 2 0 0 1-2-2ZM20 51a2 2 0 0 1 2-2h22v4H22a2 2 0 0 1-2-2ZM20 58a2 2 0 0 1 2-2h22v4H22a2 2 0 0 1-2-2Z"></path><path class="fill-neutral-800 shadow-sm" d="M54 12a4 4 0 0 1 4-4h30v62H54V12Z"></path><circle class="fill-neutral-600" cx="72" cy="26" r="8"></circle><path class="fill-neutral-700" d="M64 44a2 2 0 0 1 2-2h22v4H66a2 2 0 0 1-2-2ZM64 51a2 2 0 0 1 2-2h22v4H66a2 2 0 0 1-2-2ZM64 58a2 2 0 0 1 2-2h22v4H66a2 2 0 0 1-2-2Z"></path></svg>
+            </span>
+            <span class="not-peer-data-checked:text-muted-foreground/72">
+              System
+            </span>
+          </ui-field-label>
+        </ui-field>
+        <ui-field class="coss-field-item">
+          <ui-field-label class="cursor-pointer flex-col">
+            <ui-radio value="light" class="peer sr-only absolute">
+              <ui-radio-indicator></ui-radio-indicator>
+            </ui-radio>
+            <span
+              class="relative block h-[70px] w-[88px] overflow-hidden rounded-lg
+                not-peer-data-checked:opacity-80 shadow-xs transition-shadow
+                peer-data-disabled:cursor-not-allowed
+                peer-data-disabled:opacity-64 peer-data-checked:ring-2
+                peer-data-checked:ring-primary/48
+                peer-data-checked:ring-offset-1
+                peer-data-checked:ring-offset-background"
+            >
+              <svg aria-hidden="true" class="size-full" fill="none" viewBox="0 0 88 70" xmlns="http://www.w3.org/2000/svg"><path class="fill-neutral-200" d="M0 0h88v70H0z"></path><path class="fill-white shadow-sm" d="M10 12a4 4 0 0 1 4-4h74v62H10V12Z"></path><circle class="fill-neutral-300" cx="28" cy="26" r="8"></circle><rect class="fill-neutral-200" height="4" rx="2" width="58" x="20" y="42"></rect><rect class="fill-neutral-200" height="4" rx="2" width="58" x="20" y="49"></rect><rect class="fill-neutral-200" height="4" rx="2" width="29" x="20" y="56"></rect></svg>
+            </span>
+            <span class="not-peer-data-checked:text-muted-foreground/72">
+              Light
+            </span>
+          </ui-field-label>
+        </ui-field>
+        <ui-field class="coss-field-item">
+          <ui-field-label class="cursor-pointer flex-col">
+            <ui-radio value="dark" class="peer sr-only absolute">
+              <ui-radio-indicator></ui-radio-indicator>
+            </ui-radio>
+            <span
+              class="relative block h-[70px] w-[88px] overflow-hidden rounded-lg
+                not-peer-data-checked:opacity-80 shadow-xs transition-shadow
+                peer-data-disabled:cursor-not-allowed
+                peer-data-disabled:opacity-64 peer-data-checked:ring-2
+                peer-data-checked:ring-primary/48
+                peer-data-checked:ring-offset-1
+                peer-data-checked:ring-offset-background"
+            >
+              <svg aria-hidden="true" class="size-full" fill="none" viewBox="0 0 88 70" xmlns="http://www.w3.org/2000/svg"><path class="fill-neutral-900" d="M0 0h88v70H0z"></path><path class="fill-neutral-800 shadow-sm" d="M10 12a4 4 0 0 1 4-4h74v62H10V12Z"></path><circle class="fill-neutral-600" cx="28" cy="26" r="8"></circle><rect class="fill-neutral-700" height="4" rx="2" width="58" x="20" y="42"></rect><rect class="fill-neutral-700" height="4" rx="2" width="58" x="20" y="49"></rect><rect class="fill-neutral-700" height="4" rx="2" width="29" x="20" y="56"></rect></svg>
+            </span>
+            <span class="not-peer-data-checked:text-muted-foreground/72">
+              Dark
+            </span>
+          </ui-field-label>
+        </ui-field>
+      </ui-radio-group>
+    </fieldset>
+  </ui-field-set>
+</ui-field>

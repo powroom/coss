@@ -1,0 +1,542 @@
+@reference "../../styles/reference.css";
+
+@layer coss.components {
+  /* UI SDK opens the backdrop as a popover: reset the browser's popover box. */
+  :is(coss-drawer-swipe-area, [data-slot="drawer-swipe-area"]) {
+    @apply fixed z-50 touch-none;
+
+    &:where(:not([data-position]), [data-position="bottom"]) {
+      @apply inset-x-0 bottom-0 h-8;
+    }
+
+    &[data-position="top"] {
+      @apply inset-x-0 top-0 h-8;
+    }
+
+    &[data-position="left"] {
+      @apply inset-y-0 left-0 w-8;
+    }
+
+    &[data-position="right"] {
+      @apply inset-y-0 right-0 w-8;
+    }
+
+    &[disabled] {
+      @apply pointer-events-none;
+    }
+  }
+
+  [data-slot="drawer-backdrop"] {
+    @apply fixed inset-0 z-50 m-0 size-auto border-0 bg-black/32 p-0
+      backdrop-blur-sm supports-[-webkit-touch-callout:none]:absolute;
+
+    /* As in coss, a nested one adds no backdrop: the parent's stays. */
+    &[data-nested] {
+      display: none;
+    }
+  }
+
+  /* coss leaves the page clear at the smallest snap point and dims it on the way up.
+     UI SDK's backdrop is full from there on, so an outlet in it follows that way. */
+  [data-slot="drawer-backdrop"]:has(> [data-slot="drawer-outlet"]) {
+    @apply bg-transparent backdrop-blur-none;
+
+    & > [data-slot="drawer-outlet"] {
+      @apply absolute inset-0 bg-black/32 opacity-(--drawer-expand) backdrop-blur-sm;
+    }
+  }
+
+  [data-slot="drawer-viewport"] {
+    @apply touch-none [--bleed:--spacing(12)];
+  }
+
+  /* As in coss, a drawer steps back for each one opened from it: 5% smaller, 23px of its far
+     edge in view, and a little darker. UI SDK counts them in --drawer-stack, in step with
+     their motion. --drawer-shift lines a bottom or top drawer up with the one in front
+     (drawer.ts), and --cut hides what would show past its height. A nested drawer lies inside
+     its parent, so each resets what it would inherit. */
+  [data-slot="drawer-content"] {
+    --drawer-height: initial;
+    --drawer-shift: 0px;
+    --cut: -100vmax;
+    --inset: 0px;
+    --stack: var(--drawer-stack, 0);
+    --stack-step: 0.05;
+    --stack-peek: calc(--spacing(6) - 1px);
+    --stack-x: 0px;
+    --stack-y: 0px;
+    --stack-shade: 2%;
+    --surface: color-mix(
+      in srgb,
+      var(--popover),
+      var(--color-black) calc(var(--stack-shade) * var(--stack))
+    );
+
+    @apply relative flex max-h-full min-h-0 w-full min-w-0 flex-col
+      bg-(--surface) text-popover-foreground not-dark:bg-clip-padding
+      shadow-lg/5 outline-none touch-none
+      transition-[box-shadow,height,top,clip-path] duration-450
+      ease-[cubic-bezier(0.32,0.72,0,1)] before:pointer-events-none
+      before:absolute before:inset-0
+      before:shadow-[0_1px_--theme(--color-black/4%)] after:pointer-events-none
+      after:absolute after:bg-(--surface) data-ending-style:shadow-transparent
+      data-starting-style:shadow-transparent data-ending-style:duration-400
+      dark:[--stack-shade:6%]
+      dark:before:shadow-[0_-1px_--theme(--color-white/6%)];
+    transform: translate(var(--stack-x), var(--stack-y))
+      scale(calc(1 - var(--stack-step) * var(--stack)));
+
+    &[data-dragging] {
+      @apply select-none;
+    }
+
+    &[data-nested-open] {
+      --cut: calc(-1 * var(--drawer-shift));
+      @apply before:shadow-none;
+    }
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  [data-slot="drawer-content"]:where(:not([data-side]), [data-side="bottom"]) {
+    --stack-y: calc(
+      -1 * var(--stack) * (var(--stack-peek) + var(--stack-step) * var(--inset))
+    );
+    clip-path: inset(-100vmax -100vmax var(--cut) -100vmax);
+    @apply top-[calc(-1*var(--drawer-shift))] origin-top border-t
+      pb-[max(env(safe-area-inset-bottom,0px),var(--keyboard-inset,0px))]
+      after:inset-x-0 after:top-full after:h-dvh;
+  }
+
+  [data-slot="drawer-content"]:where(
+    :not([data-side]),
+    [data-side="bottom"],
+    [data-side="top"]
+  ) {
+    height: var(--drawer-height, auto);
+  }
+
+  /* coss pads its viewport so a bottom drawer stays below the safe area (at
+     least 0.5rem) and a top drawer 3rem clear of the bottom edge. UI SDK
+     owns the viewport's box (it sets padding inline), so the content takes
+     the same limit as its maximum height. */
+  [data-slot="drawer-content"]:where(:not([data-side]), [data-side="bottom"]) {
+    @apply max-h-[calc(100%-max(--spacing(2),env(safe-area-inset-top,0px)))];
+  }
+
+  [data-slot="drawer-content"][data-side="top"] {
+    @apply max-h-[calc(100%-(--spacing(12)))];
+  }
+
+  [data-slot="drawer-content"][data-side="top"] {
+    --stack-y: calc(
+      var(--stack) * (var(--stack-peek) + var(--stack-step) * var(--inset))
+    );
+    clip-path: inset(var(--cut) -100vmax -100vmax -100vmax);
+    @apply top-(--drawer-shift) origin-bottom border-b after:inset-x-0
+      after:bottom-full after:h-dvh;
+  }
+
+  [data-slot="drawer-content"]:where(
+      [data-side="left"],
+      [data-side="right"]
+    )[data-nested-open] {
+    --cut: 0px;
+  }
+
+  [data-slot="drawer-content"][data-side="left"] {
+    --stack-x: calc(var(--stack) * var(--stack-peek));
+    clip-path: inset(-100vmax -100vmax -100vmax var(--cut));
+    @apply w-[calc(100%-(--spacing(12)))]
+      max-w-[calc(var(--container-md)+2*var(--inset))]
+      origin-[calc(100%-var(--inset))_50%] border-r after:inset-y-0
+      after:right-full after:w-(--bleed);
+  }
+
+  [data-slot="drawer-content"][data-side="right"] {
+    --stack-x: calc(-1 * var(--stack) * var(--stack-peek));
+    clip-path: inset(-100vmax var(--cut) -100vmax -100vmax);
+    @apply w-[calc(100%-(--spacing(12)))]
+      max-w-[calc(var(--container-md)+2*var(--inset))] origin-[var(--inset)_50%]
+      border-l after:inset-y-0 after:left-full after:w-(--bleed);
+  }
+
+  [data-slot="drawer-content"][data-variant="straight"] {
+    --stack-step: 0;
+  }
+
+  [data-slot="drawer-content"]:not([data-variant="straight"]):where(
+      :not([data-side]),
+      [data-side="bottom"]
+    ) {
+    @apply rounded-t-2xl;
+  }
+
+  [data-slot="drawer-content"]:not([data-variant="straight"])[data-side="top"] {
+    @apply rounded-b-2xl **:data-[slot=drawer-footer]:rounded-b-[calc(var(--radius-2xl)-1px)];
+  }
+
+  [data-slot="drawer-content"]:not(
+      [data-variant="straight"]
+    )[data-side="left"] {
+    @apply rounded-r-2xl **:data-[slot=drawer-footer]:rounded-br-[calc(var(--radius-2xl)-1px)];
+  }
+
+  [data-slot="drawer-content"]:not(
+      [data-variant="straight"]
+    )[data-side="right"] {
+    @apply rounded-l-2xl **:data-[slot=drawer-footer]:rounded-bl-[calc(var(--radius-2xl)-1px)];
+  }
+
+  [data-slot="drawer-content"]:where(
+      :not([data-variant]),
+      [data-variant="default"]
+    ):where(:not([data-side]), [data-side="bottom"]) {
+    @apply before:rounded-t-[calc(var(--radius-2xl)-1px)];
+  }
+
+  [data-slot="drawer-content"]:where(
+      :not([data-variant]),
+      [data-variant="default"]
+    )[data-side="top"] {
+    @apply before:rounded-b-[calc(var(--radius-2xl)-1px)];
+  }
+
+  [data-slot="drawer-content"]:where(
+      :not([data-variant]),
+      [data-variant="default"]
+    )[data-side="left"] {
+    @apply before:rounded-r-[calc(var(--radius-2xl)-1px)];
+  }
+
+  [data-slot="drawer-content"]:where(
+      :not([data-variant]),
+      [data-variant="default"]
+    )[data-side="right"] {
+    @apply before:rounded-l-[calc(var(--radius-2xl)-1px)];
+  }
+
+  /* coss keeps an inset drawer 1rem off the edges with padding on its viewport. UI SDK owns
+     that box and slides a drawer by its own size, so here the space is part of the drawer: a
+     transparent border around the card, which ::before draws. A press on it counts as beside
+     the card (UI SDK sets pointer-events on the drawer inline). */
+  [data-slot="drawer-content"][data-variant="inset"] {
+    @apply before:hidden sm:pointer-events-none!
+      sm:border-[length:calc(var(--inset)+1px)] sm:border-transparent
+      sm:bg-transparent sm:shadow-none sm:[--inset:--spacing(4)]
+      sm:before:pointer-events-auto sm:before:-inset-px sm:before:-z-1
+      sm:before:transition-[inset] sm:before:duration-450
+      sm:before:ease-[cubic-bezier(0.32,0.72,0,1)] sm:before:block
+      sm:before:rounded-2xl sm:before:border sm:before:border-border
+      sm:before:bg-(--surface) sm:before:shadow-lg/5
+      sm:not-dark:before:bg-clip-padding sm:after:bg-transparent
+      sm:**:data-[slot=drawer-footer]:rounded-b-[calc(var(--radius-2xl)-1px)];
+
+    &:where(:not([data-side]), [data-side="bottom"]) {
+      @apply sm:[--cut:calc(min(var(--inset),-1*var(--drawer-shift))-var(--drawer-shift))]
+        sm:border-t sm:before:bottom-[calc(-1px-var(--drawer-shift))];
+    }
+
+    &[data-side="top"] {
+      @apply sm:[--cut:calc(min(var(--inset),-1*var(--drawer-shift))-var(--drawer-shift))]
+        sm:border-b sm:before:top-[calc(-1px-var(--drawer-shift))];
+    }
+  }
+
+  :where([data-slot="drawer-content"][data-variant="inset"]) > * {
+    @apply pointer-events-auto;
+  }
+
+  [data-slot="drawer-content"]:where(
+      :not([data-side]),
+      [data-side="bottom"]
+    ):has(> [data-slot="drawer-bar"]) {
+    @apply pt-2;
+  }
+
+  [data-slot="drawer-content"][data-side="top"]:has(
+      > [data-slot="drawer-bar"]
+    ) {
+    @apply pb-2;
+  }
+
+  [data-slot="drawer-content"][data-side="left"]:has(
+      > [data-slot="drawer-bar"]
+    ) {
+    @apply pr-2;
+  }
+
+  [data-slot="drawer-content"][data-side="right"]:has(
+      > [data-slot="drawer-bar"]
+    ) {
+    @apply pl-2;
+  }
+
+  [data-slot="drawer-content"] [data-slot="scroll-area"] {
+    @apply touch-auto;
+  }
+
+  [data-slot="drawer-content"] [data-slot="scroll-area-viewport"] {
+    @apply pb-0!;
+  }
+
+  :is(coss-drawer-header, [data-slot="drawer-header"]) {
+    @apply flex flex-col gap-2 p-6 max-sm:pb-4;
+
+    &:not([data-allow-selection]) {
+      @apply cursor-default;
+    }
+  }
+
+  :is(coss-drawer-footer, [data-slot="drawer-footer"]) {
+    @apply flex flex-col-reverse gap-2 px-6 pb-(--safe-area-inset-bottom,0px)
+      sm:flex-row sm:justify-end;
+
+    &[data-allow-selection="false"] {
+      @apply cursor-default;
+    }
+
+    &:where(:not([data-variant]), [data-variant="default"]) {
+      @apply border-t bg-muted/72 pt-4 pb-[calc(env(safe-area-inset-bottom,0px)+--spacing(4))];
+    }
+
+    &[data-variant="bare"] {
+      @apply pt-4 pb-[calc(env(safe-area-inset-bottom,0px)+--spacing(6))];
+    }
+  }
+
+  /* A header and a bare footer tighten next to a panel. coss portals a nested
+     drawer out of its parent; UI SDK renders it in place, where a :has() over
+     every descendant would find its parts too. So these rules name the parts
+     of the content itself: its children, or those of one wrapper such as a
+     form, with or without a scroll area around the panel. */
+  [data-slot="drawer-content"]:has(
+    > [data-slot="drawer-panel"],
+    > * > [data-slot="drawer-panel"],
+    > [data-slot="scroll-area"] > * > * > [data-slot="drawer-panel"],
+    > * > [data-slot="scroll-area"] > * > * > [data-slot="drawer-panel"]
+  ) {
+    & > [data-slot="drawer-header"],
+    & > * > [data-slot="drawer-header"] {
+      @apply sm:pb-3;
+    }
+
+    & > [data-slot="drawer-footer"][data-variant="bare"],
+    & > * > [data-slot="drawer-footer"][data-variant="bare"] {
+      @apply pt-3;
+    }
+  }
+
+  [data-slot="drawer-content"]:has(
+    > [data-slot="drawer-header"],
+    > * > [data-slot="drawer-header"]
+  ) {
+    & > [data-slot="drawer-panel"],
+    & > * > [data-slot="drawer-panel"],
+    & > [data-slot="scroll-area"] > * > * > [data-slot="drawer-panel"],
+    & > * > [data-slot="scroll-area"] > * > * > [data-slot="drawer-panel"] {
+      @apply pt-1;
+    }
+  }
+
+  [data-slot="drawer-content"]:has(
+    > [data-slot="drawer-footer"][data-variant="bare"],
+    > * > [data-slot="drawer-footer"][data-variant="bare"]
+  ) {
+    & > [data-slot="drawer-panel"],
+    & > * > [data-slot="drawer-panel"],
+    & > [data-slot="scroll-area"] > * > * > [data-slot="drawer-panel"],
+    & > * > [data-slot="scroll-area"] > * > * > [data-slot="drawer-panel"] {
+      @apply pb-1;
+    }
+  }
+
+  [data-slot="drawer-title"] {
+    @apply block font-bold font-heading text-xl leading-none;
+  }
+
+  [data-slot="drawer-description"] {
+    @apply block text-muted-foreground text-sm;
+  }
+
+  :is(coss-drawer-panel, [data-slot="drawer-panel"]) {
+    @apply block p-6;
+
+    &[data-allow-selection="false"] {
+      @apply cursor-default;
+    }
+  }
+
+  :is(coss-drawer-bar, [data-slot="drawer-bar"]) {
+    @apply absolute flex touch-none items-center justify-center p-3
+      before:rounded-full before:bg-input;
+
+    [data-slot="drawer-content"]:where(:not([data-side]), [data-side="bottom"])
+      > & {
+      @apply inset-x-0 top-0 before:h-1 before:w-12;
+    }
+
+    [data-slot="drawer-content"][data-side="top"] > & {
+      @apply inset-x-0 bottom-0 before:h-1 before:w-12;
+    }
+
+    [data-slot="drawer-content"][data-side="left"] > & {
+      @apply inset-y-0 right-0 before:h-12 before:w-1;
+    }
+
+    [data-slot="drawer-content"][data-side="right"] > & {
+      @apply inset-y-0 left-0 before:h-12 before:w-1;
+    }
+  }
+
+  [data-slot="drawer-menu"] {
+    @apply -m-2 flex flex-col;
+  }
+
+  [data-slot="drawer-menu-item"] {
+    @apply flex min-h-9 w-full cursor-default select-none items-center gap-2
+      rounded-sm px-2 py-1 text-base text-foreground outline-none
+      hover:bg-accent hover:text-accent-foreground disabled:pointer-events-none
+      disabled:opacity-64 sm:min-h-8 sm:text-sm
+      [&>svg:not([class*='opacity-'])]:opacity-80
+      [&>svg:not([class*='size-'])]:size-4.5
+      sm:[&>svg:not([class*='size-'])]:size-4 [&>svg]:pointer-events-none
+      [&>svg]:-mx-0.5 [&>svg]:shrink-0
+      data-[variant=destructive]:text-destructive-foreground;
+  }
+
+  :is(coss-drawer-menu-separator, [data-slot="drawer-menu-separator"]) {
+    @apply mx-2 my-1 block h-px bg-border;
+  }
+
+  :is(coss-drawer-menu-group, [data-slot="drawer-menu-group"]) {
+    @apply flex flex-col;
+  }
+
+  :is(coss-drawer-menu-group-label, [data-slot="drawer-menu-group-label"]) {
+    @apply block px-2 py-1.5 font-medium text-muted-foreground text-xs;
+  }
+
+  .coss-drawer-menu-radio-group {
+    @apply flex flex-col;
+  }
+
+  .coss-drawer-menu-trigger {
+    @apply flex min-h-9 w-full cursor-default select-none items-center gap-2
+      rounded-sm px-2 py-1 text-base text-foreground outline-none
+      hover:bg-accent hover:text-accent-foreground sm:min-h-8 sm:text-sm
+      [&_svg:not(:last-child)]:-mx-0.5 [&_svg:not([class*='size-'])]:size-4.5
+      sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none
+      [&_svg]:shrink-0;
+
+    & > svg:last-child {
+      @apply -me-0.5 ms-auto opacity-80 rtl:rotate-180;
+    }
+  }
+
+  .coss-drawer-menu-checkbox-item {
+    @apply grid min-h-9 w-full cursor-default select-none items-center gap-2
+      rounded-sm px-2 py-1 text-base text-foreground outline-none
+      hover:bg-accent hover:text-accent-foreground
+      data-disabled:pointer-events-none data-disabled:opacity-64 sm:min-h-8
+      sm:text-sm [&_svg:not([class*='opacity-'])]:opacity-80
+      [&_svg:not([class*='size-'])]:size-4.5
+      sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none
+      [&_svg]:-mx-0.5 [&_svg]:shrink-0;
+
+    &[data-variant="switch"] {
+      @apply grid-cols-[minmax(0,1fr)_auto] gap-4 pe-1.5;
+
+      & [data-slot="checkbox-indicator"] {
+        @apply col-start-2 inline-flex h-[calc(var(--thumb-size)+2px)]
+          w-[calc(var(--thumb-size)*2-2px)] shrink-0 items-center rounded-full
+          p-px inset-shadow-[0_1px_--theme(--color-black/4%)] outline-none
+          transition-[background-color,box-shadow] duration-200
+          [--thumb-size:--spacing(4)] focus-visible:ring-2
+          focus-visible:ring-ring focus-visible:ring-offset-1
+          focus-visible:ring-offset-background data-checked:bg-primary
+          data-unchecked:bg-input data-disabled:opacity-64
+          sm:[--thumb-size:--spacing(3)];
+      }
+
+      & [data-slot="checkbox-indicator"] > span {
+        @apply pointer-events-none block aspect-square h-full origin-left
+          rounded-(--thumb-size) bg-background shadow-sm/5 will-change-transform
+          [transition:translate_.15s,border-radius_.15s,scale_.1s_.1s,transform-origin_.15s];
+      }
+    }
+
+    &:where([data-variant="switch"]):is([data-checked])
+      [data-slot="checkbox-indicator"]
+      > span {
+      @apply origin-[var(--thumb-size)_50%] translate-x-[calc(var(--thumb-size)-4px)];
+    }
+
+    &:where([data-variant="switch"]):is([data-checked])
+      [data-slot="checkbox-indicator"]
+      > span:dir(rtl) {
+      @apply origin-left -translate-x-[calc(var(--thumb-size)-4px)];
+    }
+
+    &:where([data-variant="switch"])
+      [data-slot="checkbox-indicator"]
+      > span:dir(rtl) {
+      @apply origin-right;
+    }
+
+    &:where([data-variant="switch"]):active:not([data-disabled])
+      [data-slot="checkbox-indicator"]
+      > span {
+      @apply scale-x-110 rounded-[var(--thumb-size)/calc(var(--thumb-size)*1.10)];
+    }
+
+    &[data-variant="default"],
+    &:not([data-variant]) {
+      @apply grid-cols-[1rem_minmax(0,1fr)] pe-4;
+
+      & [data-slot="checkbox-indicator"] {
+        @apply col-start-1 flex items-center;
+
+        &:not(:has(svg))::before {
+          @apply -mx-0.5 size-4.5 shrink-0 bg-current opacity-80 content-['']
+            [mask:var(--coss-icon-check)_center/contain_no-repeat] sm:size-4;
+        }
+      }
+
+      & > span {
+        @apply wrap-anywhere col-start-2 min-w-0;
+      }
+    }
+
+    &[data-variant="switch"] > span {
+      @apply wrap-anywhere col-start-1 min-w-0;
+    }
+  }
+
+  .coss-drawer-menu-radio-item {
+    @apply grid min-h-9 w-full cursor-default select-none
+      grid-cols-[1rem_minmax(0,1fr)] items-center gap-2 rounded-sm px-2 py-1
+      pe-4 text-base text-foreground outline-none hover:bg-accent
+      hover:text-accent-foreground data-disabled:pointer-events-none
+      data-disabled:opacity-64 sm:min-h-8 sm:text-sm
+      [&_svg:not([class*='opacity-'])]:opacity-80
+      [&_svg:not([class*='size-'])]:size-4.5
+      sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none
+      [&_svg]:-mx-0.5 [&_svg]:shrink-0;
+
+    & [data-slot="radio-indicator"] {
+      @apply col-start-1 flex items-center;
+
+      &:not(:has(svg))::before {
+        @apply -mx-0.5 size-4.5 shrink-0 bg-current opacity-80 content-['']
+          [mask:var(--coss-icon-check)_center/contain_no-repeat] sm:size-4;
+      }
+    }
+
+    & > span {
+      @apply wrap-anywhere col-start-2 min-w-0;
+    }
+  }
+}

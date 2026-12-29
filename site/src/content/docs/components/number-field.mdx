@@ -1,0 +1,161 @@
+---
+title: Number Field
+description: A numeric input element with increment and decrement buttons, and a scrub area.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/number-input
+---
+
+<ComponentPreview name="p-number-field-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/number-field
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/number-field.ts" title="components/ui/coss/number-field.ts" />
+
+<ComponentSource src="wc/generated/source/number-field.css" title="components/ui/coss/number-field.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/number-field"
+```
+
+```html
+<ui-number-input default-value="0">
+  <ui-number-input-group>
+    <ui-number-input-decrement>
+      <button aria-label="Decrease">…</button>
+    </ui-number-input-decrement>
+    <ui-number-input-control>
+      <input aria-label="Quantity" />
+    </ui-number-input-control>
+    <ui-number-input-increment>
+      <button aria-label="Increase">…</button>
+    </ui-number-input-increment>
+  </ui-number-input-group>
+</ui-number-input>
+```
+
+The group carries the box; the input in the middle expands while the
+buttons stay at the ends. Inside an `ui-input-group` there is no group
+of its own: put the `ui-number-input-control` directly in the input
+group, as the input group examples do.
+
+## API Reference
+
+The behaviour comes from UI SDK's [Number Input](https://ui-sdk.dev/docs/web-components/components/number-input). The coss look is set with data attributes on the root and the native elements.
+
+### NumberField
+
+`ui-number-input`, the root element. It holds the value; `value` is a
+number or `null` while the field is empty, and `valuechange` carries
+it as detail `{ value, reason, event, source }`.
+
+| Attribute | Values | Default | Description |
+| --------- | ------ | ------- | ----------- |
+| `default-value` | Number | | The value at first |
+| `min` | Number | | The smallest value typing, stepping and buttons can reach |
+| `max` | Number | | The largest value |
+| `step` | Number | `1` | How far one step moves; Arrow Up and Arrow Down step too |
+| `data-size` | `"sm" \| "default" \| "lg"` | `"default"` | Controls the field size |
+| `disabled` | Boolean attribute | `false` | Prevents focus and changes, and submits nothing |
+| `required` | Boolean attribute | `false` | Blocks form submission while empty |
+| `name` | String | | The name the value submits under |
+| `format` | Property | | `Intl.NumberFormatOptions`, set from your script to show currency or percent; there is no attribute for it |
+
+### NumberFieldGroup
+
+`ui-number-input-group` wraps the buttons and the input. Its own
+classes, like the pill radius variables, set the look of the box.
+
+### NumberFieldInput
+
+`ui-number-input-control`, wrapping the native input, which gets
+`data-slot="number-input-control"`. Name it with `aria-label`, or with
+a `ui-field-label` in a field.
+
+### NumberFieldIncrement and NumberFieldDecrement
+
+`ui-number-input-increment` and `ui-number-input-decrement`, each
+wrapping a native button with an icon and an `aria-label`. They step
+on click and while held, and disable themselves at the bounds.
+
+### NumberFieldScrubArea
+
+`ui-number-input-scrub-area` above the group. Dragging it sideways
+steps the value; `pixels-per-step` sets how many pixels one step
+takes. Put a `ui-field-label` inside it to name the field, and a
+`ui-number-input-scrub-area-cursor` part for the grip that follows the
+pointer.
+
+## Examples
+
+### Small Size
+
+<ComponentPreview name="p-number-field-2" />
+
+### Large Size
+
+<ComponentPreview name="p-number-field-3" />
+
+### Disabled
+
+<ComponentPreview name="p-number-field-4" />
+
+### With External Label
+
+<ComponentPreview name="p-number-field-5" />
+
+### With Scrub
+
+<ComponentPreview name="p-number-field-6" />
+
+### With Range
+
+<ComponentPreview name="p-number-field-7" />
+
+### With Formatted Value
+
+<ComponentPreview name="p-number-field-8" />
+
+### With Step
+
+<ComponentPreview name="p-number-field-9" />
+
+### Form Integration
+
+<ComponentPreview name="p-number-field-10" />

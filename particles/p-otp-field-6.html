@@ -1,0 +1,15 @@
+<ui-field class="items-center">
+  <ui-field-label>Tier code</ui-field-label>
+  <ui-otp-input input-mode="numeric" max-length="6" pattern="[0-3]">
+    <ui-otp-input-group>
+      <ui-otp-input-slot aria-label="Character 1 of 6"></ui-otp-input-slot>
+      <ui-otp-input-slot aria-label="Character 2 of 6"></ui-otp-input-slot>
+      <ui-otp-input-slot aria-label="Character 3 of 6"></ui-otp-input-slot>
+      <ui-otp-input-slot aria-label="Character 4 of 6"></ui-otp-input-slot>
+      <ui-otp-input-slot aria-label="Character 5 of 6"></ui-otp-input-slot>
+      <ui-otp-input-slot aria-label="Character 6 of 6"></ui-otp-input-slot>
+    </ui-otp-input-group>
+  </ui-otp-input>
+  <ui-field-description>Digits 0-3 only.</ui-field-description>
+  <span aria-live="polite" class="sr-only" data-status></span>
+</ui-field>

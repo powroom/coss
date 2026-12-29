@@ -1,0 +1,192 @@
+---
+title: Segmented Control
+description: A visual pattern for presenting related choices, navigation destinations, filters, or content views.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/segmented-control
+---
+
+<ComponentPreview name="p-radio-group-8" />
+
+## About
+
+A segmented control is a visual pattern, not a standalone behavior. The `segmented-control` and `segmented-control-item` slots give the look and the sliding indicator; the elements that carry them give the semantics, keyboard interactions, and state. `ui-segmented-control` is the ready-made one for choosing a value: it works like a radio group, with a single tab stop and arrow keys to move. For navigation, put the slots on a `nav` and its links.
+
+## Choose the right primitive
+
+| Intent | Use | Why |
+| ------ | --- | --- |
+| Choose one value in a form | `ui-segmented-control` or a [Radio Group](/docs/components/radio-group) | Represents a mutually exclusive value and participates in form state. |
+| Navigate to another URL or route | Navigation links | Preserves link behavior, browser history, and `aria-current`. |
+| Apply an exclusive filter or mode | [Toggle Group](/docs/components/toggle-group) | Represents the pressed state of an action that may be cleared. |
+| Switch between related panels | [Tabs](/docs/components/tabs) | Connects each tab to an associated content panel. |
+
+Choose the primitive from the interaction first, then give it the segmented control's look. Visual similarity alone is not a reason to use Tabs or Toggle Group.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/segmented-control
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/segmented-control.ts" title="components/ui/coss/segmented-control.ts" />
+
+<ComponentSource src="wc/generated/source/segmented-control.css" title="components/ui/coss/segmented-control.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/segmented-control"
+```
+
+```html
+<ui-segmented-control aria-label="Billing period" default-value="monthly">
+  <ui-segmented-control-indicator></ui-segmented-control-indicator>
+  <ui-segmented-control-item value="monthly" class="grow">
+    Monthly
+  </ui-segmented-control-item>
+  <ui-segmented-control-item value="yearly" class="grow">
+    Yearly
+  </ui-segmented-control-item>
+</ui-segmented-control>
+```
+
+Name the control with `aria-label`, or put it in a field whose
+label names it. Listen for `valuechange` on the root; its detail
+`{ value, reason, event }` is the checked item's value.
+
+The same look works for navigation links. Put the slots on the
+`nav` and its links, with `aria-current="page"` on the link of the
+current page. It needs only the stylesheet:
+
+```html
+<nav data-slot="segmented-control" aria-label="Project sections">
+  <a data-slot="segmented-control-item" href="/overview" aria-current="page">
+    Overview
+  </a>
+  <a data-slot="segmented-control-item" href="/activity">Activity</a>
+</nav>
+```
+
+## Anatomy
+
+```html
+<ui-segmented-control>
+  <ui-segmented-control-indicator></ui-segmented-control-indicator>
+  <ui-segmented-control-item value="item-1"></ui-segmented-control-item>
+</ui-segmented-control>
+```
+
+## API Reference
+
+The behaviour comes from UI SDK's [Segmented Control](https://ui-sdk.dev/docs/web-components/components/segmented-control).
+
+### SegmentedControl
+
+The `ui-segmented-control` root element, a radio group with a sliding indicator. On a `nav`, `data-slot="segmented-control"` gives the same surface and takes `data-size` too.
+
+| Attribute | Values | Default |
+| --------- | ------ | ------- |
+| `data-size` | `"sm"`, `"default"`, `"lg"` | `"default"` |
+| `orientation` | `"horizontal"`, `"vertical"` | `"horizontal"` |
+| `default-value` | The item checked at first | Nothing checked |
+| `value` | Property for control | |
+| `loop` | Boolean attribute: arrow keys wrap | `true` |
+| `name` | Form field name the value submits under | |
+| `disabled`, `read-only`, `required` | Boolean attributes | `false` |
+
+Listen for `valuechange` on the root; calling
+`preventDefault()` keeps the current value.
+
+### SegmentedControlItem
+
+`ui-segmented-control-item` with a `value` attribute. It takes
+`disabled` to skip the item like a disabled native radio, and
+`data-size` to override the control's size. An item is active
+when it has `data-checked` (radio values), `aria-current="page"`
+(links), or `data-pressed` (toggle values). A link carries
+`data-slot="segmented-control-item"` itself.
+
+### SegmentedControlIndicator
+
+`ui-segmented-control-indicator`, the visual indicator behind
+the checked item, sized and moved from the item's box. It slides
+over 200ms with an ease-in-out curve, stays still when the user
+prefers reduced motion, and is hidden when no item is active.
+Before the script runs, the active item paints its own static
+pill instead. Add `follow-hover` and it follows the item under
+the pointer, then goes back to the checked one.
+
+Links need no indicator element: the `nav` draws the pill itself
+and slides it with CSS anchor positioning; a browser without it
+keeps the static pill. The pill slides only when the `nav`
+persists across route changes, such as in a shared layout;
+otherwise it appears in place on each page.
+
+At the outside edges, the item padding and the surface's inset combine to match the horizontal padding of the corresponding Button size. The surface is slightly taller than that Button to optically balance its inset selected item when the controls appear next to each other.
+
+## Examples
+
+### Small Radio Group
+
+<ComponentPreview name="p-radio-group-7" />
+
+### Default Radio Group
+
+<ComponentPreview name="p-radio-group-8" />
+
+### Large Radio Group
+
+<ComponentPreview name="p-radio-group-9" />
+
+### Small Navigation
+
+<ComponentPreview name="p-navigation-2" />
+
+### Default Navigation
+
+<ComponentPreview name="p-navigation-1" />
+
+### Large Navigation
+
+<ComponentPreview name="p-navigation-3" />
+
+## Related content
+
+Use Tabs when each segment controls an associated content panel. Tabs keep their own indicator and add orientation support and panel semantics, but share the segmented control's sizes, icon layout, and indicator surface so both look the same.
+
+<ComponentPreview name="p-tabs-1" />
+
+## Changelog
+
+- [Oct 20, 2026](/docs/changelog#segmented-control-component) — Segmented control is now a component with a built-in sliding indicator

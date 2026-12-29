@@ -1,0 +1,32 @@
+<ui-autocomplete filter="false">
+  <coss-autocomplete-input-group>
+    <ui-autocomplete-input>
+      <input placeholder="e.g. Pulp Fiction or 1994" />
+    </ui-autocomplete-input>
+  </coss-autocomplete-input-group>
+  <ui-autocomplete-content hidden>
+    <ui-autocomplete-status class="text-muted-foreground"></ui-autocomplete-status>
+    <ui-scroll-area
+      data-overscroll-contain
+      data-scrollbar-gutter
+      data-scroll-fade
+    >
+      <ui-scroll-area-viewport>
+        <ui-scroll-area-content>
+          <ui-autocomplete-list></ui-autocomplete-list>
+        </ui-scroll-area-content>
+      </ui-scroll-area-viewport>
+      <ui-scroll-area-scrollbar orientation="vertical">
+        <ui-scroll-area-thumb></ui-scroll-area-thumb>
+      </ui-scroll-area-scrollbar>
+    </ui-scroll-area>
+  </ui-autocomplete-content>
+</ui-autocomplete>
+<template>
+  <ui-autocomplete-item>
+    <div class="flex w-full flex-col gap-1">
+      <div class="font-medium" data-title></div>
+      <div class="text-muted-foreground text-xs" data-year></div>
+    </div>
+  </ui-autocomplete-item>
+</template>

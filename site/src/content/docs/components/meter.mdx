@@ -1,0 +1,139 @@
+---
+title: Meter
+description: A graphical display of a numeric value within a range.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/meter
+---
+
+<ComponentPreview name="p-meter-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/meter
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/meter.ts" title="components/ui/coss/meter.ts" />
+
+<ComponentSource src="wc/generated/source/meter.css" title="components/ui/coss/meter.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/meter"
+```
+
+```html
+<ui-meter value="40">
+  <ui-meter-label>Progress</ui-meter-label>
+  <ui-meter-value></ui-meter-value>
+  <ui-meter-track>
+    <ui-meter-indicator></ui-meter-indicator>
+  </ui-meter-track>
+</ui-meter>
+```
+
+`ui-meter-value` fills itself with the formatted value. To format it
+yourself, set the root's `format` property to a function or to
+`Intl.NumberFormat` options:
+
+```ts
+const meter = document.querySelector("ui-meter");
+meter.format = (value) => `${value} / 5`;
+```
+
+## Anatomy
+
+```html
+<ui-meter value="75">
+  <ui-meter-label></ui-meter-label>
+  <ui-meter-value></ui-meter-value>
+  <ui-meter-track>
+    <ui-meter-indicator></ui-meter-indicator>
+  </ui-meter-track>
+</ui-meter>
+```
+
+Label and value are optional. Without them, write only the track and
+indicator, and give the root an `aria-label`.
+
+## API Reference
+
+### Meter
+
+The `ui-meter` root element, with a flex column layout.
+
+| Attribute | Values                         | Default |
+| --------- | ------------------------------ | ------- |
+| `value`   | Number                         |         |
+| `min`     | Number                         | `0`     |
+| `max`     | Number                         | `100`   |
+| `format`  | Property: function or `Intl.NumberFormat` options | Percent |
+
+### MeterTrack
+
+`ui-meter-track`, the container for the indicator.
+
+### MeterIndicator
+
+`ui-meter-indicator`, the visual bar showing the current value.
+
+### MeterLabel
+
+`ui-meter-label`, the label text. It names the meter for screen
+readers.
+
+### MeterValue
+
+`ui-meter-value`, filled with the formatted value.
+
+## Examples
+
+### Without Label and Value
+
+<ComponentPreview name="p-meter-2" />
+
+### With Formatted Value
+
+<ComponentPreview name="p-meter-3" />
+
+The value element shows `3 / 5`, from setting the root's `format`
+property to `` (value) => `${value} / 5` `` in the particle's script.
+
+### With Range
+
+<ComponentPreview name="p-meter-4" />
+
+With `min` and `max` set, the value is shown as a plain number
+(`format` set to `{ style: "decimal" }`).

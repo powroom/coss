@@ -1,0 +1,6 @@
+/* Cascade layer order for the chrome bundle: UI SDK's display defaults come
+   first, as in the style it adds itself, Tailwind's preflight (base)
+   must lose to coss-wc component styles, and Tailwind utilities must win
+   over both. Declaring the order up front (the coss CSS is linked before
+   the site stylesheet) keeps it stable. */
+@layer ui-sdk, theme, base, coss.theme, coss.base, coss.components, properties, components, utilities;

@@ -1,0 +1,169 @@
+---
+title: Table
+description: A simple table component for displaying tabular data.
+---
+
+<ComponentPreview name="p-table-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/table
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/table.ts" title="components/ui/coss/table.ts" />
+
+<ComponentSource src="wc/generated/source/table.css" title="components/ui/coss/table.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/table"
+```
+
+```html
+<coss-table-container>
+  <table data-slot="table">
+    <caption data-slot="table-caption">Caption</caption>
+    <thead data-slot="table-header">
+      <tr data-slot="table-row">
+        <th data-slot="table-head">Header</th>
+        <th data-slot="table-head">Header</th>
+      </tr>
+    </thead>
+    <tbody data-slot="table-body">
+      <tr data-slot="table-row">
+        <td data-slot="table-cell">Cell</td>
+        <td data-slot="table-cell">Cell</td>
+      </tr>
+    </tbody>
+  </table>
+</coss-table-container>
+```
+
+## Anatomy
+
+```html
+<coss-table-container>
+  <table data-slot="table">
+    <caption data-slot="table-caption"></caption>
+    <thead data-slot="table-header">
+      <tr data-slot="table-row">
+        <th data-slot="table-head"></th>
+      </tr>
+    </thead>
+    <tbody data-slot="table-body">
+      <tr data-slot="table-row">
+        <td data-slot="table-cell"></td>
+      </tr>
+    </tbody>
+    <tfoot data-slot="table-footer">
+      <tr data-slot="table-row">
+        <td data-slot="table-cell"></td>
+      </tr>
+    </tfoot>
+  </table>
+</coss-table-container>
+```
+
+## API Reference
+
+### Table
+
+The main table container. `coss-table-container` wraps a native
+`<table data-slot="table">`. Set `data-variant="card"` on the
+container for a card-style table: separated borders, rounded
+corners, and row surfaces that read as cards. That pairs well with a
+[Frame](/docs/components/frame) (page chrome) or
+[CardFrame](/docs/components/card) (card shell with optional header
+actions). The default variant is a simpler row layout with standard
+borders.
+
+| Attribute | Values | Default |
+| --------- | ------ | ------- |
+| `data-variant` (on `coss-table-container`) | `"default"`, `"card"` | `"default"` |
+
+Omit `data-variant` for the default variant.
+
+### TableHeader
+
+A native `<thead data-slot="table-header">`.
+
+### TableBody
+
+A native `<tbody data-slot="table-body">`.
+
+### TableFooter
+
+A native `<tfoot data-slot="table-footer">`.
+
+### TableRow
+
+A native `<tr data-slot="table-row">`. A selected row carries
+`data-state="selected"`.
+
+### TableHead
+
+A native `<th data-slot="table-head">`.
+
+### TableCell
+
+A native `<td data-slot="table-cell">`.
+
+### TableCaption
+
+A native `<caption data-slot="table-caption">`.
+
+## Examples
+
+### Card-style table
+
+Use `data-variant="card"` when the grid itself should look like a set of cards (for example dashboards or standalone tables without an outer frame).
+
+<ComponentPreview name="p-table-5" />
+
+### Table in CardFrame
+
+Put the table in [CardFrame](/docs/components/card) so the grid sits inside the card shell (border, radius, clipping). Use `data-variant="card"` on the container. The example below is static markup—no row selection or TanStack.
+
+<ComponentPreview name="p-table-7" />
+
+### Table in Frame
+
+Wrap the table in a [Frame](/docs/components/frame) for bordered app-surface framing. Use `data-variant="card"` on the container so rows keep the card-style treatment inside the frame.
+
+<ComponentPreview name="p-table-2" />
+
+### Data table with TanStack
+
+Use [TanStack Table](https://tanstack.com/table) with `data-variant="card"` when you need sorting, pagination or row selection over the same table primitives. Its core works without a framework: add `@tanstack/table-core` to your project.
+
+<ComponentPreview name="p-table-6" />
+
+## Changelog
+
+- [Apr 12, 2026](/docs/changelog#table) — `Table` adds optional `variant` (`default` or `card`)

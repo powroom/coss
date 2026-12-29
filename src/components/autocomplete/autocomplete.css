@@ -1,0 +1,209 @@
+@reference "../../styles/reference.css";
+
+@layer coss.components {
+  [data-slot="autocomplete-input"] {
+    /* coss draws the 1px border on a wrapper around an h-8.5 (sm: h-7.5) input;
+       here the border is on the input itself, so each height adds the 2px border.
+       The line is as tall as the field, so that a selection fills it as in coss.
+       The faint line coss paints over the wrapper's border is in the border's
+       own colour, since an input has no ::before. */
+    @apply relative block h-9 w-full min-w-0 rounded-lg border border-input
+      bg-background px-[calc(--spacing(3)-1px)] text-base text-foreground
+      shadow-xs/5 ring-ring/24 transition-shadow outline-none leading-9
+      not-dark:bg-clip-padding
+      not-data-disabled:not-focus-visible:not-aria-invalid:border-b-[color-mix(in_srgb,black_4%,var(--input))]
+      dark:not-data-disabled:not-focus-visible:not-aria-invalid:border-b-input
+      dark:not-data-disabled:not-focus-visible:not-aria-invalid:border-t-[color-mix(in_srgb,white_6%,var(--input))]
+      placeholder:text-muted-foreground/72 autofill:bg-foreground/4
+      autofill:[-webkit-text-fill-color:var(--foreground)]
+      aria-invalid:border-destructive/36 focus-visible:border-ring
+      focus-visible:ring-[3px] focus-visible:aria-invalid:border-destructive/64
+      focus-visible:aria-invalid:ring-destructive/16 data-disabled:opacity-64
+      sm:h-8 sm:text-sm sm:leading-8 dark:bg-input/32
+      dark:autofill:bg-foreground/8 dark:aria-invalid:ring-destructive/24
+      [:disabled,:focus-visible,[aria-invalid]]:shadow-none;
+
+    &[data-size="sm"] {
+      @apply h-8 px-[calc(--spacing(2.5)-1px)] leading-8 sm:h-7 sm:leading-7;
+    }
+
+    &[data-size="lg"] {
+      @apply h-10 leading-10 sm:h-9 sm:leading-9;
+    }
+
+    &[type="search"] {
+      @apply [&::-webkit-search-cancel-button]:appearance-none
+        [&::-webkit-search-decoration]:appearance-none
+        [&::-webkit-search-results-button]:appearance-none
+        [&::-webkit-search-results-decoration]:appearance-none;
+    }
+
+    &[type="file"] {
+      @apply text-muted-foreground file:me-3 file:bg-transparent
+        file:font-medium file:text-foreground file:text-sm;
+    }
+  }
+
+  :is(coss-autocomplete-input-group, [data-slot="autocomplete-input-group"]) {
+    @apply relative block w-full text-foreground has-disabled:opacity-64;
+
+    &:has([data-disabled]) {
+      @apply opacity-64;
+    }
+  }
+
+  [data-slot="autocomplete-input-group"]
+    > [data-slot="autocomplete-start-addon"] {
+    @apply pointer-events-none absolute inset-y-0 start-px z-10 flex
+      items-center ps-[calc(--spacing(3)-1px)] opacity-80
+      has-[+*_[data-size=sm]]:ps-[calc(--spacing(2.5)-1px)]
+      [&_svg:not([class*='size-'])]:size-4.5
+      sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:-mx-0.5;
+  }
+
+  [data-slot="autocomplete-input-group"]:has(
+      [data-slot="autocomplete-start-addon"]
+    )
+    [data-slot="autocomplete-input"] {
+    @apply ps-[calc(--spacing(8.5)-1px)] sm:ps-[calc(--spacing(8)-1px)];
+  }
+
+  [data-slot="autocomplete-input-group"]:has(
+      [data-slot="autocomplete-start-addon"]
+    )
+    [data-slot="autocomplete-input"][data-size="sm"] {
+    @apply ps-[calc(--spacing(7.5)-1px)] sm:ps-[calc(--spacing(7)-1px)];
+  }
+
+  [data-slot="autocomplete-input-group"]:has(
+      [data-slot="autocomplete-trigger"],
+      [data-slot="autocomplete-clear"]
+    )
+    [data-slot="autocomplete-input"] {
+    @apply pe-7;
+  }
+
+  [data-slot="autocomplete-input-group"]:has(
+      [data-slot="autocomplete-trigger"],
+      [data-slot="autocomplete-clear"]
+    )
+    [data-slot="autocomplete-input"][data-size="sm"] {
+    @apply pe-6.5;
+  }
+
+  [data-slot="autocomplete-input-group"] [data-slot="autocomplete-trigger"] {
+    @apply absolute top-1/2 inline-flex size-8 shrink-0 -translate-y-1/2
+      cursor-pointer items-center justify-center rounded-md border
+      border-transparent opacity-80 outline-none transition-colors end-0.5
+      pointer-coarse:after:absolute pointer-coarse:after:min-h-11
+      pointer-coarse:after:min-w-11 hover:opacity-100 sm:size-7
+      [&_svg:not([class*='size-'])]:size-4.5
+      sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none
+      [&_svg]:shrink-0;
+  }
+
+  [data-slot="autocomplete-input-group"] [data-slot="autocomplete-clear"] {
+    @apply absolute top-1/2 inline-flex size-8 shrink-0 -translate-y-1/2
+      cursor-pointer items-center justify-center rounded-md border
+      border-transparent opacity-80 outline-none
+      transition-[color,background-color,box-shadow,opacity] end-0.5
+      pointer-coarse:after:absolute pointer-coarse:after:min-h-11
+      pointer-coarse:after:min-w-11 hover:opacity-100 sm:size-7
+      [&_svg:not([class*='size-'])]:size-4.5
+      sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none
+      [&_svg]:shrink-0;
+  }
+
+  /* The clear button takes the trigger's place while there is a value. */
+  [data-slot="autocomplete-input-group"]:has(
+      [data-slot="autocomplete-clear"]:not([hidden])
+    )
+    [data-slot="autocomplete-trigger"] {
+    @apply hidden;
+  }
+
+  [data-slot="autocomplete-input-group"]:has([data-size="sm"])
+    [data-slot="autocomplete-trigger"],
+  [data-slot="autocomplete-input-group"]:has([data-size="sm"])
+    [data-slot="autocomplete-clear"] {
+    @apply end-0;
+  }
+
+  /* coss caps an element inside the popup's 1px border, so the popup is
+     the cap plus 2px. overflow-visible: a browser clips a popover, and the
+     faint line is drawn over the border. */
+  [data-slot="autocomplete-content"] {
+    @apply relative flex overflow-visible
+      max-h-[calc(min(var(--available-height),23rem)+2px)]
+      min-w-(--anchor-width) max-w-(--available-width)
+      origin-(--transform-origin) select-none flex-col rounded-lg border
+      bg-popover text-foreground not-dark:bg-clip-padding shadow-lg/5
+      transition-[scale,opacity] before:pointer-events-none before:absolute
+      before:inset-0 before:rounded-[calc(var(--radius-lg)-1px)]
+      before:shadow-[0_1px_--theme(--color-black/4%)]
+      dark:before:shadow-[0_-1px_--theme(--color-white/6%)];
+
+    &[hidden] {
+      display: none;
+    }
+
+    & > [data-slot="scroll-area"] {
+      @apply flex min-h-0 flex-1 flex-col;
+    }
+
+    & > [data-slot="scroll-area"] > [data-slot="scroll-area-viewport"] {
+      @apply min-h-0 flex-1;
+    }
+  }
+
+  /* Items that do not match stay in the list, hidden, so the list is empty
+     when it shows none. */
+  [data-slot="autocomplete-list"] {
+    @apply block;
+
+    &:has(> :not([hidden], template)) {
+      @apply scroll-py-1 p-1;
+    }
+  }
+
+  [data-slot="autocomplete-item"] {
+    @apply flex min-h-8 cursor-default select-none items-center rounded-sm px-2
+      py-1 text-base outline-none data-disabled:pointer-events-none
+      data-highlighted:bg-accent data-highlighted:text-accent-foreground
+      data-disabled:opacity-64 sm:min-h-7 sm:text-sm;
+  }
+
+  [data-slot="autocomplete-item"] mark {
+    background: transparent;
+    color: inherit;
+    font-weight: inherit;
+  }
+
+  [data-slot="autocomplete-separator"] {
+    @apply mx-2 my-1 block h-px bg-border last:hidden;
+  }
+
+  [data-slot="autocomplete-group"] {
+    @apply block [[role=group]+&]:mt-1.5;
+  }
+
+  /* UI SDK hides the separators while a search narrows the list. As in coss, a line stays
+     between two groups in view: the second one draws it. */
+  [data-slot="autocomplete-group"]:not([hidden])
+    ~ [data-slot="autocomplete-separator"][hidden]
+    + [data-slot="autocomplete-group"]::before {
+    @apply mx-2 my-1 block h-px bg-border content-[""];
+  }
+
+  [data-slot="autocomplete-group-label"] {
+    @apply block px-2 py-1.5 font-medium text-muted-foreground text-xs;
+  }
+
+  [data-slot="autocomplete-empty"] {
+    @apply block not-empty:p-2 text-center text-base text-muted-foreground sm:text-sm;
+  }
+
+  [data-slot="autocomplete-status"] {
+    @apply block px-3 py-2 font-medium text-muted-foreground text-xs empty:m-0 empty:p-0;
+  }
+}

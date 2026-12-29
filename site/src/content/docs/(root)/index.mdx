@@ -1,0 +1,40 @@
+---
+title: Introduction
+description: The coss ui components as web components, for any frontend.
+---
+
+**coss-wc** brings the components of [coss ui](https://coss.com/ui) to every frontend. They are light DOM web components: write plain HTML in React, Vue, Svelte, Angular, Astro or a page with no framework at all, and it looks and behaves like coss ui.
+
+coss-wc is a port of coss ui, not a project of coss.com. The look is coss ui's, class for class; the behaviour comes from a different foundation.
+
+## How It Works
+
+Each component has two parts:
+
+- **Behaviour** comes from [UI SDK](https://ui-sdk.dev/docs/web-components) (`@ui-sdk/web`), a set of accessible custom elements such as `<ui-dialog>` and `<ui-select>`. They handle focus, keyboard navigation, ARIA and popups, and render in the light DOM, so your CSS reaches them.
+- **The look** is the coss ui Tailwind classes, compiled ahead of time into one plain CSS file per component. Your project needs no Tailwind and no React.
+
+```html
+<ui-button>
+  <button data-variant="outline">Outline</button>
+</ui-button>
+```
+
+Like coss ui, you own the code. The shadcn CLI copies each component's entry and stylesheet into your project, where you can read and change them.
+
+## Primitives and Particles
+
+The **components** are the building blocks: buttons, fields, dialogs, menus and the rest of coss ui.
+
+[Particles](/particles) are ready-made patterns that combine several components, such as a sign-in form or a filtered list. Every coss ui particle has a web component version here: copy its markup, and its script when it has one.
+
+Particles that use Tailwind utilities come in two versions with the same look. The Tailwind version keeps the utility classes. The CSS version replaces them with generated classes and one stylesheet, for projects without Tailwind. The Tailwind and CSS switch on each page chooses which version the code, the install command and the preview show. Particles without utilities have a single version, and installing it uses the same name in both.
+
+## Credits
+
+coss-wc is MIT licensed. It builds on:
+
+- [coss ui](https://coss.com/ui) by coss.com and Origin UI (MIT): the design, the components and the particles.
+- [UI SDK](https://ui-sdk.dev) (Apache-2.0): the behaviour of every interactive component.
+- [Tailwind CSS](https://tailwindcss.com) (MIT): the compiler for the styles.
+- [Lucide](https://lucide.dev) (ISC): the icons.

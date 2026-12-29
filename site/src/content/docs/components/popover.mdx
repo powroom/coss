@@ -1,0 +1,172 @@
+---
+title: Popover
+description: An accessible popup anchored to a button.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/popover
+---
+
+<ComponentPreview name="p-popover-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/popover
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/popover.ts" title="components/ui/coss/popover.ts" />
+
+<ComponentSource src="wc/generated/source/popover.css" title="components/ui/coss/popover.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/popover"
+```
+
+```html
+<ui-popover>
+  <ui-popover-trigger>
+    <ui-button>
+      <button data-variant="outline">Open Popover</button>
+    </ui-button>
+  </ui-popover-trigger>
+  <ui-popover-content hidden>
+    <ui-popover-title>Popover Title</ui-popover-title>
+    <ui-popover-description>Popover Description</ui-popover-description>
+    <ui-popover-close>
+      <ui-button>
+        <button>Close</button>
+      </ui-button>
+    </ui-popover-close>
+  </ui-popover-content>
+</ui-popover>
+```
+
+The content starts with the `hidden` attribute. Pressing the
+trigger opens it, and Escape, an outside press, or a close part
+closes it.
+
+## Anatomy
+
+```html
+<ui-popover>
+  <ui-popover-trigger>
+    <button></button>
+  </ui-popover-trigger>
+  <ui-popover-content hidden>
+    <ui-popover-title></ui-popover-title>
+    <ui-popover-description></ui-popover-description>
+    <ui-popover-close>
+      <button></button>
+    </ui-popover-close>
+  </ui-popover-content>
+</ui-popover>
+```
+
+## API Reference
+
+The behaviour comes from UI SDK's [Popover](https://ui-sdk.dev/docs/web-components/components/popover).
+
+### Popover
+
+The `ui-popover` root element.
+
+| Attribute | Values | Default |
+| --------- | ------ | ------- |
+| `modal` | Boolean attribute, or `"trap-focus"` | `false` |
+| `open-on-hover` | Boolean attribute | `false` |
+| `delay`, `close-delay` | Milliseconds, with `open-on-hover` | |
+| `dismissible` | `"false"` refuses dismissal on purpose; see `dismissattempt` | `true` |
+| `open` | Property for control; the attribute sets the start | `false` |
+| `default-open` | Boolean attribute | `false` |
+
+Listen for `openchange` on the root; its detail is
+`{ value, reason, event }`, and calling `preventDefault()` cancels
+the change. `openchangecomplete` fires after the animation.
+
+### PopoverTrigger
+
+`ui-popover-trigger`, wrapping the native button that opens the
+popover. Outside a popover, give it `for` with a popover's `id` to
+show that popover, and a `payload` (attribute, or property) with
+the data its content shows. The popover fires `payloadchange` when
+the payload changes.
+
+### PopoverContent
+
+`ui-popover-content`, the popup, starting with the `hidden`
+attribute. Add `data-tooltip-style` for the smaller tooltip look.
+
+| Attribute | Values | Default |
+| --------- | ------ | ------- |
+| `side` | `"top"`, `"bottom"`, `"left"`, `"right"` | `"bottom"` |
+| `align` | `"start"`, `"center"`, `"end"` | `"center"` |
+| `side-offset` | Pixels from the trigger | `4` |
+| `align-offset` | Pixels along the trigger | `0` |
+| `collision-padding` | Pixels kept from the window edges | |
+
+### PopoverTitle and PopoverDescription
+
+`ui-popover-title` and `ui-popover-description`.
+
+### PopoverClose
+
+`ui-popover-close`, wrapping the native button that closes the
+popover.
+
+## Examples
+
+### With Close Button
+
+<ComponentPreview name="p-popover-2" />
+
+### Tooltip Style
+
+Use `data-tooltip-style` on the content to make a popover look like a tooltip. This is recommended when you have an info icon button whose only purpose is to show additional information. See the [tooltip accessibility guidelines](https://base-ui.com/react/components/tooltip#accessibility-guidelines) for best practices.
+
+<ComponentPreview name="p-input-group-7" />
+
+### Animated Popovers
+
+Several triggers can share one popover. Give the popover an `id`,
+point each trigger at it with `for` and a `payload`, and show the
+matching content when `payloadchange` fires:
+
+```ts
+popover.addEventListener("payloadchange", (event) => {
+  show(event.detail.value)
+})
+```
+
+<ComponentPreview name="p-popover-3" />

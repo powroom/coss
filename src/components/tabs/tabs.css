@@ -1,0 +1,124 @@
+@reference "../../styles/reference.css";
+
+@layer coss.components {
+  [data-slot="tabs"] {
+    @apply flex flex-col gap-2 data-[orientation=vertical]:flex-row;
+  }
+
+  [data-slot="tabs-list"] {
+    @apply relative z-0 flex w-fit items-center justify-center gap-x-0.5
+      text-muted-foreground data-[orientation=vertical]:flex-col;
+
+    &:where(:not([data-variant]), [data-variant="default"]) {
+      @apply rounded-lg bg-muted p-0.5 text-muted-foreground/72;
+    }
+
+    &[data-variant="underline"] {
+      @apply data-[orientation=vertical]:px-1 data-[orientation=horizontal]:py-1
+        **:data-[slot=tabs-tab]:hover:bg-accent;
+    }
+  }
+
+  [data-slot="tabs-indicator"] {
+    @apply absolute bottom-0 left-0 h-(--active-tab-height)
+      w-(--active-tab-width) translate-x-(--active-tab-left)
+      -translate-y-(--active-tab-bottom) transition-[width,translate]
+      duration-200 ease-in-out motion-reduce:transition-none;
+
+    /* Until the value changes there is no tab to slide from. */
+    &[data-activation-direction="none"] {
+      @apply transition-none;
+    }
+  }
+
+  :where(
+      [data-slot="tabs-list"]:not([data-variant]),
+      [data-slot="tabs-list"][data-variant="default"]
+    )
+    [data-slot="tabs-indicator"] {
+    @apply -z-1 rounded-md bg-background shadow-sm/5 dark:bg-input;
+  }
+
+  [data-slot="tabs-list"][data-variant="underline"]
+    [data-slot="tabs-indicator"] {
+    @apply z-10 bg-primary data-[orientation=horizontal]:h-0.5
+      data-[orientation=vertical]:w-0.5
+      data-[orientation=vertical]:-translate-x-px
+      data-[orientation=horizontal]:translate-y-px;
+  }
+
+  /* Markup rendered with its state (data-selected) shows the indicator at first paint: until
+     UI SDK has measured the selected tab, an anchor holds the indicator there. */
+  @supports (anchor-scope: --tabs-selected) {
+    [data-slot="tabs-list"] {
+      anchor-scope: --tabs-selected;
+    }
+
+    [data-slot="tabs-tab"][data-selected] {
+      anchor-name: --tabs-selected;
+    }
+
+    [data-slot="tabs-indicator"][data-activation-direction="none"]:not(
+        [data-visible]
+      ) {
+      --active-tab-left: 0px;
+      --active-tab-bottom: 0px;
+      --active-tab-width: anchor-size(width);
+      --active-tab-height: anchor-size(height);
+      position-anchor: --tabs-selected;
+      left: anchor(left);
+      bottom: anchor(bottom);
+
+      [data-slot="tabs-list"][data-variant="underline"]
+        &[data-orientation="horizontal"] {
+        bottom: 0;
+      }
+
+      [data-slot="tabs-list"][data-variant="underline"]
+        &[data-orientation="vertical"] {
+        left: 0;
+      }
+    }
+  }
+
+  :where([data-slot="tabs-list"][data-size="lg"])
+    [data-slot="tabs-tab"]:not([data-size]) {
+    @apply h-9.5 px-[calc(--spacing(3)-1px)] sm:h-8.5;
+  }
+
+  :where([data-slot="tabs-list"][data-size="sm"])
+    [data-slot="tabs-tab"]:not([data-size]) {
+    @apply h-7.5 px-[calc(--spacing(2)-1px)] sm:h-6.5;
+  }
+
+  [data-slot="tabs-tab"] {
+    @apply relative flex shrink-0 grow cursor-pointer items-center
+      justify-center gap-1.5 whitespace-nowrap rounded-md border
+      border-transparent font-medium text-base outline-none
+      transition-[color,background-color,box-shadow] hover:text-muted-foreground
+      focus-visible:ring-2 focus-visible:ring-ring
+      data-disabled:pointer-events-none data-[orientation=vertical]:w-full
+      data-[orientation=vertical]:justify-start data-selected:text-foreground
+      data-disabled:opacity-64 sm:text-sm
+      [&_svg:not([class*='opacity-'])]:opacity-80
+      [&_svg:not([class*='size-'])]:size-4.5
+      sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none
+      [&_svg]:-mx-0.5 [&_svg]:shrink-0;
+
+    &:where(:not([data-size]), [data-size="default"]) {
+      @apply h-8.5 px-[calc(--spacing(2.5)-1px)] sm:h-7.5;
+    }
+
+    &[data-size="lg"] {
+      @apply h-9.5 px-[calc(--spacing(3)-1px)] sm:h-8.5;
+    }
+
+    &[data-size="sm"] {
+      @apply h-7.5 px-[calc(--spacing(2)-1px)] sm:h-6.5;
+    }
+  }
+
+  [data-slot="tabs-panel"] {
+    @apply flex-1 outline-none;
+  }
+}

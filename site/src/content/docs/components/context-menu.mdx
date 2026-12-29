@@ -1,0 +1,184 @@
+---
+title: Context Menu
+description: A menu that appears at the pointer on right click or long press.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/menu
+---
+
+<ComponentPreview name="p-context-menu-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/context-menu
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/context-menu.ts" title="components/ui/coss/context-menu.ts" />
+
+<ComponentSource src="wc/generated/source/context-menu.css" title="components/ui/coss/context-menu.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/context-menu"
+```
+
+```html
+<ui-menu>
+  <ui-menu-context-trigger
+    tabindex="0"
+    class="flex h-32 w-full max-w-sm items-center justify-center rounded-lg
+      border border-dashed text-muted-foreground text-sm"
+  >
+    Right click here
+  </ui-menu-context-trigger>
+  <ui-menu-content>
+    <ui-menu-item value="back">Back</ui-menu-item>
+    <ui-menu-item value="forward">Forward</ui-menu-item>
+    <ui-menu-separator></ui-menu-separator>
+    <ui-menu-item value="reload">Reload</ui-menu-item>
+  </ui-menu-content>
+</ui-menu>
+```
+
+A context menu is a menu with a context trigger area instead of a
+button. The area opens it on right click or long press. Give the
+area `tabindex="0"` so Shift+F10 and the context-menu key can
+open it from the keyboard. Right-clicking elsewhere in the area
+repositions an open menu. Set `disabled` on the trigger to leave
+the browser's own menu available. The content and items are the
+menu parts; see [Menu](/docs/components/menu) for their full
+API.
+
+## Anatomy
+
+```html
+<ui-menu>
+  <ui-menu-context-trigger tabindex="0"></ui-menu-context-trigger>
+  <ui-menu-content>
+    <ui-menu-item value="item-1"></ui-menu-item>
+  </ui-menu-content>
+</ui-menu>
+```
+
+## API Reference
+
+The behaviour comes from UI SDK's [Menu](https://ui-sdk.dev/docs/web-components/components/menu), with a context trigger.
+
+### ContextMenu
+
+The `ui-menu` root element. Listen for `action` on it for plain
+items; its detail carries the item's `value`. `checkedchange`
+reports checkbox items and `valuechange` radio groups, as on
+[Menu](/docs/components/menu).
+
+### ContextMenuTrigger
+
+`ui-menu-context-trigger`, the area that opens the menu at the
+pointer. It takes `tabindex="0"` for keyboard opening and
+`disabled` to keep the browser's menu.
+
+### ContextMenuPopup
+
+`ui-menu-content`, positioned at the pointer.
+
+| Attribute | Values | Default |
+| --------- | ------ | ------- |
+| `side` | `"top"`, `"bottom"`, `"left"`, `"right"` | `"bottom"` |
+| `align` | `"start"`, `"center"`, `"end"` | `"center"` |
+| `side-offset` | Pixels from the trigger point | `4` |
+| `align-offset` | Pixels along the trigger | `0` |
+| `collision-padding` | Pixels kept from the window edges | |
+
+### ContextMenuItem
+
+`ui-menu-item`, as on Menu: a `value`, `disabled`, and
+`data-variant="destructive"`. A link item is
+`<ui-menu-item as-child><a href="/docs">Docs</a></ui-menu-item>`.
+Add `data-inset` when mixing items with and without icons.
+
+### ContextMenuCheckboxItem
+
+`ui-menu-checkbox-item`, as on Menu, with `data-variant="switch"`
+for the switch look and `default-checked` for the first state.
+
+### ContextMenuRadioGroup and ContextMenuRadioItem
+
+`ui-menu-radio-group` with `default-value`, holding
+`ui-menu-radio-item` elements with values.
+
+### ContextMenuGroup, ContextMenuGroupLabel and ContextMenuSeparator
+
+`ui-menu-group`, `ui-menu-group-label` (with `data-inset` to
+align with icon items) and `ui-menu-separator`, as on Menu.
+
+### ContextMenuShortcut
+
+A `<kbd data-slot="menu-shortcut">` with the shortcut text.
+
+### ContextMenuSub, ContextMenuSubTrigger and ContextMenuSubPopup
+
+`ui-menu-sub`, `ui-menu-sub-trigger` and
+`ui-menu-sub-content`, as on Menu. Submenu content defaults to
+`align="start"` and `side-offset="0"`.
+
+## Examples
+
+### With Link
+
+<ComponentPreview name="p-context-menu-2" />
+
+### Nested Menu
+
+<ComponentPreview name="p-context-menu-3" />
+
+### With Checkbox
+
+<ComponentPreview name="p-context-menu-4" />
+
+### With Group Label
+
+<ComponentPreview name="p-context-menu-5" />
+
+### With Icons
+
+<ComponentPreview name="p-context-menu-6" />
+
+### With Radio Group
+
+<ComponentPreview name="p-context-menu-7" />
+
+### With Switch
+
+<ComponentPreview name="p-context-menu-8" />

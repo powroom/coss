@@ -1,0 +1,115 @@
+<ui-toolbar>
+  <ui-toggle-group class="border-none p-0" default-value="left">
+    <ui-tooltip>
+      <ui-tooltip-trigger>
+        <ui-toggle value="left">
+          <button aria-label="Align left">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-text-align-start" aria-hidden="true"><path d="M21 5H3"></path><path d="M15 12H3"></path><path d="M17 19H3"></path></svg>
+          </button>
+        </ui-toggle>
+      </ui-tooltip-trigger>
+      <ui-tooltip-content side-offset="8">Align left</ui-tooltip-content>
+    </ui-tooltip>
+    <ui-tooltip>
+      <ui-tooltip-trigger>
+        <ui-toggle value="center">
+          <button aria-label="Toggle center">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-text-align-center" aria-hidden="true"><path d="M21 5H3"></path><path d="M17 12H7"></path><path d="M19 19H5"></path></svg>
+          </button>
+        </ui-toggle>
+      </ui-tooltip-trigger>
+      <ui-tooltip-content side-offset="8">Align center</ui-tooltip-content>
+    </ui-tooltip>
+    <ui-tooltip>
+      <ui-tooltip-trigger>
+        <ui-toggle value="right">
+          <button aria-label="Toggle right">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-text-align-end" aria-hidden="true"><path d="M21 5H3"></path><path d="M21 12H9"></path><path d="M21 19H7"></path></svg>
+          </button>
+        </ui-toggle>
+      </ui-tooltip-trigger>
+      <ui-tooltip-content side-offset="8">Align right</ui-tooltip-content>
+    </ui-tooltip>
+  </ui-toggle-group>
+  <ui-toolbar-separator></ui-toolbar-separator>
+  <ui-toolbar-group>
+    <ui-toolbar-button>
+      <ui-tooltip>
+        <ui-tooltip-trigger>
+          <ui-button>
+            <button
+              data-variant="ghost"
+              data-size="icon"
+              aria-label="Format as currency"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-dollar-sign" aria-hidden="true"><line x1="12" x2="12" y1="2" y2="22"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></svg>
+            </button>
+          </ui-button>
+        </ui-tooltip-trigger>
+        <ui-tooltip-content side-offset="8">
+          Format as currency
+        </ui-tooltip-content>
+      </ui-tooltip>
+    </ui-toolbar-button>
+    <ui-toolbar-button>
+      <ui-tooltip>
+        <ui-tooltip-trigger>
+          <ui-button>
+            <button
+              data-variant="ghost"
+              data-size="icon"
+              aria-label="Format as percent"
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-percent" aria-hidden="true"><line x1="19" x2="5" y1="5" y2="19"></line><circle cx="6.5" cy="6.5" r="2.5"></circle><circle cx="17.5" cy="17.5" r="2.5"></circle></svg>
+            </button>
+          </ui-button>
+        </ui-tooltip-trigger>
+        <ui-tooltip-content side-offset="8">
+          Format as percent
+        </ui-tooltip-content>
+      </ui-tooltip>
+    </ui-toolbar-button>
+  </ui-toolbar-group>
+  <ui-toolbar-separator></ui-toolbar-separator>
+  <ui-toolbar-group>
+    <ui-toolbar-button>
+      <ui-select default-value="helvetica">
+        <ui-tooltip>
+          <ui-tooltip-trigger>
+            <ui-select-trigger>
+              <button aria-label="Font">
+                <ui-select-value></ui-select-value>
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevrons-up-down" aria-hidden="true"><path d="m7 15 5 5 5-5"></path><path d="m7 9 5-5 5 5"></path></svg>
+              </button>
+            </ui-select-trigger>
+          </ui-tooltip-trigger>
+          <ui-tooltip-content side-offset="8">
+            Select a different font
+          </ui-tooltip-content>
+        </ui-tooltip>
+        <ui-select-content>
+          <ui-select-item value="helvetica">
+            <ui-select-item-indicator></ui-select-item-indicator>
+            <ui-select-item-text>Helvetica</ui-select-item-text>
+          </ui-select-item>
+          <ui-select-item value="arial">
+            <ui-select-item-indicator></ui-select-item-indicator>
+            <ui-select-item-text>Arial</ui-select-item-text>
+          </ui-select-item>
+          <ui-select-item value="times-new-roman">
+            <ui-select-item-indicator></ui-select-item-indicator>
+            <ui-select-item-text>Times New Roman</ui-select-item-text>
+          </ui-select-item>
+        </ui-select-content>
+      </ui-select>
+    </ui-toolbar-button>
+  </ui-toolbar-group>
+  <ui-toolbar-separator></ui-toolbar-separator>
+  <ui-toolbar-group>
+    <ui-toolbar-button>
+      <ui-button>
+        <button>Save</button>
+      </ui-button>
+    </ui-toolbar-button>
+  </ui-toolbar-group>
+</ui-toolbar>

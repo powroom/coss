@@ -1,0 +1,11 @@
+@reference "../../styles/reference.css";
+
+@layer coss.components {
+  :is(coss-spinner, [data-slot="spinner"]) {
+    @apply flex size-fit shrink-0 animate-spin;
+  }
+
+  :is(coss-spinner, [data-slot="spinner"]) > svg {
+    @apply size-full pointer-events-none;
+  }
+}

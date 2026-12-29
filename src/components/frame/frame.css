@@ -1,0 +1,32 @@
+@reference "../../styles/reference.css";
+
+@layer coss.components {
+  :is(coss-frame, [data-slot="frame"]) {
+    @apply relative flex flex-col rounded-2xl bg-muted/72 p-1
+      *:[[data-slot=frame-panel]+[data-slot=frame-panel]]:mt-1;
+  }
+
+  :is(coss-frame-panel, [data-slot="frame-panel"]) {
+    @apply relative block rounded-xl border bg-background bg-clip-padding p-5
+      shadow-xs/5 before:pointer-events-none before:absolute before:inset-0
+      before:rounded-[calc(var(--radius-xl)-1px)]
+      before:shadow-[0_1px_--theme(--color-black/4%)]
+      dark:before:shadow-[0_-1px_--theme(--color-white/6%)];
+  }
+
+  [data-slot="frame-panel-header"] {
+    @apply flex flex-col px-5 py-4;
+  }
+
+  :is(coss-frame-panel-title, [data-slot="frame-panel-title"]) {
+    @apply block font-semibold text-sm;
+  }
+
+  :is(coss-frame-panel-description, [data-slot="frame-panel-description"]) {
+    @apply block text-muted-foreground text-sm;
+  }
+
+  [data-slot="frame-panel-footer"] {
+    @apply px-5 py-4;
+  }
+}

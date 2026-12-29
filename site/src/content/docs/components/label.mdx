@@ -1,0 +1,91 @@
+---
+title: Label
+description: Renders an accessible label associated with controls.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/label
+---
+
+<ComponentPreview name="p-input-6" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/label
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/label.ts" title="components/ui/coss/label.ts" />
+
+<ComponentSource src="wc/generated/source/label.css" title="components/ui/coss/label.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/label"
+```
+
+```html
+<ui-label for="email">Email</ui-label>
+<input id="email" type="email" />
+```
+
+Wrap a control instead of pointing at it with `for`, and pressing the label presses the control:
+
+```html
+<ui-label>
+  <ui-checkbox>
+    <ui-checkbox-indicator></ui-checkbox-indicator>
+  </ui-checkbox>
+  Accept terms and conditions
+</ui-label>
+```
+
+## API Reference
+
+The behaviour comes from UI SDK's [Label](https://ui-sdk.dev/docs/web-components/components/label).
+
+### `<ui-label>`
+
+A label for a control. It carries the `label` slot the coss look styles.
+
+| Attribute | On          | Values   | Default | Description                     |
+| --------- | ----------- | -------- | ------- | ------------------------------- |
+| `for`     | `<ui-label>` | `string` (an element id) | - | The control this label activates |
+
+## Examples
+
+For accessible labelling and validation, prefer using the Field label (`<ui-field-label>`). See some [related examples](/docs/components/field).
+
+### With Checkbox
+
+<ComponentPreview name="p-checkbox-1" />

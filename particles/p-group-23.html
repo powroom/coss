@@ -1,0 +1,144 @@
+<coss-group>
+  <coss-group-text
+    class="coss-button pointer-events-none"
+    data-size="sm"
+    data-variant="outline"
+  >
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-funnel" aria-hidden="true"><path d="M10 20a1 1 0 0 0 .553.895l2 1A1 1 0 0 0 14 21v-7a2 2 0 0 1 .517-1.341L21.74 4.67A1 1 0 0 0 21 3H3a1 1 0 0 0-.742 1.67l7.225 7.989A2 2 0 0 1 10 14z"></path></svg>
+    Member
+  </coss-group-text>
+  <ui-separator
+    class="coss-group-separator"
+    orientation="vertical"
+  ></ui-separator>
+  <ui-combobox auto-highlight multiple default-value="alex-chen, sarah-johnson">
+    <ui-combobox-trigger>
+      <button class="coss-button" data-size="sm" data-variant="outline">
+        <div class="flex items-center gap-2">
+          <ui-avatar class="[--avatar-size:--spacing(5)]">
+            <img
+              alt="Alex Chen"
+              src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=64&h=64&fit=crop&crop=faces"
+            />
+            <ui-avatar-fallback>AC</ui-avatar-fallback>
+          </ui-avatar>
+          <span class="truncate">Alex Chen</span>
+          <coss-badge class="tabular-nums" data-variant="secondary">
+            +1
+          </coss-badge>
+        </div>
+      </button>
+    </ui-combobox-trigger>
+    <ui-combobox-content hidden aria-label="Select member">
+      <div class="border-b p-2">
+        <coss-combobox-input-group>
+          <coss-combobox-start-addon aria-hidden="true">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+          </coss-combobox-start-addon>
+          <ui-combobox-input>
+            <input
+              autofocus
+              class="rounded-md before:rounded-[calc(var(--radius-md)-1px)]"
+              placeholder="Search members..."
+            />
+          </ui-combobox-input>
+        </coss-combobox-input-group>
+      </div>
+      <ui-scroll-area
+        data-overscroll-contain
+        data-scrollbar-gutter
+        data-scroll-fade
+      >
+        <ui-scroll-area-viewport>
+          <ui-scroll-area-content>
+            <ui-combobox-list>
+              <ui-combobox-item value="alex-chen" label="Alex Chen">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <div class="col-start-2 flex min-w-0 items-center gap-2">
+                  <ui-avatar class="[--avatar-size:--spacing(5)]">
+                    <img
+                      alt="Alex Chen"
+                      src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=64&h=64&fit=crop&crop=faces"
+                    />
+                    <ui-avatar-fallback>AC</ui-avatar-fallback>
+                  </ui-avatar>
+                  <ui-combobox-item-text>Alex Chen</ui-combobox-item-text>
+                </div>
+              </ui-combobox-item>
+              <ui-combobox-item value="sarah-johnson" label="Sarah Johnson">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <div class="col-start-2 flex min-w-0 items-center gap-2">
+                  <ui-avatar class="[--avatar-size:--spacing(5)]">
+                    <img
+                      alt="Sarah Johnson"
+                      src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=64&h=64&fit=crop&crop=faces"
+                    />
+                    <ui-avatar-fallback>SJ</ui-avatar-fallback>
+                  </ui-avatar>
+                  <ui-combobox-item-text>Sarah Johnson</ui-combobox-item-text>
+                </div>
+              </ui-combobox-item>
+              <ui-combobox-item value="marcus-williams" label="Marcus Williams">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <div class="col-start-2 flex min-w-0 items-center gap-2">
+                  <ui-avatar class="[--avatar-size:--spacing(5)]">
+                    <img
+                      alt="Marcus Williams"
+                      src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=64&h=64&fit=crop&crop=faces"
+                    />
+                    <ui-avatar-fallback>MW</ui-avatar-fallback>
+                  </ui-avatar>
+                  <ui-combobox-item-text>Marcus Williams</ui-combobox-item-text>
+                </div>
+              </ui-combobox-item>
+              <ui-combobox-item value="emma-davis" label="Emma Davis">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <div class="col-start-2 flex min-w-0 items-center gap-2">
+                  <ui-avatar class="[--avatar-size:--spacing(5)]">
+                    <img
+                      alt="Emma Davis"
+                      src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=64&h=64&fit=crop&crop=faces"
+                    />
+                    <ui-avatar-fallback>ED</ui-avatar-fallback>
+                  </ui-avatar>
+                  <ui-combobox-item-text>Emma Davis</ui-combobox-item-text>
+                </div>
+              </ui-combobox-item>
+              <ui-combobox-item value="james-miller" label="James Miller">
+                <ui-combobox-item-indicator></ui-combobox-item-indicator>
+                <div class="col-start-2 flex min-w-0 items-center gap-2">
+                  <ui-avatar class="[--avatar-size:--spacing(5)]">
+                    <img
+                      alt="James Miller"
+                      src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=64&h=64&fit=crop&crop=faces"
+                    />
+                    <ui-avatar-fallback>JM</ui-avatar-fallback>
+                  </ui-avatar>
+                  <ui-combobox-item-text>James Miller</ui-combobox-item-text>
+                </div>
+              </ui-combobox-item>
+            </ui-combobox-list>
+            <ui-combobox-empty>No members found.</ui-combobox-empty>
+            <ui-combobox-status></ui-combobox-status>
+          </ui-scroll-area-content>
+        </ui-scroll-area-viewport>
+        <ui-scroll-area-scrollbar orientation="vertical">
+          <ui-scroll-area-thumb></ui-scroll-area-thumb>
+        </ui-scroll-area-scrollbar>
+      </ui-scroll-area>
+    </ui-combobox-content>
+  </ui-combobox>
+  <ui-separator
+    class="coss-group-separator"
+    orientation="vertical"
+  ></ui-separator>
+  <ui-button>
+    <button
+      aria-label="Remove filter"
+      data-variant="outline"
+      data-size="icon-sm"
+    >
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+    </button>
+  </ui-button>
+</coss-group>

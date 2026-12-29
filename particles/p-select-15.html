@@ -1,0 +1,25 @@
+<ui-select default-value="active">
+  <ui-select-trigger>
+    <button
+      aria-label="Select filter"
+      class="[--radius-lg:9999px] [--radius:9999px]"
+    >
+      <ui-select-value></ui-select-value>
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevrons-up-down" aria-hidden="true"><path d="m7 15 5 5 5-5"></path><path d="m7 9 5-5 5 5"></path></svg>
+    </button>
+  </ui-select-trigger>
+  <ui-select-content>
+    <ui-select-item value="active">
+      <ui-select-item-indicator></ui-select-item-indicator>
+      <ui-select-item-text>Active</ui-select-item-text>
+    </ui-select-item>
+    <ui-select-item value="inactive">
+      <ui-select-item-indicator></ui-select-item-indicator>
+      <ui-select-item-text>Inactive</ui-select-item-text>
+    </ui-select-item>
+    <ui-select-item value="archived">
+      <ui-select-item-indicator></ui-select-item-indicator>
+      <ui-select-item-text>Archived</ui-select-item-text>
+    </ui-select-item>
+  </ui-select-content>
+</ui-select>

@@ -1,0 +1,55 @@
+<coss-group aria-label="Payment amount">
+  <coss-group aria-label="Amount input">
+    <ui-select default-value="$">
+      <ui-select-trigger>
+        <button class="w-fit min-w-auto" aria-label="Currency">
+          <ui-select-value>$</ui-select-value>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevrons-up-down" aria-hidden="true"><path d="m7 15 5 5 5-5"></path><path d="m7 9 5-5 5 5"></path></svg>
+        </button>
+      </ui-select-trigger>
+      <ui-select-content>
+        <ui-select-list class="min-w-48">
+          <ui-select-item value="$" label="US Dollar">
+            <ui-select-item-indicator></ui-select-item-indicator>
+            <span class="col-start-2 min-w-0 wrap-anywhere">
+              <ui-select-item-text>$</ui-select-item-text>
+              <span class="ms-1">US Dollar</span>
+            </span>
+          </ui-select-item>
+          <ui-select-item value="€" label="Euro">
+            <ui-select-item-indicator></ui-select-item-indicator>
+            <span class="col-start-2 min-w-0 wrap-anywhere">
+              <ui-select-item-text>€</ui-select-item-text>
+              <span class="ms-1">Euro</span>
+            </span>
+          </ui-select-item>
+          <ui-select-item value="£" label="British Pound">
+            <ui-select-item-indicator></ui-select-item-indicator>
+            <span class="col-start-2 min-w-0 wrap-anywhere">
+              <ui-select-item-text>£</ui-select-item-text>
+              <span class="ms-1">British Pound</span>
+            </span>
+          </ui-select-item>
+        </ui-select-list>
+      </ui-select-content>
+    </ui-select>
+    <ui-separator
+      class="coss-group-separator coss-group-separator"
+      orientation="vertical"
+    ></ui-separator>
+    <ui-number-input class="gap-0" default-value="10">
+      <ui-number-input-group>
+        <ui-number-input-control>
+          <input class="text-left" aria-label="Enter the amount" />
+        </ui-number-input-control>
+      </ui-number-input-group>
+    </ui-number-input>
+  </coss-group>
+  <coss-group aria-label="Submit">
+    <ui-button>
+      <button aria-label="Send" data-variant="outline" data-size="icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+      </button>
+    </ui-button>
+  </coss-group>
+</coss-group>

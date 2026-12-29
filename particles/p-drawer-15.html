@@ -1,0 +1,123 @@
+<ui-drawer>
+  <ui-drawer-trigger>
+    <ui-button>
+      <button data-variant="outline">Open chat drawer</button>
+    </ui-button>
+  </ui-drawer-trigger>
+  <ui-drawer-backdrop hidden></ui-drawer-backdrop>
+  <ui-drawer-content class="[--drawer-height:calc(100dvh-3rem)]" hidden>
+    <coss-drawer-bar></coss-drawer-bar>
+    <coss-drawer-header>
+      <ui-drawer-title>Chat</ui-drawer-title>
+    </coss-drawer-header>
+    <div class="min-h-0 flex-1">
+      <ui-scroll-area
+        class="touch-auto"
+        data-overscroll-contain
+        data-scroll-fade
+      >
+        <ui-scroll-area-viewport>
+          <ui-scroll-area-content>
+            <coss-drawer-panel>
+              <div class="flex flex-col gap-2" aria-hidden="true">
+                <div class="h-12 shrink-0 rounded-xl bg-muted"></div>
+                <div class="h-12 shrink-0 rounded-xl bg-muted"></div>
+                <div class="h-12 shrink-0 rounded-xl bg-muted"></div>
+                <div class="h-12 shrink-0 rounded-xl bg-muted"></div>
+                <div class="h-12 shrink-0 rounded-xl bg-muted"></div>
+                <div class="h-12 shrink-0 rounded-xl bg-muted"></div>
+                <div class="h-12 shrink-0 rounded-xl bg-muted"></div>
+                <div class="h-12 shrink-0 rounded-xl bg-muted"></div>
+                <div class="h-12 shrink-0 rounded-xl bg-muted"></div>
+                <div class="h-12 shrink-0 rounded-xl bg-muted"></div>
+                <div class="h-12 shrink-0 rounded-xl bg-muted"></div>
+                <div class="h-12 shrink-0 rounded-xl bg-muted"></div>
+                <div class="h-12 shrink-0 rounded-xl bg-muted"></div>
+                <div class="h-12 shrink-0 rounded-xl bg-muted"></div>
+                <div class="h-12 shrink-0 rounded-xl bg-muted"></div>
+                <div class="h-12 shrink-0 rounded-xl bg-muted"></div>
+                <div class="h-12 shrink-0 rounded-xl bg-muted"></div>
+                <div class="h-12 shrink-0 rounded-xl bg-muted"></div>
+                <div class="h-12 shrink-0 rounded-xl bg-muted"></div>
+                <div class="h-12 shrink-0 rounded-xl bg-muted"></div>
+                <div class="h-12 shrink-0 rounded-xl bg-muted"></div>
+                <div class="h-12 shrink-0 rounded-xl bg-muted"></div>
+                <div class="h-12 shrink-0 rounded-xl bg-muted"></div>
+                <div class="h-12 shrink-0 rounded-xl bg-muted"></div>
+                <div class="h-12 shrink-0 rounded-xl bg-muted"></div>
+                <div class="h-12 shrink-0 rounded-xl bg-muted"></div>
+                <div class="h-12 shrink-0 rounded-xl bg-muted"></div>
+                <div class="h-12 shrink-0 rounded-xl bg-muted"></div>
+                <div class="h-12 shrink-0 rounded-xl bg-muted"></div>
+                <div class="h-12 shrink-0 rounded-xl bg-muted"></div>
+                <div class="h-12 shrink-0 rounded-xl bg-muted"></div>
+                <div class="h-12 shrink-0 rounded-xl bg-muted"></div>
+              </div>
+            </coss-drawer-panel>
+          </ui-scroll-area-content>
+        </ui-scroll-area-viewport>
+        <ui-scroll-area-scrollbar orientation="vertical">
+          <ui-scroll-area-thumb></ui-scroll-area-thumb>
+        </ui-scroll-area-scrollbar>
+      </ui-scroll-area>
+    </div>
+    <coss-composer>
+      <form data-slot="composer" data-layout="stacked" class="mx-3 mb-3">
+        <ui-scroll-area data-overscroll-contain data-scroll-fade>
+          <ui-scroll-area-viewport>
+            <ui-scroll-area-content>
+              <coss-composer-input
+                contenteditable="true"
+                role="textbox"
+                aria-multiline="true"
+                aria-label="Message"
+                aria-placeholder="Write a message…"
+                data-placeholder="Write a message…"
+                data-empty
+              ></coss-composer-input>
+            </ui-scroll-area-content>
+          </ui-scroll-area-viewport>
+          <ui-scroll-area-scrollbar orientation="vertical">
+            <ui-scroll-area-thumb></ui-scroll-area-thumb>
+          </ui-scroll-area-scrollbar>
+        </ui-scroll-area>
+        <ui-popover>
+          <ui-popover-content
+            side="top"
+            align="start"
+            side-offset="4"
+            initial-focus="none"
+            final-focus="none"
+            hidden
+          >
+            <ui-scroll-area
+              data-overscroll-contain
+              data-scrollbar-gutter
+              data-scroll-fade
+            >
+              <ui-scroll-area-viewport>
+                <ui-scroll-area-content>
+                  <coss-composer-list></coss-composer-list>
+                </ui-scroll-area-content>
+              </ui-scroll-area-viewport>
+              <ui-scroll-area-scrollbar orientation="vertical">
+                <ui-scroll-area-thumb></ui-scroll-area-thumb>
+              </ui-scroll-area-scrollbar>
+            </ui-scroll-area>
+          </ui-popover-content>
+        </ui-popover>
+        <coss-composer-actions>
+          <coss-composer-action-group data-align="end">
+            <coss-composer-submit>
+              <ui-button disabled>
+                <button data-size="icon" aria-label="Send message">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg>
+                </button>
+              </ui-button>
+            </coss-composer-submit>
+          </coss-composer-action-group>
+        </coss-composer-actions>
+      </form>
+    </coss-composer>
+  </ui-drawer-content>
+</ui-drawer>

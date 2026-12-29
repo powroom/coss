@@ -1,0 +1,23 @@
+<div class="flex flex-col gap-2">
+  <label data-slot="label">Range</label>
+  <coss-group aria-label="Range input">
+    <ui-number-input>
+      <ui-number-input-group>
+        <ui-number-input-control>
+          <input class="text-left" aria-label="Min value" placeholder="From" />
+        </ui-number-input-control>
+      </ui-number-input-group>
+    </ui-number-input>
+    <ui-separator
+      class="coss-group-separator"
+      orientation="vertical"
+    ></ui-separator>
+    <ui-number-input>
+      <ui-number-input-group>
+        <ui-number-input-control>
+          <input class="text-left" aria-label="Max value" placeholder="To" />
+        </ui-number-input-control>
+      </ui-number-input-group>
+    </ui-number-input>
+  </coss-group>
+</div>

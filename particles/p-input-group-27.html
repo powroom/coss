@@ -1,0 +1,55 @@
+<ui-input-group>
+  <ui-textarea>
+    <textarea class="font-mono" placeholder="Paste your code here…" rows="6"></textarea>
+  </ui-textarea>
+  <coss-input-group-addon
+    data-align="block-start"
+    class="justify-between rounded-t-lg border-b bg-muted/72 p-2!"
+  >
+    <ui-select default-value="javascript">
+      <ui-select-trigger>
+        <button aria-label="Code language" class="w-fit" data-size="sm">
+          <ui-select-value></ui-select-value>
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevrons-up-down" aria-hidden="true"><path d="m7 15 5 5 5-5"></path><path d="m7 9 5-5 5 5"></path></svg>
+        </button>
+      </ui-select-trigger>
+      <ui-select-content>
+        <ui-select-item value="javascript">
+          <ui-select-item-indicator></ui-select-item-indicator>
+          <ui-select-item-text>JavaScript</ui-select-item-text>
+        </ui-select-item>
+        <ui-select-item value="typescript">
+          <ui-select-item-indicator></ui-select-item-indicator>
+          <ui-select-item-text>TypeScript</ui-select-item-text>
+        </ui-select-item>
+        <ui-select-item value="python">
+          <ui-select-item-indicator></ui-select-item-indicator>
+          <ui-select-item-text>Python</ui-select-item-text>
+        </ui-select-item>
+        <ui-select-item value="go">
+          <ui-select-item-indicator></ui-select-item-indicator>
+          <ui-select-item-text>Go</ui-select-item-text>
+        </ui-select-item>
+        <ui-select-item value="rust">
+          <ui-select-item-indicator></ui-select-item-indicator>
+          <ui-select-item-text>Rust</ui-select-item-text>
+        </ui-select-item>
+      </ui-select-content>
+    </ui-select>
+    <ui-tooltip>
+      <ui-tooltip-trigger>
+        <ui-button disabled>
+          <button
+            aria-label="Copy code"
+            data-size="icon-sm"
+            data-variant="ghost"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy" data-icon="copy" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check hidden" data-icon="check" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg>
+          </button>
+        </ui-button>
+      </ui-tooltip-trigger>
+      <ui-tooltip-content>Copy to clipboard</ui-tooltip-content>
+    </ui-tooltip>
+  </coss-input-group-addon>
+</ui-input-group>

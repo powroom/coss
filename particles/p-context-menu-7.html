@@ -1,0 +1,25 @@
+<ui-menu>
+  <ui-menu-context-trigger
+    tabindex="0"
+    class="flex h-32 w-full max-w-sm items-center justify-center rounded-lg
+      border border-dashed text-muted-foreground text-sm"
+  >
+    Right click here
+  </ui-menu-context-trigger>
+  <ui-menu-content>
+    <ui-menu-radio-group default-value="system">
+      <ui-menu-radio-item value="light">
+        <ui-menu-item-indicator></ui-menu-item-indicator>
+        <span>Light</span>
+      </ui-menu-radio-item>
+      <ui-menu-radio-item value="dark">
+        <ui-menu-item-indicator></ui-menu-item-indicator>
+        <span>Dark</span>
+      </ui-menu-radio-item>
+      <ui-menu-radio-item value="system">
+        <ui-menu-item-indicator></ui-menu-item-indicator>
+        <span>System</span>
+      </ui-menu-radio-item>
+    </ui-menu-radio-group>
+  </ui-menu-content>
+</ui-menu>

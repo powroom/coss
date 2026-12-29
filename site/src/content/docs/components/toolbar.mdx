@@ -1,0 +1,134 @@
+---
+title: Toolbar
+description: A container for grouping a set of buttons and controls.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/toolbar
+---
+
+<ComponentPreview name="p-toolbar-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/toolbar
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/toolbar.ts" title="components/ui/coss/toolbar.ts" />
+
+<ComponentSource src="wc/generated/source/toolbar.css" title="components/ui/coss/toolbar.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/toolbar"
+```
+
+```html
+<ui-toolbar aria-label="Formatting">
+  <ui-toolbar-group aria-label="Text">
+    <ui-toolbar-button>
+      <ui-button>
+        <button
+          data-variant="ghost"
+          data-size="icon"
+          aria-label="Bold"
+        ></button>
+      </ui-button>
+    </ui-toolbar-button>
+  </ui-toolbar-group>
+  <ui-toolbar-separator></ui-toolbar-separator>
+  <ui-toolbar-button>
+    <ui-button>
+      <button>Save</button>
+    </ui-button>
+  </ui-toolbar-button>
+</ui-toolbar>
+```
+
+Tab enters the toolbar once, and the arrow keys move between its
+items. Name the toolbar with `aria-label`, and give every icon-only
+control its own. Toggles, toggle groups and segmented controls
+join the toolbar on their own; menu and select triggers join
+through `ui-toolbar-button`.
+
+## Anatomy
+
+```html
+<ui-toolbar>
+  <ui-toolbar-group>
+    <ui-toolbar-button>
+      <button></button>
+    </ui-toolbar-button>
+    <ui-toolbar-link>
+      <a href="/"></a>
+    </ui-toolbar-link>
+    <ui-toolbar-input>
+      <input />
+    </ui-toolbar-input>
+  </ui-toolbar-group>
+  <ui-toolbar-separator></ui-toolbar-separator>
+</ui-toolbar>
+```
+
+## API Reference
+
+The behaviour comes from UI SDK's [Toolbar](https://ui-sdk.dev/docs/web-components/components/toolbar). Wrap a [button](/docs/components/button) in `ui-toolbar-button` to use the button look.
+
+### Toolbar
+
+The `ui-toolbar` root element.
+
+| Attribute | Values | Default |
+| --------- | ------ | ------- |
+| `orientation` | `"horizontal"`, `"vertical"` | `"horizontal"` |
+| `loop` | Boolean attribute: arrow keys wrap | `false` |
+| `disabled` | Boolean attribute: every item does nothing, focusably | `false` |
+
+### ToolbarGroup
+
+`ui-toolbar-group`, naming a set of related items with
+`aria-label`. Its `disabled` attribute disables every item in the
+group.
+
+### ToolbarButton, ToolbarLink, ToolbarInput
+
+`ui-toolbar-button` wrapping a native `<button>`,
+`ui-toolbar-link` wrapping an `<a>`, and `ui-toolbar-input`
+wrapping an `<input>`. Each takes `disabled` to stop that item
+while keeping it reachable with the arrow keys.
+
+### ToolbarSeparator
+
+`ui-toolbar-separator`, a line between sets of items. It runs
+across the toolbar: vertical in a horizontal toolbar.

@@ -1,0 +1,88 @@
+@reference "../../styles/reference.css";
+
+/* The items of a group that overlap a neighbour. A tooltip renders no box of
+   its own, so the item is the button its trigger wraps. */
+@custom-variant avatar-not-first {
+  & > :not(:first-child, ui-tooltip),
+  & > ui-tooltip:not(:first-child) > ui-tooltip-trigger > * {
+    @slot;
+  }
+}
+
+@custom-variant avatar-not-last {
+  & > :not(:last-child, ui-tooltip),
+  & > ui-tooltip:not(:last-child) > ui-tooltip-trigger > * {
+    @slot;
+  }
+}
+
+@layer coss.components {
+  [data-slot="avatar"] {
+    @apply relative isolate inline-flex size-(--avatar-size,--spacing(8))
+      shrink-0 select-none items-center justify-center overflow-hidden
+      rounded-full align-middle font-medium
+      text-[calc(var(--avatar-size,--spacing(8))*0.375)]/none;
+  }
+
+  [data-slot="avatar-image"] {
+    @apply absolute inset-0 z-10 size-full rounded-[inherit] object-cover
+      data-[loading-status=error]:invisible
+      data-[loading-status=loading]:invisible;
+  }
+
+  [data-slot="avatar-fallback"] {
+    @apply absolute inset-0 flex size-full items-center justify-center rounded-[inherit] bg-border;
+  }
+
+  :is(coss-avatar-group, [data-slot="avatar-group"]) {
+    @apply flex w-fit items-center
+      [--avatar-group-size:var(--avatar-size,--spacing(8))]
+      [--avatar-group-gap:var(--avatar-gap,calc(var(--avatar-group-size)/16))]
+      [--avatar-group-overlap:var(--avatar-overlap,calc(var(--avatar-group-size)*0.3))]
+      [--avatar-group-cut-end:calc(var(--avatar-group-size)*1.5-var(--avatar-group-overlap))]
+      [--avatar-group-cut-radius:calc(var(--avatar-group-size)/2+var(--avatar-group-gap))]
+      [--avatar-group-cut-start:calc(var(--avatar-group-overlap)-var(--avatar-group-size)/2)]
+      [--avatar-group-mask-position:0_0,calc(var(--avatar-group-cut-x)-var(--avatar-group-cut-radius))_50%]
+      [--avatar-group-mask-size:100%_100%,calc(var(--avatar-group-cut-radius)*2)_calc(var(--avatar-group-cut-radius)*2)]
+      [--avatar-group-mask:none]
+      supports-[mask-composite:subtract]:[--avatar-group-mask:var(--avatar-group-cut-image),var(--avatar-group-cut-image)]
+      [--avatar-group-nudge:var(--avatar-nudge,calc((var(--avatar-group-overlap)+var(--avatar-group-gap))*0.3))]
+      avatar-not-first:-ms-(--avatar-group-overlap);
+    --avatar-group-cut-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2'%3E%3Ccircle cx='1' cy='1' r='1'/%3E%3C/svg%3E");
+
+    /* The button around an avatar with a tooltip has the avatar's shape. */
+    & > ui-tooltip > ui-tooltip-trigger > button {
+      @apply flex rounded-full;
+    }
+
+    &:where(:not([data-topmost]), [data-topmost="first"]) {
+      @apply avatar-not-first:mask-(--avatar-group-mask)
+        avatar-not-first:mask-subtract
+        avatar-not-first:mask-position-(--avatar-group-mask-position)
+        avatar-not-first:mask-no-repeat
+        avatar-not-first:mask-size-(--avatar-group-mask-size)
+        [--avatar-group-cut-x:var(--avatar-group-cut-start)]
+        avatar-not-first:**:data-[slot=avatar-fallback]:ps-[calc(var(--avatar-group-nudge)*2)]
+        supports-[mask-composite:subtract]:avatar-not-first:rounded-none
+        supports-[mask-composite:subtract]:avatar-not-first:*:data-[slot=avatar]:rounded-none
+        rtl:[--avatar-group-cut-x:var(--avatar-group-cut-end)];
+    }
+
+    &[data-topmost="last"] {
+      @apply avatar-not-last:mask-(--avatar-group-mask)
+        avatar-not-last:mask-subtract
+        avatar-not-last:mask-position-(--avatar-group-mask-position)
+        avatar-not-last:mask-no-repeat
+        avatar-not-last:mask-size-(--avatar-group-mask-size)
+        [--avatar-group-cut-x:var(--avatar-group-cut-end)]
+        avatar-not-last:**:data-[slot=avatar-fallback]:pe-[calc(var(--avatar-group-nudge)*2)]
+        supports-[mask-composite:subtract]:avatar-not-last:rounded-none
+        supports-[mask-composite:subtract]:avatar-not-last:*:data-[slot=avatar]:rounded-none
+        rtl:[--avatar-group-cut-x:var(--avatar-group-cut-start)];
+    }
+  }
+
+  .coss-avatar-group-count {
+    @apply text-muted-foreground;
+  }
+}

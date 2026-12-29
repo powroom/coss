@@ -1,0 +1,195 @@
+---
+title: Sheet
+description: A flyout that opens from the side of the screen, based on the dialog component.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/dialog
+---
+
+<ComponentPreview name="p-sheet-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/sheet
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/sheet.ts" title="components/ui/coss/sheet.ts" />
+
+<ComponentSource src="wc/generated/source/sheet.css" title="components/ui/coss/sheet.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/sheet"
+```
+
+```html
+<ui-dialog data-sheet>
+  <ui-dialog-trigger>
+    <ui-button>
+      <button data-variant="outline">Open Sheet</button>
+    </ui-button>
+  </ui-dialog-trigger>
+  <ui-dialog-backdrop hidden></ui-dialog-backdrop>
+  <ui-dialog-viewport hidden>
+    <ui-dialog-content hidden>
+      <coss-sheet-header>
+        <ui-dialog-title>Edit profile</ui-dialog-title>
+        <ui-dialog-description>
+          Make changes to your profile here.
+        </ui-dialog-description>
+      </coss-sheet-header>
+      <coss-sheet-footer>
+        <ui-dialog-close>
+          <ui-button>
+            <button data-variant="ghost">Cancel</button>
+          </ui-button>
+        </ui-dialog-close>
+      </coss-sheet-footer>
+      <ui-dialog-close>
+        <ui-button>
+          <button
+            data-variant="ghost"
+            data-size="icon"
+            aria-label="Close"
+          ></button>
+        </ui-button>
+      </ui-dialog-close>
+    </ui-dialog-content>
+  </ui-dialog-viewport>
+</ui-dialog>
+```
+
+A sheet is a dialog anchored to a screen edge. Put `data-side` on
+both the viewport and the content to choose the edge, and
+`data-variant="inset"` on both for spacing around the sheet on
+larger screens. Leave the close button out to hide it. The panel
+scrolls inside a scroll area with overscroll containment and a
+scroll fade.
+
+## Anatomy
+
+```html
+<ui-dialog>
+  <ui-dialog-trigger>
+    <button></button>
+  </ui-dialog-trigger>
+  <ui-dialog-backdrop hidden></ui-dialog-backdrop>
+  <ui-dialog-viewport data-side="right" hidden>
+    <ui-dialog-content data-side="right" hidden>
+      <coss-sheet-header>
+        <ui-dialog-title></ui-dialog-title>
+        <ui-dialog-description></ui-dialog-description>
+      </coss-sheet-header>
+      <ui-scroll-area data-overscroll-contain data-scroll-fade>
+        <ui-scroll-area-viewport>
+          <ui-scroll-area-content>
+            <coss-sheet-panel></coss-sheet-panel>
+          </ui-scroll-area-content>
+        </ui-scroll-area-viewport>
+        <ui-scroll-area-scrollbar orientation="vertical">
+          <ui-scroll-area-thumb></ui-scroll-area-thumb>
+        </ui-scroll-area-scrollbar>
+      </ui-scroll-area>
+      <coss-sheet-footer></coss-sheet-footer>
+    </ui-dialog-content>
+  </ui-dialog-viewport>
+</ui-dialog>
+```
+
+## API Reference
+
+The behaviour comes from UI SDK's [Dialog](https://ui-sdk.dev/docs/web-components/components/dialog). A sheet uses the dialog parts with the sheet look.
+
+### Sheet
+
+The `ui-dialog` root element with the `data-sheet` attribute, which gives
+it the sheet look instead of the dialog look. Listen for `openchange` on
+it; its detail is `{ value, reason, event }`.
+
+### SheetTrigger
+
+`ui-dialog-trigger`, wrapping the native button that opens the
+sheet.
+
+### SheetPopup
+
+`ui-dialog-backdrop`, `ui-dialog-viewport` and
+`ui-dialog-content`, each starting with the `hidden` attribute. Set
+the side and variant on both the viewport and the content:
+
+| Attribute | On | Values | Default | Description |
+| --------- | -- | ------ | ------- | ----------- |
+| `data-side` | Viewport, content | `"right"`, `"left"`, `"top"`, `"bottom"` | `"right"` | Which screen edge the sheet opens from |
+| `data-variant` | Viewport, content | `"default"`, `"inset"` | `"default"` | `inset` adds spacing around the sheet on larger screens |
+
+To show no close button, leave the top-right `ui-dialog-close`
+out.
+
+### SheetHeader
+
+`coss-sheet-header`, the container for the title and description.
+
+### SheetFooter
+
+`coss-sheet-footer`, the section for action buttons.
+
+| Attribute | Values | Default | Description |
+| --------- | ------ | ------- | ----------- |
+| `data-variant` | `"default"`, `"bare"` | `"default"` | `default` includes a border and background, `bare` removes them |
+
+### SheetTitle and SheetDescription
+
+`ui-dialog-title` and `ui-dialog-description`.
+
+### SheetPanel
+
+`coss-sheet-panel` inside a scroll area, for content that scrolls
+when it exceeds the sheet height. Omit `data-scroll-fade` on that
+scroll area for no fade at the scroll edges.
+
+### SheetClose
+
+`ui-dialog-close`, wrapping the native button that closes the
+sheet.
+
+## Examples
+
+### Sheet with Inset
+
+<ComponentPreview name="p-sheet-2" />
+
+### Side sheets
+
+<ComponentPreview name="p-sheet-3" />

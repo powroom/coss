@@ -1,0 +1,136 @@
+@reference "../../styles/reference.css";
+
+@layer coss.components {
+  /* UI SDK opens the backdrop as a popover: reset the browser's popover box. */
+  [data-slot="dialog-backdrop"] {
+    @apply fixed inset-0 z-50 m-0 size-auto border-0 bg-black/32 p-0
+      backdrop-blur-sm transition-opacity duration-200
+      data-ending-style:opacity-0 data-starting-style:opacity-0
+      supports-[-webkit-touch-callout:none]:absolute;
+
+    /* As in coss, a nested one adds no backdrop: the parent's stays. */
+    &[data-nested] {
+      display: none;
+    }
+  }
+
+  /* UI SDK opens the viewport as a popover: reset the browser's popover box. */
+  :where(ui-dialog[data-sheet]) > [data-slot="dialog-viewport"] {
+    @apply fixed inset-0 z-50 m-0 grid size-auto overflow-visible border-0 bg-transparent p-0;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  :where(ui-dialog[data-sheet])
+    > [data-slot="dialog-viewport"]:where(
+      :not([data-side]),
+      [data-side="right"]
+    ) {
+    @apply flex justify-end;
+  }
+
+  :where(ui-dialog[data-sheet])
+    > [data-slot="dialog-viewport"][data-side="bottom"] {
+    @apply grid grid-rows-[1fr_auto] pt-12;
+  }
+
+  :where(ui-dialog[data-sheet])
+    > [data-slot="dialog-viewport"][data-side="top"] {
+    @apply grid grid-rows-[auto_1fr] pb-12;
+  }
+
+  :where(ui-dialog[data-sheet])
+    > [data-slot="dialog-viewport"][data-side="left"] {
+    @apply flex justify-start;
+  }
+
+  :where(ui-dialog[data-sheet])
+    > [data-slot="dialog-viewport"][data-variant="inset"] {
+    @apply sm:p-4;
+  }
+
+  :where(ui-dialog[data-sheet] > [data-slot="dialog-viewport"])
+    > [data-slot="dialog-content"] {
+    @apply relative flex max-h-full min-h-0 w-full min-w-0 flex-col bg-popover
+      text-popover-foreground not-dark:bg-clip-padding shadow-lg/5
+      transition-[opacity,translate] duration-200 ease-in-out
+      will-change-transform before:pointer-events-none before:absolute
+      before:inset-0 before:shadow-[0_1px_--theme(--color-black/4%)]
+      data-ending-style:opacity-0 data-starting-style:opacity-0
+      max-sm:before:hidden dark:before:shadow-[0_-1px_--theme(--color-white/6%)];
+
+    & > ui-dialog-close button {
+      @apply absolute end-2 top-2;
+    }
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  :where(ui-dialog[data-sheet] > [data-slot="dialog-viewport"])
+    > [data-slot="dialog-content"]:where(
+      :not([data-side]),
+      [data-side="right"]
+    ) {
+    @apply col-start-2 w-[calc(100%-(--spacing(12)))] max-w-md border-s
+      data-ending-style:translate-x-8 data-starting-style:translate-x-8;
+  }
+
+  :where(ui-dialog[data-sheet] > [data-slot="dialog-viewport"])
+    > [data-slot="dialog-content"][data-side="bottom"] {
+    @apply row-start-2 border-t data-ending-style:translate-y-8 data-starting-style:translate-y-8;
+  }
+
+  :where(ui-dialog[data-sheet] > [data-slot="dialog-viewport"])
+    > [data-slot="dialog-content"][data-side="top"] {
+    @apply border-b data-ending-style:-translate-y-8 data-starting-style:-translate-y-8;
+  }
+
+  :where(ui-dialog[data-sheet] > [data-slot="dialog-viewport"])
+    > [data-slot="dialog-content"][data-side="left"] {
+    @apply w-[calc(100%-(--spacing(12)))] max-w-md border-e
+      data-ending-style:-translate-x-8 data-starting-style:-translate-x-8;
+  }
+
+  :where(ui-dialog[data-sheet] > [data-slot="dialog-viewport"])
+    > [data-slot="dialog-content"][data-variant="inset"] {
+    @apply before:hidden sm:rounded-2xl sm:border
+      sm:before:rounded-[calc(var(--radius-2xl)-1px)]
+      sm:**:data-[slot=sheet-footer]:rounded-b-[calc(var(--radius-2xl)-1px)];
+  }
+
+  :is(coss-sheet-header, [data-slot="sheet-header"]) {
+    @apply flex flex-col gap-2 p-6
+      in-[[data-slot=dialog-content]:has([data-slot=sheet-panel])]:pb-3
+      max-sm:pb-4;
+  }
+
+  :is(coss-sheet-footer, [data-slot="sheet-footer"]) {
+    @apply flex flex-col-reverse gap-2 px-6 sm:flex-row sm:justify-end;
+
+    &:where(:not([data-variant]), [data-variant="default"]) {
+      @apply border-t bg-muted/72 py-4;
+    }
+
+    &[data-variant="bare"] {
+      @apply pt-4 pb-6 in-[[data-slot=dialog-content]:has([data-slot=sheet-panel])]:pt-3;
+    }
+  }
+
+  [data-slot="dialog-title"] {
+    @apply block font-bold font-heading text-xl leading-none;
+  }
+
+  [data-slot="dialog-description"] {
+    @apply block text-muted-foreground text-sm;
+  }
+
+  :is(coss-sheet-panel, [data-slot="sheet-panel"]) {
+    @apply block p-6
+      in-[[data-slot=dialog-content]:has([data-slot=sheet-header])]:pt-1
+      in-[[data-slot=dialog-content]:has([data-slot=sheet-footer][data-variant=bare])]:pb-1;
+  }
+}

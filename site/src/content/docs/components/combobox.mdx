@@ -1,0 +1,266 @@
+---
+title: Combobox
+description: An input combined with a list of predefined items to select.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/combobox
+---
+
+<ComponentPreview name="p-combobox-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/combobox
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/combobox.ts" title="components/ui/coss/combobox.ts" />
+
+<ComponentSource src="wc/generated/source/combobox.css" title="components/ui/coss/combobox.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+### Single Selection
+
+```ts
+import "@/components/ui/coss/combobox"
+```
+
+```html
+<ui-combobox>
+  <coss-combobox-input-group>
+    <ui-combobox-input>
+      <input aria-label="Select an item" placeholder="Select an item..." />
+    </ui-combobox-input>
+    <ui-combobox-trigger>
+      <button aria-label="Show options">…</button>
+    </ui-combobox-trigger>
+  </coss-combobox-input-group>
+  <ui-combobox-content hidden>
+    <ui-combobox-list>
+      <ui-combobox-item value="apple" label="Apple">
+        <ui-combobox-item-indicator></ui-combobox-item-indicator>
+        <ui-combobox-item-text>Apple</ui-combobox-item-text>
+      </ui-combobox-item>
+    </ui-combobox-list>
+    <ui-combobox-empty>No results found.</ui-combobox-empty>
+  </ui-combobox-content>
+</ui-combobox>
+```
+
+In the particles the list sits in a scroll area inside the content, as
+the coss `ComboboxList` renders it. Choosing an item puts its label in
+the input. Each item needs a `value`; add a `label` when the item's
+content is not plain text, so the input and typing find the right text.
+
+### Multiple Selection
+
+```html
+<ui-combobox multiple default-value="apple, grape">
+  <ui-combobox-chips>
+    <template>
+      <ui-combobox-chip>
+        <ui-combobox-chip-remove>
+          <button type="button">…</button>
+        </ui-combobox-chip-remove>
+      </ui-combobox-chip>
+    </template>
+    <ui-combobox-input>
+      <input aria-label="Select an item" />
+    </ui-combobox-input>
+  </ui-combobox-chips>
+  <ui-combobox-content hidden>…</ui-combobox-content>
+</ui-combobox>
+```
+
+With `multiple`, `value` is an array and choosing an item toggles it
+while the list stays open. The chips part renders one chip per value,
+copying the `ui-combobox-chip` in the template, so write the template
+with your chip look. The placeholder belongs to the empty state, so
+update it in a `valuechange` listener when the last chip goes away or
+the first one arrives, as the multiple examples do.
+
+### Input Inside the Popup
+
+A button can open the list instead of the input, with the search field
+inside the popup. The popup then sits at the button, starts with an
+empty search each time it opens, and gives focus back to the button when
+it closes. There is no value element for the button, so it shows the
+label itself and a `valuechange` listener on the combobox updates its
+text:
+
+```ts
+combobox.addEventListener("valuechange", (event) => {
+  text.textContent = event.detail.value
+    ? labels.get(event.detail.value)
+    : "Select a country"
+})
+```
+
+The With Input Inside Popup and With Select-like Button examples wire
+this up in full. For the select-like button, give the trigger button
+the `coss-select-button` class from the select styles.
+
+## API Reference
+
+The behaviour comes from UI SDK's [Combobox](https://ui-sdk.dev/docs/web-components/components/combobox). The coss look is set with data attributes on the native elements inside the parts.
+
+### Combobox
+
+`ui-combobox`, the root element. It holds the value; with `multiple`
+the value is an array, otherwise one item value or `null`.
+
+| Attribute | Values | Default | Description |
+| --------- | ------ | ------- | ----------- |
+| `default-value` | Item values; with `multiple`, comma-separated | | The value selected at first |
+| `multiple` | Boolean attribute | `false` | Several items can be selected |
+| `auto-highlight` | Boolean attribute, or `"always"` or `"selected"` | `false` | Highlights the first match while typing, so Enter can choose it |
+| `disabled` | Boolean attribute | `false` | Prevents focus and changes |
+| `required` | Boolean attribute | `false` | Blocks form submission until a value is selected |
+| `name` | String | | The name the value submits under |
+
+Listen for `valuechange` (detail `{ value, reason, event, source }`),
+`querychange` and `openchange` on `ui-combobox`. The `value`, `query`
+and `open` properties read and set the same state. Setting the `value`
+property does not fire `valuechange`, so update anything that mirrors
+the selection in the same code that sets it.
+
+### ComboboxInput
+
+`ui-combobox-input`, wrapping the native input. The input gets
+`data-slot="combobox-input"`.
+
+| Attribute | On | Values | Default | Description |
+| --------- | --- | ------ | ------- | ----------- |
+| `data-size` | `<input>` | `"sm" \| "default" \| "lg"` | `"default"` | Controls the input size |
+
+Start addons sit in a `coss-combobox-start-addon` element inside the
+input group, before the input. The trigger button is a
+`ui-combobox-trigger` part and the clear button a `ui-combobox-clear`
+part, both in the input group after the input; the clear button appears
+only while there is a value or query to clear.
+
+### ComboboxContent and ComboboxList
+
+`ui-combobox-content` is the popup, starting with the `hidden`
+attribute. `ui-combobox-list` holds the items. `side-offset` sets the
+gap to the input in pixels (default `4`), and the `anchor` property
+points the popup at another element, clicks aside.
+
+### ComboboxItem
+
+`ui-combobox-item`, one option, with an indicator and a text part. It
+needs a `value` attribute and takes a `label` for the text the input
+shows and typing finds, plus `disabled` to keep it from being chosen.
+
+### ComboboxChips
+
+`ui-combobox-chips` holds the chips and the input in multiple mode.
+Write one `ui-combobox-chip` (with its `ui-combobox-chip-remove`
+button) inside a `<template>` and the element copies it per value. A
+`coss-combobox-start-addon` inside the chips sits before them.
+
+### ComboboxGroup, ComboboxGroupLabel, ComboboxSeparator, ComboboxEmpty and ComboboxStatus
+
+`ui-combobox-group` groups items, `ui-combobox-group-label` names a
+group, `ui-combobox-separator` adds a visual break,
+`ui-combobox-empty` shows its message when nothing matches, and
+`ui-combobox-status` shows loading or result counts. In the particles
+the list sits in a `ui-scroll-area` inside the content, as the coss
+list renders it.
+
+## Examples
+
+### Disabled
+
+<ComponentPreview name="p-combobox-2" />
+
+### Small Size
+
+<ComponentPreview name="p-combobox-3" />
+
+### Large Size
+
+<ComponentPreview name="p-combobox-4" />
+
+### With Label
+
+<ComponentPreview name="p-combobox-5" />
+
+### Auto Highlight
+
+Automatically highlight the first matching option.
+
+<ComponentPreview name="p-combobox-6" />
+
+### With Clear Button
+
+<ComponentPreview name="p-combobox-7" />
+
+### With Groups
+
+<ComponentPreview name="p-combobox-8" />
+
+### With Multiple Selection
+
+<ComponentPreview name="p-combobox-9" />
+
+### With Start Addon
+
+Display an icon or other element at the start of the input in a `coss-combobox-start-addon`.
+
+<ComponentPreview name="p-combobox-13" />
+
+### With Start Addon - Multiple
+
+Use a `coss-combobox-start-addon` inside the chips to display an icon at the start when using multiple selection.
+
+<ComponentPreview name="p-combobox-14" />
+
+### With Input Inside Popup
+
+<ComponentPreview name="p-combobox-10" />
+
+### With Select-like Button
+
+Give the combobox trigger button the `coss-select-button` class to make it look like a select.
+
+<ComponentPreview name="p-combobox-18" />
+
+### Form Integration
+
+<ComponentPreview name="p-combobox-11" />
+
+### Form Integration - Multiple
+
+<ComponentPreview name="p-combobox-12" />

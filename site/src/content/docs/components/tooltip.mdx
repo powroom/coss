@@ -1,0 +1,150 @@
+---
+title: Tooltip
+description: A popup that appears when an element is hovered or focused, showing a hint for sighted users.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/tooltip
+---
+
+<ComponentPreview name="p-tooltip-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/tooltip
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/tooltip.ts" title="components/ui/coss/tooltip.ts" />
+
+<ComponentSource src="wc/generated/source/tooltip.css" title="components/ui/coss/tooltip.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/tooltip"
+```
+
+```html
+<ui-tooltip>
+  <ui-tooltip-trigger>
+    <ui-button>
+      <button data-variant="outline">Hover me</button>
+    </ui-button>
+  </ui-tooltip-trigger>
+  <ui-tooltip-content>Helpful hint</ui-tooltip-content>
+</ui-tooltip>
+```
+
+The content starts hidden. Hover the trigger, or reach it with Tab,
+to show it. Tooltips group on their own: once one is open, or was open
+less than 400 milliseconds ago, the next one opens at once, so there
+is no provider to wrap them in.
+
+## Anatomy
+
+```html
+<ui-tooltip>
+  <ui-tooltip-trigger>
+    <button></button>
+  </ui-tooltip-trigger>
+  <ui-tooltip-content></ui-tooltip-content>
+</ui-tooltip>
+```
+
+## API Reference
+
+The behaviour comes from UI SDK's [Tooltip](https://ui-sdk.dev/docs/web-components/components/tooltip).
+
+### Tooltip
+
+The `ui-tooltip` root element.
+
+| Attribute | Values | Default |
+| --------- | ------ | ------- |
+| `delay` | Milliseconds the pointer rests before opening | `600` |
+| `close-delay` | Milliseconds before closing after the pointer leaves | `0` |
+| `disabled` | Boolean attribute | `false` |
+| `toggleable` | Boolean attribute: pressing the trigger opens and closes it | `false` |
+| `close-on-press` | `"false"` keeps it open on press | `true` |
+| `type` | `"description"`, `"label"` | Guessed from the trigger |
+| `shortcut` | Keyboard shortcut hint, like `"mod+s"` | |
+| `open` | Property for control; the attribute sets the start | `false` |
+| `default-open` | Boolean attribute | `false` |
+
+Listen for `openchange` on the root; its detail is
+`{ value, reason, event }`, and calling `preventDefault()` cancels
+the change. `openchangecomplete` fires after the animation, with
+`{ value }`.
+
+### TooltipTrigger
+
+`ui-tooltip-trigger`, wrapping the native button or link. Outside a
+tooltip, give it `for` with a tooltip's `id` to show that tooltip,
+and a `payload` (attribute, or property) with the data its content
+shows. The tooltip fires `payloadchange` when the payload changes;
+its detail is `{ value, reason, event }`.
+
+### TooltipContent
+
+`ui-tooltip-content`, the hint itself, with plain text content.
+
+| Attribute | Values | Default |
+| --------- | ------ | ------- |
+| `side` | `"top"`, `"bottom"`, `"left"`, `"right"` | `"top"` |
+| `align` | `"start"`, `"center"`, `"end"` | `"center"` |
+| `side-offset` | Pixels from the trigger | `4` |
+| `align-offset` | Pixels along the trigger | `0` |
+| `collision-padding` | Pixels kept from the window edges | |
+
+## Examples
+
+### Grouped Tooltips
+
+Tooltips group without a provider. Once one is open, moving to the
+next trigger opens its tooltip at once.
+
+<ComponentPreview name="p-tooltip-2" />
+
+### Animated Tooltips
+
+Several triggers can share one tooltip. Give the tooltip an `id`,
+point each trigger at it with `for` and a `payload`, and fill the
+content when `payloadchange` fires:
+
+```ts
+tooltip.addEventListener("payloadchange", (event) => {
+  content.textContent = event.detail.value ?? ""
+})
+```
+
+<ComponentPreview name="p-tooltip-3" />

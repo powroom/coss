@@ -1,0 +1,39 @@
+<ui-input-group>
+  <ui-textarea>
+    <textarea placeholder="Type a message…"></textarea>
+  </ui-textarea>
+  <coss-input-group-addon data-align="block-end">
+    <ui-tooltip>
+      <ui-tooltip-trigger>
+        <ui-button>
+          <button
+            class="rounded-full"
+            aria-label="Voice message"
+            data-size="icon-sm"
+            data-variant="ghost"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-mic" aria-hidden="true"><path d="M12 19v3"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><rect x="9" y="2" width="6" height="13" rx="3"></rect></svg>
+          </button>
+        </ui-button>
+      </ui-tooltip-trigger>
+      <ui-tooltip-content>Record voice message</ui-tooltip-content>
+    </ui-tooltip>
+    <coss-input-group-text class="ms-auto text-muted-foreground text-xs">
+      Press Enter to send
+    </coss-input-group-text>
+    <ui-tooltip>
+      <ui-tooltip-trigger>
+        <ui-button>
+          <button
+            class="rounded-full"
+            aria-label="Send message"
+            data-size="icon-sm"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg>
+          </button>
+        </ui-button>
+      </ui-tooltip-trigger>
+      <ui-tooltip-content>Send</ui-tooltip-content>
+    </ui-tooltip>
+  </coss-input-group-addon>
+</ui-input-group>

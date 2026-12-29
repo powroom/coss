@@ -1,0 +1,195 @@
+---
+title: Autocomplete
+description: An input that suggests options as you type.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/autocomplete
+---
+
+<ComponentPreview name="p-autocomplete-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/autocomplete
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/autocomplete.ts" title="components/ui/coss/autocomplete.ts" />
+
+<ComponentSource src="wc/generated/source/autocomplete.css" title="components/ui/coss/autocomplete.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/autocomplete"
+```
+
+```html
+<ui-autocomplete>
+  <coss-autocomplete-input-group>
+    <ui-autocomplete-input>
+      <input aria-label="Search items" placeholder="Search items…" />
+    </ui-autocomplete-input>
+  </coss-autocomplete-input-group>
+  <ui-autocomplete-content hidden>
+    <ui-autocomplete-list>
+      <ui-autocomplete-item value="apple">Apple</ui-autocomplete-item>
+    </ui-autocomplete-list>
+    <ui-autocomplete-empty>No items found.</ui-autocomplete-empty>
+  </ui-autocomplete-content>
+</ui-autocomplete>
+```
+
+In the particles the list sits in a scroll area inside the content, as
+the coss `AutocompleteList` renders it. The value is the text: anything
+typed is valid, and choosing a suggestion puts its text in the field.
+Each item's `value` is its text; add a `label` when the item shows more
+than the text it fills in, such as a second line.
+
+## API Reference
+
+The behaviour comes from UI SDK's [Autocomplete](https://ui-sdk.dev/docs/web-components/components/autocomplete). The coss look is set with data attributes on the native elements inside the parts.
+
+### Autocomplete
+
+`ui-autocomplete`, the root element. Its value is the field's text.
+
+| Attribute | Values | Default | Description |
+| --------- | ------ | ------- | ----------- |
+| `default-value` | String | | The text at first |
+| `inline-complete` | Boolean attribute | `false` | Typing completes the text with the first suggestion, selected after the caret |
+| `auto-highlight` | Boolean attribute | `false` | Highlights the first suggestion while typing, so Enter can choose it |
+| `data-open-on-input-click` | Boolean attribute | `false` | Pressing the field opens the list before anything is typed |
+| `filter` | `"contains" \| "startsWith" \| "fuzzy" \| "false"` | `"contains"` | How typing narrows the suggestions; `"false"` keeps every written item, for results a script already filtered |
+| `disabled` | Boolean attribute | `false` | Prevents focus and changes |
+| `required` | Boolean attribute | `false` | Blocks form submission while the field is empty |
+| `name` | String | | The name the text submits under |
+
+Listen for `valuechange` (detail `{ value, reason, event, source }`)
+and `openchange` on `ui-autocomplete`. The `value` property reads and
+sets the text. There is no limit prop: to show only the first matches,
+filter and render the list yourself in a `valuechange` listener with
+`filter="false"`, as the With Limit Results and Async Search examples
+do, and say how many more match in a `ui-autocomplete-status`.
+
+### AutocompleteInput
+
+`ui-autocomplete-input`, wrapping the native input. The input gets
+`data-slot="autocomplete-input"`.
+
+| Attribute | On | Values | Default | Description |
+| --------- | --- | ------ | ------- | ----------- |
+| `data-size` | `<input>` | `"sm" \| "default" \| "lg"` | `"default"` | Controls the input size |
+
+Start addons sit in a `coss-autocomplete-start-addon` element inside
+the input group, before the input. A `ui-autocomplete-trigger` part
+adds the chevron button that opens the list, and a
+`ui-autocomplete-clear` part adds the button that clears the text; the
+clear button appears only while there is text to clear.
+
+### AutocompleteContent and AutocompleteList
+
+`ui-autocomplete-content` is the popup, starting with the `hidden`
+attribute. `ui-autocomplete-list` holds the suggestions. `side-offset`
+sets the gap to the input in pixels (default `4`).
+
+### AutocompleteItem
+
+`ui-autocomplete-item`, one suggestion showing its text. It takes the
+text as its `value`, a `label` when its content is not plain text, and
+`disabled` to keep it from being chosen.
+
+### AutocompleteGroup, AutocompleteGroupLabel, AutocompleteSeparator, AutocompleteEmpty and AutocompleteStatus
+
+`ui-autocomplete-group` groups suggestions, `ui-autocomplete-group-label`
+names a group, `ui-autocomplete-separator` adds a visual break,
+`ui-autocomplete-empty` shows its message when nothing matches, and
+`ui-autocomplete-status` shows result counts, loading or errors. In the
+particles the list sits in a `ui-scroll-area` inside the content, as
+the coss list renders it.
+
+## Examples
+
+### Disabled
+
+<ComponentPreview name="p-autocomplete-2" />
+
+### Small Size
+
+<ComponentPreview name="p-autocomplete-3" />
+
+### Large Size
+
+<ComponentPreview name="p-autocomplete-4" />
+
+### With Label
+
+<ComponentPreview name="p-autocomplete-5" />
+
+### Inline Autocomplete
+
+<ComponentPreview name="p-autocomplete-6" />
+
+### Auto Highlight
+
+<ComponentPreview name="p-autocomplete-7" />
+
+### With Clear Button
+
+<ComponentPreview name="p-autocomplete-8" />
+
+### With Trigger and Clear Buttons
+
+<ComponentPreview name="p-autocomplete-9" />
+
+### With Start Addon
+
+Display an icon or other element at the start of the input in a `coss-autocomplete-start-addon`.
+
+<ComponentPreview name="p-autocomplete-14" />
+
+### With Groups
+
+<ComponentPreview name="p-autocomplete-10" />
+
+### With Limit Results
+
+<ComponentPreview name="p-autocomplete-11" />
+
+### Async Search
+
+<ComponentPreview name="p-autocomplete-12" />
+
+### Form Integration
+
+<ComponentPreview name="p-autocomplete-13" />

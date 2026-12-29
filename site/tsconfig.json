@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "noEmit": true,
+    "types": ["node"],
+    "paths": {
+      "@generated/particle-scripts-css": [
+        "./client/stubs/particle-scripts-css.d.ts"
+      ],
+      "@generated/particles-index.json": [
+        "./client/stubs/particles-index.d.ts"
+      ],
+      "@generated/preview-groups": ["./client/stubs/preview-groups.d.ts"],
+      "@generated/*": ["./generated/*"],
+      "@repo/*": ["../*"]
+    },
+    "allowImportingTsExtensions": true
+  },
+  "include": ["client/**/*.ts", "lib/**/*.ts", "worker.ts", "../css.d.ts"],
+  "exclude": ["node_modules", "src", "scripts"]
+}

@@ -1,0 +1,121 @@
+---
+title: Alert
+description: A callout for displaying important information.
+---
+
+<ComponentPreview name="p-alert-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/alert
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/alert.ts" title="components/ui/coss/alert.ts" />
+
+<ComponentSource src="wc/generated/source/alert.css" title="components/ui/coss/alert.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/alert"
+```
+
+```html
+<coss-alert>
+  <coss-alert-title>Heads up!</coss-alert-title>
+  <coss-alert-description>
+    You can add components and dependencies to your app using the cli.
+  </coss-alert-description>
+</coss-alert>
+```
+
+## Anatomy
+
+```html
+<coss-alert>
+  <svg>…</svg>
+  <coss-alert-title></coss-alert-title>
+  <coss-alert-description></coss-alert-description>
+  <coss-alert-action></coss-alert-action>
+</coss-alert>
+```
+
+The icon and the action container are optional. Action buttons go
+inside `coss-alert-action`, and position to the right on larger
+screens.
+
+## API Reference
+
+### Alert
+
+The `coss-alert` root element. It has `role="alert"`.
+
+| Attribute | Values                                             | Default     |
+| --------- | -------------------------------------------------- | ----------- |
+| `data-variant` | `"default"`, `"error"`, `"info"`, `"success"`, `"warning"` | `"default"` |
+
+Omit `data-variant` for the default variant.
+
+### AlertTitle
+
+`coss-alert-title`, the title text.
+
+### AlertDescription
+
+`coss-alert-description`, the description text, in muted foreground
+color.
+
+### AlertAction
+
+`coss-alert-action`, the container for action buttons.
+
+## Examples
+
+### With Icon
+
+<ComponentPreview name="p-alert-2" />
+
+### With Icon and Action Buttons
+
+<ComponentPreview name="p-alert-3" />
+
+### Info Alert
+
+<ComponentPreview name="p-alert-4" />
+
+### Success Alert
+
+<ComponentPreview name="p-alert-5" />
+
+### Warning Alert
+
+<ComponentPreview name="p-alert-6" />
+
+### Error Alert
+
+<ComponentPreview name="p-alert-7" />

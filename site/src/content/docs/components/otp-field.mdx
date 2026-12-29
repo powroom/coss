@@ -1,0 +1,150 @@
+---
+title: OTP Field
+description: A segmented input for one-time passwords and verification codes.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/otp-input
+---
+
+<ComponentPreview name="p-otp-field-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/otp-field
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/otp-field.ts" title="components/ui/coss/otp-field.ts" />
+
+<ComponentSource src="wc/generated/source/otp-field.css" title="components/ui/coss/otp-field.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/otp-field"
+```
+
+```html
+<ui-field>
+  <ui-field-label>Verification code</ui-field-label>
+  <ui-otp-input max-length="6">
+    <ui-otp-input-group>
+      <ui-otp-input-slot aria-label="Character 1 of 6"></ui-otp-input-slot>
+    </ui-otp-input-group>
+  </ui-otp-input>
+</ui-field>
+```
+
+One invisible field holds the code and the slots only show it, so
+write one `ui-otp-input-slot` per character in a group, with a
+`ui-otp-input-separator` between groups. Name the slots with
+`aria-label`; the field label names the field itself. An empty slot
+shows any text you write in it, which is how the placeholder hints
+example gets its bullets.
+
+## API Reference
+
+The behaviour comes from UI SDK's [OTP Input](https://ui-sdk.dev/docs/web-components/components/otp-input). The coss look is set with data attributes on the root.
+
+### OTPField
+
+`ui-otp-input`, the root element. Its value is the code as one string;
+`valuechange` carries it during typing and `valuecommit` once every
+slot is filled.
+
+| Attribute | Values | Default | Description |
+| --------- | ------ | ------- | ----------- |
+| `max-length` | Number | | How many characters the code has, one slot each |
+| `default-value` | String | | The code at first |
+| `pattern` | `"digits" \| "letters" \| "alphanumeric"` or a regular expression source | `"digits"` | Which characters are accepted; anything else typed or pasted is ignored |
+| `input-mode` | `"decimal" \| "numeric" \| "tel" \| "text" \| "none"` | | The touch keyboard shown |
+| `masked` | Boolean attribute | `false` | Shows bullets instead of characters |
+| `data-size` | `"sm" \| "default" \| "lg"` | `"default"` | Controls the slot size |
+| `disabled` | Boolean attribute | `false` | The code cannot be focused or changed, and submits nothing |
+| `required` | Boolean attribute | `false` | Blocks form submission until every slot is filled |
+| `name` | String | | The name the code submits under |
+
+There is no normalize hook: a pattern is how accepted characters are
+limited, as the Custom Normalization example does with `pattern="[0-3]"`.
+Rejected characters change nothing and fire no event, so feedback for
+them listens for `keydown` and `paste` on the root element, as that
+example's script does. To show your own error under the field, set the
+`invalid` attribute on the surrounding `ui-field` and write a
+`ui-field-error` inside it, as the Auto Validation example does.
+
+### OTPFieldInput
+
+`ui-otp-input-slot`, one per character, in order, inside a
+`ui-otp-input-group`. Give each an `aria-label` like "Character 2 of 6".
+
+### OTPFieldSeparator
+
+`ui-otp-input-separator` between two groups, drawn as a dash.
+
+## Examples
+
+### Large
+
+<ComponentPreview name="p-otp-field-2" />
+
+### With Separator
+
+<ComponentPreview name="p-otp-field-3" />
+
+### With Label
+
+<ComponentPreview name="p-otp-field-4" />
+
+### Custom normalization
+
+<ComponentPreview name="p-otp-field-6" />
+
+### Auto Validation
+
+<ComponentPreview name="p-otp-field-7" />
+
+### Alphanumeric
+
+<ComponentPreview name="p-otp-field-8" />
+
+### Placeholder hints
+
+<ComponentPreview name="p-otp-field-9" />
+
+### Masked entry
+
+<ComponentPreview name="p-otp-field-10" />
+
+## Changelog
+
+- [Apr 14, 2026](/docs/changelog#otp-field), `input-otp.tsx` removed in favor of `otp-field.tsx` (`@coss/otp-field`)

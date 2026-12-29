@@ -1,0 +1,40 @@
+<ui-tabs default-value="tab-1">
+  <div class="border-b">
+    <ui-tabs-list data-variant="underline">
+      <ui-tabs-tab value="tab-1">
+        <button type="button">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-house" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"></path><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+          Overview
+        </button>
+      </ui-tabs-tab>
+      <ui-tabs-tab value="tab-2">
+        <button type="button">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-panels-top-left" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"></rect><path d="M3 9h18"></path><path d="M9 21V9"></path></svg>
+          Projects
+        </button>
+      </ui-tabs-tab>
+      <ui-tabs-tab value="tab-3">
+        <button type="button">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-settings" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"></path><circle cx="12" cy="12" r="3"></circle></svg>
+          Settings
+        </button>
+      </ui-tabs-tab>
+      <ui-tabs-indicator></ui-tabs-indicator>
+    </ui-tabs-list>
+  </div>
+  <ui-tabs-panel value="tab-1">
+    <p class="p-4 text-center text-muted-foreground text-xs">
+      Overview content
+    </p>
+  </ui-tabs-panel>
+  <ui-tabs-panel value="tab-2" hidden>
+    <p class="p-4 text-center text-muted-foreground text-xs">
+      Projects content
+    </p>
+  </ui-tabs-panel>
+  <ui-tabs-panel value="tab-3" hidden>
+    <p class="p-4 text-center text-muted-foreground text-xs">
+      Settings content
+    </p>
+  </ui-tabs-panel>
+</ui-tabs>

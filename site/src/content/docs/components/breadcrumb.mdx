@@ -1,0 +1,143 @@
+---
+title: Breadcrumb
+description: Displays the path to the current resource using a hierarchy of links.
+---
+
+<ComponentPreview name="p-breadcrumb-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/breadcrumb
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/breadcrumb.ts" title="components/ui/coss/breadcrumb.ts" />
+
+<ComponentSource src="wc/generated/source/breadcrumb.css" title="components/ui/coss/breadcrumb.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+Most of a breadcrumb keeps its native semantics, so you write the
+`data-slot` attributes yourself. Only the current page
+(`coss-breadcrumb-page`, which sets `aria-current="page"`) and the
+ellipsis (`coss-breadcrumb-ellipsis`) are elements:
+
+```ts
+import "@/components/ui/coss/breadcrumb"
+```
+
+```html
+<nav aria-label="breadcrumb" data-slot="breadcrumb">
+  <ol data-slot="breadcrumb-list">
+    <li data-slot="breadcrumb-item">
+      <a data-slot="breadcrumb-link" href="/">Home</a>
+    </li>
+    <li aria-hidden="true" data-slot="breadcrumb-separator" role="presentation">
+      <svg>…</svg>
+    </li>
+    <li data-slot="breadcrumb-item">
+      <coss-breadcrumb-ellipsis>
+        <svg>…</svg>
+        <span class="sr-only">More</span>
+      </coss-breadcrumb-ellipsis>
+    </li>
+    <li data-slot="breadcrumb-item">
+      <a data-slot="breadcrumb-link" href="/components">Components</a>
+    </li>
+    <li aria-hidden="true" data-slot="breadcrumb-separator" role="presentation">
+      <svg>…</svg>
+    </li>
+    <li data-slot="breadcrumb-item">
+      <coss-breadcrumb-page>Breadcrumb</coss-breadcrumb-page>
+    </li>
+  </ol>
+</nav>
+```
+
+## Anatomy
+
+```html
+<nav aria-label="breadcrumb" data-slot="breadcrumb">
+  <ol data-slot="breadcrumb-list">
+    <li data-slot="breadcrumb-item">
+      <a data-slot="breadcrumb-link" href="/"></a>
+    </li>
+    <li
+      aria-hidden="true"
+      data-slot="breadcrumb-separator"
+      role="presentation"
+    ></li>
+    <li data-slot="breadcrumb-item">
+      <coss-breadcrumb-page></coss-breadcrumb-page>
+    </li>
+  </ol>
+</nav>
+```
+
+## API Reference
+
+### Breadcrumb
+
+A native `<nav aria-label="breadcrumb" data-slot="breadcrumb">`. Write
+both attributes yourself.
+
+### BreadcrumbList
+
+A native `<ol data-slot="breadcrumb-list">`.
+
+### BreadcrumbItem
+
+A native `<li data-slot="breadcrumb-item">`.
+
+### BreadcrumbLink
+
+A native `<a data-slot="breadcrumb-link" href="…">`.
+
+### BreadcrumbPage
+
+The `coss-breadcrumb-page` element. It sets `aria-current="page"` and
+represents the current page, non-interactively.
+
+### BreadcrumbSeparator
+
+A native `<li>` separator. Write `data-slot="breadcrumb-separator"`,
+`aria-hidden="true"` and `role="presentation"` on it yourself, and put
+a chevron icon (or custom text) inside. The chevron needs
+`rtl:rotate-180` so it follows the reading direction.
+
+### BreadcrumbEllipsis
+
+The `coss-breadcrumb-ellipsis` element, with `role="presentation"`
+and `aria-hidden`. Put the ellipsis icon and a visually hidden "More"
+label inside it. Inside a menu trigger, the hidden label is dropped
+because the button carries its own `aria-label`.
+
+## Examples
+
+### With custom separator
+
+<ComponentPreview name="p-breadcrumb-2" />

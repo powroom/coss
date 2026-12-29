@@ -1,0 +1,40 @@
+<ui-combobox auto-highlight>
+  <ui-combobox-trigger>
+    <button class="coss-select-button" data-placeholder="">
+      <span>Select timezone</span>
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevrons-up-down" aria-hidden="true"><path d="m7 15 5 5 5-5"></path><path d="m7 9 5-5 5 5"></path></svg>
+    </button>
+  </ui-combobox-trigger>
+  <ui-combobox-content hidden aria-label="Select timezone">
+    <div class="border-b p-2">
+      <coss-combobox-input-group>
+        <coss-combobox-start-addon aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+        </coss-combobox-start-addon>
+        <ui-combobox-input>
+          <input
+            autofocus
+            class="rounded-md before:rounded-[calc(var(--radius-md)-1px)]"
+            placeholder="e.g. Europe/London"
+          />
+        </ui-combobox-input>
+      </coss-combobox-input-group>
+    </div>
+    <ui-scroll-area
+      data-overscroll-contain
+      data-scrollbar-gutter
+      data-scroll-fade
+    >
+      <ui-scroll-area-viewport>
+        <ui-scroll-area-content>
+          <ui-combobox-list></ui-combobox-list>
+          <ui-combobox-empty>No timezones found.</ui-combobox-empty>
+          <ui-combobox-status></ui-combobox-status>
+        </ui-scroll-area-content>
+      </ui-scroll-area-viewport>
+      <ui-scroll-area-scrollbar orientation="vertical">
+        <ui-scroll-area-thumb></ui-scroll-area-thumb>
+      </ui-scroll-area-scrollbar>
+    </ui-scroll-area>
+  </ui-combobox-content>
+</ui-combobox>

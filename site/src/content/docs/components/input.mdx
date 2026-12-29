@@ -1,0 +1,119 @@
+---
+title: Input
+description: A native input element.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/input
+---
+
+<ComponentPreview name="p-input-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/input
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/input.ts" title="components/ui/coss/input.ts" />
+
+<ComponentSource src="wc/generated/source/input.css" title="components/ui/coss/input.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/input"
+```
+
+```html
+<ui-input>
+  <input placeholder="Enter text" type="text" />
+</ui-input>
+```
+
+Put native attributes such as `type`, `placeholder` and `autocomplete` on the inner `<input>`. The look is set on `<ui-input>`.
+
+## API Reference
+
+The behaviour comes from UI SDK's [Input](https://ui-sdk.dev/docs/web-components/components/input). The coss look is set with data attributes on `<ui-input>`.
+
+### Attributes
+
+| Attribute       | On          | Values                                  | Default     | Description                                     |
+| --------------- | ----------- | --------------------------------------- | ----------- | ----------------------------------------------- |
+| `data-size`     | `<ui-input>` | `"sm" \| "default" \| "lg"`           | `"default"` | Controls the input height                       |
+| `data-unstyled` | `<ui-input>` | `boolean`                               | -           | Removes the wrapper styling (border, shadow)    |
+| `disabled`      | `<ui-input>` | `boolean`                               | -           | Prevents editing and leaves the tab order       |
+| `readonly`      | `<ui-input>` | `boolean`                               | -           | Makes the field read-only                       |
+| `required`      | `<ui-input>` | `boolean`                               | -           | Marks the field required                        |
+| `value`         | `<ui-input>` | `string`                                | -           | The current value, for a controlled field       |
+| `default-value` | `<ui-input>` | `string`                                | -           | The value it starts with; a form reset returns  |
+
+### Events
+
+| Event         | On           | Description                                                                                 |
+| ------------- | ------------ | ------------------------------------------------------------------------------------------- |
+| `valuechange` | `<ui-input>` | Fires when the user changes the value. `event.detail` has the `value` and the `reason`; calling `event.preventDefault()` rejects the change |
+
+Native `input` events on the inner `<input>` work as usual.
+
+## Examples
+
+For accessible labelling and validation, wrap inputs in a [Field](/docs/components/field). See some [related examples](/docs/components/field).
+
+### Small Size
+
+<ComponentPreview name="p-input-2" />
+
+### Large Size
+
+<ComponentPreview name="p-input-3" />
+
+### Disabled
+
+<ComponentPreview name="p-input-4" />
+
+### File
+
+<ComponentPreview name="p-input-5" />
+
+### With Label
+
+<ComponentPreview name="p-input-6" />
+
+### With Button
+
+<ComponentPreview name="p-input-7" />
+
+### Form Integration
+
+<ComponentPreview name="p-form-1" />

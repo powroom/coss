@@ -1,0 +1,124 @@
+---
+title: Textarea
+description: A native textarea element.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/textarea
+---
+
+<ComponentPreview name="p-textarea-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/textarea
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/textarea.ts" title="components/ui/coss/textarea.ts" />
+
+<ComponentSource src="wc/generated/source/textarea.css" title="components/ui/coss/textarea.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/textarea"
+```
+
+```html
+<ui-textarea>
+  <textarea placeholder="Type your message here"></textarea>
+</ui-textarea>
+```
+
+Put native attributes such as `placeholder`, `rows` and `maxlength` on the inner `<textarea>`. The look is set on `<ui-textarea>`.
+
+## Field Integration
+
+Wrap the textarea in a [Field](/docs/components/field) to label it and show validation errors. The field finds the textarea itself, so no extra wiring is needed.
+
+```html
+<ui-field>
+  <ui-field-label>Bio</ui-field-label>
+  <ui-textarea>
+    <textarea placeholder="Tell us about yourself…"></textarea>
+  </ui-textarea>
+  <ui-field-description>Write a short bio.</ui-field-description>
+  <ui-field-error>This field is required.</ui-field-error>
+</ui-field>
+```
+
+## API Reference
+
+The behaviour comes from UI SDK's [Textarea](https://ui-sdk.dev/docs/web-components/components/textarea). The coss look is set with data attributes on `<ui-textarea>`.
+
+### Attributes
+
+| Attribute       | On             | Values                                  | Default     | Description                                  |
+| --------------- | -------------- | --------------------------------------- | ----------- | -------------------------------------------- |
+| `data-size`     | `<ui-textarea>` | `"sm" \| "default" \| "lg"`           | `"default"` | Controls the textarea padding                |
+| `data-unstyled` | `<ui-textarea>` | `boolean`                               | -           | Removes the wrapper styling (border, shadow) |
+| `disabled`      | `<ui-textarea>` | `boolean`                               | -           | Prevents editing and leaves the tab order    |
+| `readonly`      | `<ui-textarea>` | `boolean`                               | -           | Makes the field read-only                    |
+| `required`      | `<ui-textarea>` | `boolean`                               | -           | Marks the field required                     |
+| `value`         | `<ui-textarea>` | `string`                                | -           | The current value, for a controlled field    |
+| `default-value` | `<ui-textarea>` | `string`                                | -           | The value it starts with; a form reset returns |
+
+### Events
+
+| Event         | On              | Description                                                                                 |
+| ------------- | --------------- | ------------------------------------------------------------------------------------------- |
+| `valuechange` | `<ui-textarea>` | Fires when the user changes the value. `event.detail` has the `value` and the `reason`; calling `event.preventDefault()` rejects the change |
+
+Native `input` events on the inner `<textarea>` work as usual.
+
+## Examples
+
+### Small Size
+
+<ComponentPreview name="p-textarea-2" />
+
+### Large Size
+
+<ComponentPreview name="p-textarea-3" />
+
+### Disabled
+
+<ComponentPreview name="p-textarea-4" />
+
+### With Label
+
+<ComponentPreview name="p-textarea-5" />
+
+### Form Integration
+
+<ComponentPreview name="p-textarea-6" />

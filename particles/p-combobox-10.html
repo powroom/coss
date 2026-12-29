@@ -1,0 +1,820 @@
+<ui-combobox default-value="">
+  <ui-combobox-trigger>
+    <button
+      class="coss-button w-full justify-between font-normal"
+      data-variant="outline"
+    >
+      <span>Select country</span>
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevrons-up-down -me-1!" aria-hidden="true"><path d="m7 15 5 5 5-5"></path><path d="m7 9 5-5 5 5"></path></svg>
+    </button>
+  </ui-combobox-trigger>
+  <ui-combobox-content hidden aria-label="Select country">
+    <div class="border-b p-2">
+      <coss-combobox-input-group>
+        <coss-combobox-start-addon aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+        </coss-combobox-start-addon>
+        <ui-combobox-input>
+          <input
+            autofocus
+            class="rounded-md before:rounded-[calc(var(--radius-md)-1px)]"
+            placeholder="e.g. United Kingdom"
+          />
+        </ui-combobox-input>
+      </coss-combobox-input-group>
+    </div>
+    <ui-scroll-area
+      data-overscroll-contain
+      data-scrollbar-gutter
+      data-scroll-fade
+    >
+      <ui-scroll-area-viewport>
+        <ui-scroll-area-content>
+          <ui-combobox-list>
+            <ui-combobox-item value="" label="Select country">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Select country</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="afghanistan" label="Afghanistan">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Afghanistan</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="albania" label="Albania">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Albania</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="algeria" label="Algeria">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Algeria</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="andorra" label="Andorra">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Andorra</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="angola" label="Angola">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Angola</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="argentina" label="Argentina">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Argentina</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="armenia" label="Armenia">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Armenia</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="australia" label="Australia">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Australia</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="austria" label="Austria">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Austria</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="azerbaijan" label="Azerbaijan">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Azerbaijan</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="bahamas" label="Bahamas">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Bahamas</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="bahrain" label="Bahrain">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Bahrain</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="bangladesh" label="Bangladesh">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Bangladesh</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="barbados" label="Barbados">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Barbados</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="belarus" label="Belarus">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Belarus</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="belgium" label="Belgium">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Belgium</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="belize" label="Belize">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Belize</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="benin" label="Benin">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Benin</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="bhutan" label="Bhutan">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Bhutan</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="bolivia" label="Bolivia">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Bolivia</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item
+              value="bosnia-and-herzegovina"
+              label="Bosnia and Herzegovina"
+            >
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>
+                Bosnia and Herzegovina
+              </ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="botswana" label="Botswana">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Botswana</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="brazil" label="Brazil">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Brazil</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="brunei" label="Brunei">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Brunei</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="bulgaria" label="Bulgaria">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Bulgaria</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="burkina-faso" label="Burkina Faso">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Burkina Faso</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="burundi" label="Burundi">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Burundi</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="cambodia" label="Cambodia">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Cambodia</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="cameroon" label="Cameroon">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Cameroon</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="canada" label="Canada">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Canada</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="cape-verde" label="Cape Verde">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Cape Verde</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item
+              value="central-african-republic"
+              label="Central African Republic"
+            >
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>
+                Central African Republic
+              </ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="chad" label="Chad">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Chad</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="chile" label="Chile">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Chile</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="china" label="China">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>China</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="colombia" label="Colombia">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Colombia</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="comoros" label="Comoros">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Comoros</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="congo" label="Congo">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Congo</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="costa-rica" label="Costa Rica">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Costa Rica</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="croatia" label="Croatia">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Croatia</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="cuba" label="Cuba">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Cuba</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="cyprus" label="Cyprus">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Cyprus</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="czech-republic" label="Czech Republic">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Czech Republic</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="denmark" label="Denmark">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Denmark</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="djibouti" label="Djibouti">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Djibouti</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="dominica" label="Dominica">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Dominica</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item
+              value="dominican-republic"
+              label="Dominican Republic"
+            >
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Dominican Republic</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="ecuador" label="Ecuador">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Ecuador</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="egypt" label="Egypt">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Egypt</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="el-salvador" label="El Salvador">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>El Salvador</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item
+              value="equatorial-guinea"
+              label="Equatorial Guinea"
+            >
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Equatorial Guinea</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="eritrea" label="Eritrea">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Eritrea</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="estonia" label="Estonia">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Estonia</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="ethiopia" label="Ethiopia">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Ethiopia</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="fiji" label="Fiji">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Fiji</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="finland" label="Finland">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Finland</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="france" label="France">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>France</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="gabon" label="Gabon">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Gabon</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="gambia" label="Gambia">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Gambia</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="georgia" label="Georgia">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Georgia</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="germany" label="Germany">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Germany</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="ghana" label="Ghana">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Ghana</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="greece" label="Greece">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Greece</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="grenada" label="Grenada">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Grenada</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="guatemala" label="Guatemala">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Guatemala</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="guinea" label="Guinea">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Guinea</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="guinea-bissau" label="Guinea-Bissau">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Guinea-Bissau</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="guyana" label="Guyana">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Guyana</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="haiti" label="Haiti">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Haiti</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="honduras" label="Honduras">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Honduras</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="hungary" label="Hungary">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Hungary</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="iceland" label="Iceland">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Iceland</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="india" label="India">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>India</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="indonesia" label="Indonesia">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Indonesia</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="iran" label="Iran">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Iran</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="iraq" label="Iraq">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Iraq</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="ireland" label="Ireland">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Ireland</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="israel" label="Israel">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Israel</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="italy" label="Italy">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Italy</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="jamaica" label="Jamaica">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Jamaica</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="japan" label="Japan">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Japan</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="jordan" label="Jordan">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Jordan</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="kazakhstan" label="Kazakhstan">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Kazakhstan</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="kenya" label="Kenya">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Kenya</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="kuwait" label="Kuwait">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Kuwait</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="kyrgyzstan" label="Kyrgyzstan">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Kyrgyzstan</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="laos" label="Laos">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Laos</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="latvia" label="Latvia">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Latvia</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="lebanon" label="Lebanon">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Lebanon</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="lesotho" label="Lesotho">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Lesotho</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="liberia" label="Liberia">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Liberia</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="libya" label="Libya">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Libya</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="liechtenstein" label="Liechtenstein">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Liechtenstein</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="lithuania" label="Lithuania">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Lithuania</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="luxembourg" label="Luxembourg">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Luxembourg</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="madagascar" label="Madagascar">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Madagascar</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="malawi" label="Malawi">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Malawi</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="malaysia" label="Malaysia">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Malaysia</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="maldives" label="Maldives">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Maldives</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="mali" label="Mali">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Mali</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="malta" label="Malta">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Malta</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="marshall-islands" label="Marshall Islands">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Marshall Islands</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="mauritania" label="Mauritania">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Mauritania</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="mauritius" label="Mauritius">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Mauritius</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="mexico" label="Mexico">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Mexico</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="micronesia" label="Micronesia">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Micronesia</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="moldova" label="Moldova">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Moldova</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="monaco" label="Monaco">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Monaco</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="mongolia" label="Mongolia">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Mongolia</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="montenegro" label="Montenegro">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Montenegro</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="morocco" label="Morocco">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Morocco</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="mozambique" label="Mozambique">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Mozambique</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="myanmar" label="Myanmar">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Myanmar</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="namibia" label="Namibia">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Namibia</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="nauru" label="Nauru">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Nauru</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="nepal" label="Nepal">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Nepal</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="netherlands" label="Netherlands">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Netherlands</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="new-zealand" label="New Zealand">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>New Zealand</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="nicaragua" label="Nicaragua">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Nicaragua</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="niger" label="Niger">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Niger</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="nigeria" label="Nigeria">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Nigeria</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="north-korea" label="North Korea">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>North Korea</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="north-macedonia" label="North Macedonia">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>North Macedonia</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="norway" label="Norway">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Norway</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="oman" label="Oman">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Oman</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="pakistan" label="Pakistan">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Pakistan</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="palau" label="Palau">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Palau</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="palestine" label="Palestine">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Palestine</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="panama" label="Panama">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Panama</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="papua-new-guinea" label="Papua New Guinea">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Papua New Guinea</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="paraguay" label="Paraguay">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Paraguay</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="peru" label="Peru">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Peru</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="philippines" label="Philippines">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Philippines</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="poland" label="Poland">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Poland</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="portugal" label="Portugal">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Portugal</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="qatar" label="Qatar">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Qatar</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="romania" label="Romania">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Romania</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="russia" label="Russia">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Russia</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="rwanda" label="Rwanda">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Rwanda</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="samoa" label="Samoa">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Samoa</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="san-marino" label="San Marino">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>San Marino</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="saudi-arabia" label="Saudi Arabia">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Saudi Arabia</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="senegal" label="Senegal">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Senegal</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="serbia" label="Serbia">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Serbia</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="seychelles" label="Seychelles">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Seychelles</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="sierra-leone" label="Sierra Leone">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Sierra Leone</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="singapore" label="Singapore">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Singapore</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="slovakia" label="Slovakia">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Slovakia</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="slovenia" label="Slovenia">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Slovenia</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="solomon-islands" label="Solomon Islands">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Solomon Islands</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="somalia" label="Somalia">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Somalia</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="south-africa" label="South Africa">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>South Africa</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="south-korea" label="South Korea">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>South Korea</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="south-sudan" label="South Sudan">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>South Sudan</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="spain" label="Spain">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Spain</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="sri-lanka" label="Sri Lanka">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Sri Lanka</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="sudan" label="Sudan">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Sudan</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="suriname" label="Suriname">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Suriname</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="sweden" label="Sweden">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Sweden</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="switzerland" label="Switzerland">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Switzerland</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="syria" label="Syria">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Syria</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="taiwan" label="Taiwan">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Taiwan</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="tajikistan" label="Tajikistan">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Tajikistan</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="tanzania" label="Tanzania">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Tanzania</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="thailand" label="Thailand">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Thailand</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="timor-leste" label="Timor-Leste">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Timor-Leste</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="togo" label="Togo">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Togo</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="tonga" label="Tonga">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Tonga</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item
+              value="trinidad-and-tobago"
+              label="Trinidad and Tobago"
+            >
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Trinidad and Tobago</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="tunisia" label="Tunisia">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Tunisia</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="turkey" label="Turkey">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Turkey</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="turkmenistan" label="Turkmenistan">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Turkmenistan</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="tuvalu" label="Tuvalu">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Tuvalu</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="uganda" label="Uganda">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Uganda</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="ukraine" label="Ukraine">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Ukraine</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item
+              value="united-arab-emirates"
+              label="United Arab Emirates"
+            >
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>
+                United Arab Emirates
+              </ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="united-kingdom" label="United Kingdom">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>United Kingdom</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="united-states" label="United States">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>United States</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="uruguay" label="Uruguay">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Uruguay</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="uzbekistan" label="Uzbekistan">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Uzbekistan</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="vanuatu" label="Vanuatu">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Vanuatu</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="vatican-city" label="Vatican City">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Vatican City</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="venezuela" label="Venezuela">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Venezuela</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="vietnam" label="Vietnam">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Vietnam</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="yemen" label="Yemen">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Yemen</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="zambia" label="Zambia">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Zambia</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="zimbabwe" label="Zimbabwe">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Zimbabwe</ui-combobox-item-text>
+            </ui-combobox-item>
+          </ui-combobox-list>
+          <ui-combobox-empty>No countries found.</ui-combobox-empty>
+          <ui-combobox-status></ui-combobox-status>
+        </ui-scroll-area-content>
+      </ui-scroll-area-viewport>
+      <ui-scroll-area-scrollbar orientation="vertical">
+        <ui-scroll-area-thumb></ui-scroll-area-thumb>
+      </ui-scroll-area-scrollbar>
+    </ui-scroll-area>
+  </ui-combobox-content>
+</ui-combobox>

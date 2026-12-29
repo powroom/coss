@@ -1,0 +1,286 @@
+---
+title: Calendar
+description: A date picker component with range and multi-select support.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/calendar
+---
+
+<ComponentPreview name="p-calendar-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/calendar
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/calendar.ts" title="components/ui/coss/calendar.ts" />
+
+<ComponentSource src="wc/generated/source/calendar.css" title="components/ui/coss/calendar.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/calendar"
+```
+
+```html
+<ui-calendar>
+  <ui-calendar-previous>
+    <button aria-label="Go to the Previous Month">
+      <svg>…</svg>
+    </button>
+  </ui-calendar-previous>
+  <ui-calendar-heading></ui-calendar-heading>
+  <ui-calendar-next>
+    <button aria-label="Go to the Next Month">
+      <svg>…</svg>
+    </button>
+  </ui-calendar-next>
+  <ui-calendar-grid>
+    <ui-calendar-weekdays>
+      <template>
+        <ui-calendar-weekday></ui-calendar-weekday>
+      </template>
+    </ui-calendar-weekdays>
+    <ui-calendar-weeks>
+      <template>
+        <ui-calendar-day></ui-calendar-day>
+      </template>
+    </ui-calendar-weeks>
+  </ui-calendar-grid>
+</ui-calendar>
+```
+
+An empty `<ui-calendar>` renders the same structure for you. Write
+the parts out when you need icons in the navigation buttons, custom
+day content, dropdowns, or more than one month.
+
+Dates are ISO strings (`2026-09-18`). Listen for `valuechange` on the
+root; its detail is `{ value }`, a string in single mode, a list in
+multiple mode, and `[start, end]` in range mode (fired once both ends
+are picked). Set the `value` property to control the selection, and
+the `month` property (`"2026-09"`) to control the month shown. The
+`@ui-sdk/core/date` helpers (`todayDate`, `addDays`, `addMonths`,
+`formatDate`, …) work with the same strings.
+
+## Anatomy
+
+```html
+<ui-calendar>
+  <ui-calendar-previous>
+    <button></button>
+  </ui-calendar-previous>
+  <ui-calendar-heading></ui-calendar-heading>
+  <ui-calendar-next>
+    <button></button>
+  </ui-calendar-next>
+  <ui-calendar-grid>
+    <ui-calendar-weekdays>
+      <template>
+        <ui-calendar-weekday></ui-calendar-weekday>
+      </template>
+    </ui-calendar-weekdays>
+    <ui-calendar-weeks>
+      <template>
+        <ui-calendar-day></ui-calendar-day>
+      </template>
+    </ui-calendar-weeks>
+  </ui-calendar-grid>
+</ui-calendar>
+```
+
+With several months, put each grid in a `coss-calendar-month` with its
+own `coss-calendar-caption`, which shows the name of its month. Give
+each grid its `offset`, and keep the heading for screen readers:
+
+```html
+<ui-calendar months="2" page-by="page">
+  <ui-calendar-previous>
+    <button></button>
+  </ui-calendar-previous>
+  <ui-calendar-heading class="sr-only"></ui-calendar-heading>
+  <ui-calendar-next>
+    <button></button>
+  </ui-calendar-next>
+  <coss-calendar-months>
+    <coss-calendar-month>
+      <coss-calendar-caption></coss-calendar-caption>
+      <ui-calendar-grid offset="0"></ui-calendar-grid>
+    </coss-calendar-month>
+    <coss-calendar-month>
+      <coss-calendar-caption></coss-calendar-caption>
+      <ui-calendar-grid offset="1"></ui-calendar-grid>
+    </coss-calendar-month>
+  </coss-calendar-months>
+</ui-calendar>
+```
+
+With dropdowns, `coss-calendar-dropdowns` takes the place of the
+heading:
+
+```html
+<ui-calendar month-format="short">
+  <ui-calendar-previous>
+    <button></button>
+  </ui-calendar-previous>
+  <ui-calendar-heading class="sr-only"></ui-calendar-heading>
+  <ui-calendar-next>
+    <button></button>
+  </ui-calendar-next>
+  <coss-calendar-dropdowns>
+    <ui-calendar-month-select>
+      <select></select>
+      <svg>…</svg>
+    </ui-calendar-month-select>
+    <ui-calendar-year-select>
+      <select></select>
+      <svg>…</svg>
+    </ui-calendar-year-select>
+  </coss-calendar-dropdowns>
+  <ui-calendar-grid></ui-calendar-grid>
+</ui-calendar>
+```
+
+Each day is a button with `data-slot="calendar-day"` and a `value`
+attribute with its ISO date. Selection and range state show as
+`data-selected`, `data-range-start`, `data-range-middle` and
+`data-range-end` attributes.
+
+## API Reference
+
+### Calendar
+
+The `ui-calendar` root element.
+
+| Attribute | Values | Default |
+| --------- | ------ | ------- |
+| `mode` | `"single"`, `"multiple"`, `"range"` | `"single"` |
+| `value` | Property: ISO date, list of dates, `[start, end]`, or `null` | |
+| `default-value` | ISO date(s), comma-separated | |
+| `default-month` | `"YYYY-MM"` | Selected date's month, else today |
+| `min` | Earliest selectable ISO date; navigation stops at its month | |
+| `max` | Latest selectable ISO date; navigation stops at its month | |
+| `deselectable` | Boolean attribute: pressing the selected date clears it, in single mode | `false` |
+| `months` | Number of months shown side by side | `1` |
+| `page-by` | `"month"`, `"page"` | `"month"` |
+| `show-outside-days` | Boolean attribute (`="false"` hides them) | Shown |
+| `fixed-weeks` | Boolean attribute: every month shows six weeks (`="false"` turns it off) | `true` |
+| `week-starts-on` | `0`–`6` | Locale default |
+| `weekday-format` | `"long"`, `"short"`, `"two-letter"`, `"narrow"` | `"short"` |
+| `month-format` | `"long"`, `"short"`, `"narrow"`: the heading and the month dropdown | `"long"` |
+| `locale` | Language tag | Page language |
+| `allow-unavailable` | Boolean attribute: a range may span unavailable dates | `false` |
+| `min-days`, `max-days` | Range length limits, counting both ends | |
+| `show-week-numbers` | Boolean attribute; also the `showWeekNumbers` property | `false` |
+
+With `show-week-numbers`, each week row gains a leading cell with its
+week number and the weekday row gains an empty header cell. The first
+week of a year is the week containing January 1st, counting weeks from
+the calendar's first weekday, so the numbers are ISO week numbers only
+when weeks start on Monday.
+
+Unavailable dates are set with the `unavailable` property: ISO dates,
+`{ from, to }`, `{ weekday: [0, 6] }`, `{ before }`, `{ after }`, or a
+function `(date) => boolean`, or with the `unavailable` attribute as
+comma-separated ISO dates.
+
+Events on the root: `valuechange` (`{ value }`), `monthchange`
+(`{ value }`, the month as `"2026-09"`), `anchorchange` (`{ value }`,
+the start of a range while its end is being picked, then `null`) and
+`focusedchange`. They run before the change; calling
+`event.preventDefault()` keeps things as they were.
+
+Navigation buttons also get `data-disabled` at the bounds. Month and
+year jump selects are `ui-calendar-month-select` and
+`ui-calendar-year-select`, each wrapping a native `<select>` the
+element fills; the year options run from `min` to `max`.
+
+For the full list of attributes, see the calendar element's own
+documentation in `@ui-sdk/web`.
+
+### Customizing Cell Size
+
+The calendar uses CSS custom properties for cell sizing. By default, the cell size is `--spacing(10)` on mobile and `--spacing(9)` on larger screens:
+
+```css
+[--cell-size:--spacing(10)] sm:[--cell-size:--spacing(9)]
+```
+
+You can customize the cell size with a utility class on
+`ui-calendar`:
+
+```html
+<ui-calendar class="[--cell-size:--spacing(11)]">…</ui-calendar>
+```
+
+Or use responsive values:
+
+```html
+<ui-calendar class="[--cell-size:--spacing(11)] sm:[--cell-size:--spacing(10)]">
+  …
+</ui-calendar>
+```
+
+## Examples
+
+### Single Date Selection
+
+<ComponentPreview name="p-calendar-2" />
+
+### Date Range Selection
+
+<ComponentPreview name="p-calendar-3" />
+
+### Dropdown Navigation
+
+Use `ui-calendar-month-select` and `ui-calendar-year-select` with
+`min` and `max` to enable month/year dropdown navigation:
+
+<ComponentPreview name="p-calendar-4" />
+
+### Select Dropdown for Month/Year
+
+Calendar with a custom Select component for month and year navigation. The selects set the root's `month` property, and `monthchange` events keep them in sync:
+
+<ComponentPreview name="p-calendar-5" />
+
+### Combobox Dropdown for Month/Year
+
+Calendar with a searchable Combobox for month and year navigation, wired the same way through the `month` property:
+
+<ComponentPreview name="p-calendar-6" />
+
+## Changelog
+
+- [July 26, 2026](/docs/changelog#react-daypicker-10) — Upgraded to **React DayPicker 10** and migrated from **`react-day-picker`** to **`@daypicker/react`**. Applications with custom calendar wrappers should follow the linked migration guide.

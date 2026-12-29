@@ -1,0 +1,45 @@
+@reference "../../styles/reference.css";
+
+@layer coss.components {
+  [data-slot="otp-input"] {
+    @apply flex items-center gap-2 data-disabled:opacity-64;
+  }
+
+  [data-slot="otp-input"][data-disabled] [data-slot="otp-input-slot"] {
+    @apply shadow-none;
+  }
+
+  [data-slot="otp-input"]:has([aria-invalid="true"])
+    [data-slot="otp-input-slot"] {
+    @apply border-destructive/36 shadow-none;
+  }
+
+  [data-slot="otp-input-group"] {
+    @apply flex items-center gap-2;
+  }
+
+  [data-slot="otp-input-slot"] {
+    @apply relative block size-9 min-w-0 rounded-lg border border-input
+      bg-background not-dark:bg-clip-padding text-center
+      in-[[data-slot=otp-input][data-size=lg]]:size-10
+      in-[[data-slot=otp-input][data-size=lg]]:text-lg text-base text-foreground
+      in-[[data-slot=otp-input][data-size=lg]]:leading-9.5 leading-8.5
+      shadow-xs/5 outline-none ring-ring/24 transition-shadow data-active:z-10
+      data-active:border-ring data-active:shadow-none data-active:ring-[3px]
+      data-active:ring-ring/24 aria-invalid:border-destructive/36
+      aria-invalid:shadow-none aria-invalid:data-active:border-destructive/64
+      aria-invalid:data-active:ring-destructive/16
+      sm:in-[[data-slot=otp-input][data-size=lg]]:size-9 sm:size-8
+      sm:in-[[data-slot=otp-input][data-size=lg]]:text-base sm:text-sm
+      sm:in-[[data-slot=otp-input][data-size=lg]]:leading-8.5 sm:leading-7.5
+      dark:bg-input/32 dark:aria-invalid:data-active:ring-destructive/24;
+
+    &[data-fake-caret]:empty::after {
+      @apply h-[1em] w-px animate-caret-blink bg-current content-[''] motion-reduce:animate-none;
+    }
+  }
+
+  [data-slot="otp-input-separator"] {
+    @apply flex h-0.5 w-3 shrink-0 items-center justify-center rounded-full bg-input;
+  }
+}

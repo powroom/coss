@@ -1,0 +1,155 @@
+@reference "../../styles/reference.css";
+
+/* The box a group item renders. Most items are their own box. A button, a
+   select or a popup trigger sits inside display: contents wrappers, which have
+   no data-slot, and popup content, which has one, is never part of the item.
+   ui-number-input's box is its group. */
+@custom-variant box {
+  &:is([data-slot], [class*="coss-"], ui-input, ui-textarea):not(
+      ui-autocomplete,
+      ui-combobox,
+      ui-number-input,
+      ui-select
+    ) {
+    @slot;
+  }
+
+  &:is(ui-number-input) > [data-slot="number-input-group"] {
+    @slot;
+  }
+
+  &:is(:not([data-slot]), ui-autocomplete, ui-combobox, ui-select) {
+    & > :is(button, a),
+    & > :not([data-slot]) > :is(button, a),
+    & > :not([data-slot]) > :not([data-slot]) > :is(button, a),
+    &
+      > :not([data-slot])
+      > :not([data-slot])
+      > :not([data-slot])
+      > :is(button, a),
+    &
+      > :not([data-slot])
+      > :not([data-slot])
+      > :not([data-slot])
+      > :not([data-slot])
+      > :is(button, a) {
+      @slot;
+    }
+  }
+}
+
+@layer coss.components {
+  :is(coss-group, [data-slot="group"]) {
+    @apply flex w-fit has-[>[data-slot=group]]:gap-2;
+
+    /* A plain div or span is layout, as a child without a data-slot is in coss. */
+    & > :not(:is(div, span):not([data-slot]), [data-slot="group"]) {
+      @apply box:focus-visible:z-1 has-focus-visible:z-1;
+    }
+
+    &:where(:not([data-orientation="vertical"]))
+      > :not(:is(div, span):not([data-slot]), [data-slot="group"]) {
+      @apply box:pointer-coarse:after:min-w-auto;
+
+      &:has(~ :not(:is(div, span):not([data-slot]))) {
+        @apply box:rounded-e-none box:border-e-0 box:before:rounded-e-none;
+
+        &:not([data-slot="separator"]) {
+          @apply box:before:-end-[0.5px];
+        }
+      }
+
+      :not(:is(div, span):not([data-slot])) ~ & {
+        @apply box:rounded-s-none box:border-s-0 box:before:rounded-s-none;
+
+        &:not([data-slot="separator"]) {
+          @apply box:before:-start-[0.5px];
+        }
+      }
+    }
+
+    &[data-orientation="vertical"] {
+      @apply flex-col;
+    }
+
+    &[data-orientation="vertical"]
+      > :not(:is(div, span):not([data-slot]), [data-slot="group"]) {
+      @apply box:pointer-coarse:after:min-h-auto;
+
+      &:has(~ :not(:is(div, span):not([data-slot]))) {
+        @apply box:rounded-b-none box:border-b-0 box:before:rounded-b-none;
+
+        &:not([data-slot="separator"]) {
+          @apply box:before:-bottom-[0.5px] box:before:hidden;
+        }
+      }
+
+      :not(:is(div, span):not([data-slot])) ~ & {
+        @apply box:rounded-t-none box:border-t-0 box:before:rounded-t-none;
+
+        &:not([data-slot="separator"]) {
+          @apply box:before:-top-[0.5px];
+        }
+      }
+
+      &:last-child {
+        @apply dark:box:before:hidden;
+      }
+
+      &:first-child {
+        @apply dark:box:before:block;
+      }
+    }
+
+    /* In dark mode the separators beside a hovered, pressed or open button take its colour. */
+    & > [data-slot="separator"] {
+      &:has(
+        + button:is(:hover, [data-pressed], [aria-expanded="true"]),
+        + * > button:is(:hover, [data-pressed], [aria-expanded="true"]),
+        + *
+          > :not([data-slot])
+          > button:is(:hover, [data-pressed], [aria-expanded="true"]),
+        + *
+          > :not([data-slot])
+          > :not([data-slot])
+          > button:is(:hover, [data-pressed], [aria-expanded="true"])
+      ),
+      :is(
+          button:is(:hover, [data-pressed], [aria-expanded="true"]),
+          :has(
+            > button:is(:hover, [data-pressed], [aria-expanded="true"]),
+            > :not([data-slot])
+              > button:is(:hover, [data-pressed], [aria-expanded="true"]),
+            > :not([data-slot])
+              > :not([data-slot])
+              > button:is(:hover, [data-pressed], [aria-expanded="true"])
+          )
+        )
+        + & {
+        @apply dark:before:bg-input/64;
+      }
+    }
+  }
+
+  :is(coss-group-text, [data-slot="group-text"]) {
+    @apply relative inline-flex items-center gap-2 whitespace-nowrap rounded-lg
+      border border-input bg-muted not-dark:bg-clip-padding
+      px-[calc(--spacing(3)-1px)] text-base text-muted-foreground shadow-xs/5
+      outline-none transition-shadow before:pointer-events-none before:absolute
+      before:inset-0 before:rounded-[calc(var(--radius-lg)-1px)]
+      before:shadow-[0_1px_--theme(--color-black/6%)] sm:text-sm
+      dark:bg-input/64 dark:before:shadow-[0_-1px_--theme(--color-white/6%)]
+      [&_svg:not([class*='size-'])]:size-4.5
+      sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:-mx-0.5 [&_svg]:shrink-0;
+  }
+
+  [data-slot="separator"].coss-group-separator {
+    @apply pointer-events-none relative z-2 bg-input before:absolute
+      before:inset-0
+      has-[+ui-input:focus-within,+[data-slot=input-group]:focus-within,+ui-select_[data-slot=select-trigger]:focus-visible,+[data-slot=number-input]:focus-within]:translate-x-px
+      has-[+ui-input:focus-within,+[data-slot=input-group]:focus-within,+ui-select_[data-slot=select-trigger]:focus-visible,+[data-slot=number-input]:focus-within]:bg-ring
+      dark:before:bg-input/32
+      [ui-input:focus-within+&,[data-slot=input-group]:focus-within+&,ui-select:has([data-slot=select-trigger]:focus-visible)+&,[data-slot=number-input]:focus-within+&]:bg-ring
+      [ui-input:focus-within+&,[data-slot=input-group]:focus-within+&,ui-select:has([data-slot=select-trigger]:focus-visible)+&,[data-slot=number-input]:focus-within+&]:-translate-x-px;
+  }
+}

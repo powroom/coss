@@ -1,0 +1,114 @@
+---
+title: Switch
+description: A control that allows the user to toggle between on and off.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/switch
+---
+
+<ComponentPreview name="p-switch-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/switch
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/switch.ts" title="components/ui/coss/switch.ts" />
+
+<ComponentSource src="wc/generated/source/switch.css" title="components/ui/coss/switch.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/switch"
+```
+
+```html
+<ui-label>
+  <ui-switch>
+    <ui-switch-thumb></ui-switch-thumb>
+  </ui-switch>
+  Marketing emails
+</ui-label>
+```
+
+The switch element is the focusable control, and `<ui-switch-thumb>` holds anything you put inside it, such as an icon. Size the thumb with the `--thumb-size` custom property.
+
+## API Reference
+
+The behaviour comes from UI SDK's [Switch](https://ui-sdk.dev/docs/web-components/components/switch).
+
+### `<ui-switch>`
+
+| Attribute         | On           | Values     | Default | Description                                          |
+| ----------------- | ------------ | ---------- | ------- | ---------------------------------------------------- |
+| `checked`         | `<ui-switch>` | `boolean`  | -       | The on state, for a controlled switch                |
+| `default-checked` | `<ui-switch>` | `boolean`  | -       | The state it starts with                             |
+| `disabled`        | `<ui-switch>` | `boolean`  | -       | Prevents focus and changes                           |
+| `read-only`       | `<ui-switch>` | `boolean`  | -       | Keeps it focusable and submitted, but not changeable |
+| `required`        | `<ui-switch>` | `boolean`  | -       | Marks the switch required                            |
+| `name`            | `<ui-switch>` | `string`   | -       | The form field name                                  |
+| `value`           | `<ui-switch>` | `string`   | `"on"`  | The value submitted with the form when on            |
+
+| Event            | On           | Description                                                                                   |
+| ---------------- | ------------ | --------------------------------------------------------------------------------------------- |
+| `checkedchange`  | `<ui-switch>` | Fires when the state wants to change. `event.detail` has the `value` and the `reason`; `event.preventDefault()` keeps the current state |
+
+## Examples
+
+### Disabled
+
+<ComponentPreview name="p-switch-2" />
+
+### With Description
+
+<ComponentPreview name="p-switch-3" />
+
+### Customizing Size
+
+The switch size is controlled by the `--thumb-size` CSS variable. By default, the switch uses responsive sizing with `[--thumb-size:--spacing(5)] sm:[--thumb-size:--spacing(4)]` classes, making it slightly larger on mobile devices (like other interactive elements).
+
+You can customize the size by overriding these CSS variable classes on the component. The `--thumb-size` value can be expressed using:
+- The spacing scale: `--spacing(3)`, `--spacing(4)`, `--spacing(5)`, etc.
+- Fixed units: `1rem`, `16px`, etc.
+
+<ComponentPreview name="p-switch-6" />
+
+### Card Style
+
+<ComponentPreview name="p-switch-4" />
+
+### Form Integration
+
+<ComponentPreview name="p-switch-5" />

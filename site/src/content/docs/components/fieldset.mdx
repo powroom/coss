@@ -1,0 +1,83 @@
+---
+title: Fieldset
+description: A native fieldset element with a legend.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/field
+---
+
+<ComponentPreview name="p-fieldset-1" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/fieldset
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/fieldset.ts" title="components/ui/coss/fieldset.ts" />
+
+<ComponentSource src="wc/generated/source/fieldset.css" title="components/ui/coss/fieldset.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/fieldset"
+```
+
+```html
+<ui-field-set>
+  <fieldset>
+    <legend>Billing Details</legend>
+    <ui-field>
+      <ui-field-label>Company</ui-field-label>
+      <ui-input>
+        <input placeholder="Enter company name" type="text" />
+      </ui-input>
+    </ui-field>
+  </fieldset>
+</ui-field-set>
+```
+
+`<ui-field-set>` wraps a native `<fieldset>` and its `<legend>`, so `disabled` on the fieldset disables every control inside it the way the browser does. Group related fields with `<ui-field-group>`.
+
+## API Reference
+
+The behaviour comes from UI SDK's [Field](https://ui-sdk.dev/docs/web-components/components/field). The coss look comes from the data attributes UI SDK writes itself.
+
+| Element              | Data attribute written by UI SDK | Description                                        |
+| -------------------- | -------------------------------- | -------------------------------------------------- |
+| `<ui-field-set>`     | `data-slot="field-set"`          | Stacks the fieldset contents in a column           |
+| `<legend>`           | `data-slot="field-legend"`       | The legend, with semibold font weight              |
+| `<ui-field-group>`   | `data-slot="field-group"`        | Groups fields in a column with spacing             |
+
+Set `disabled` on the native `<fieldset>` to disable every field inside it.

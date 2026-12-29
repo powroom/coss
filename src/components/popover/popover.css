@@ -1,0 +1,44 @@
+@reference "../../styles/reference.css";
+
+@layer coss.components {
+  /* coss caps an element inside the popup's 1px border, so the popup is
+     the cap plus 2px. It also paints a faint line over the border, which a
+     box that scrolls clips, so here the line is in the border's own colour. */
+  [data-slot="popover-content"] {
+    @apply relative flex max-h-[calc(var(--available-height)+2px)]
+      max-w-(--available-width) flex-col origin-(--transform-origin)
+      overflow-y-auto overscroll-contain rounded-lg border bg-popover
+      px-(--viewport-inline-padding) py-4 text-popover-foreground
+      not-dark:bg-clip-padding shadow-lg/5 outline-none
+      transition-[scale,opacity] [--viewport-inline-padding:--spacing(4)]
+      border-b-[color-mix(in_srgb,black_4%,var(--border))]
+      data-starting-style:scale-98 data-starting-style:opacity-0
+      dark:border-b-border
+      dark:border-t-[color-mix(in_srgb,white_6%,var(--border))];
+
+    &[hidden] {
+      display: none;
+    }
+
+    &[data-tooltip-style] {
+      @apply w-fit rounded-md py-1 text-xs text-balance shadow-md/5
+        [--viewport-inline-padding:--spacing(2)];
+    }
+
+    &:has([data-slot="calendar"]) {
+      @apply rounded-xl p-2;
+    }
+  }
+
+  ui-popover-close button {
+    @apply self-start;
+  }
+
+  [data-slot="popover-title"] {
+    @apply block font-semibold text-lg leading-none;
+  }
+
+  [data-slot="popover-description"] {
+    @apply block text-muted-foreground text-sm;
+  }
+}

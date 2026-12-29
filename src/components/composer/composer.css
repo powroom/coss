@@ -1,0 +1,180 @@
+@reference "../../styles/reference.css";
+
+@layer coss.components {
+  coss-composer,
+  coss-composer-submit {
+    @apply contents;
+  }
+
+  [data-slot="composer-announcement"] {
+    @apply sr-only;
+  }
+
+  [data-slot="composer"] {
+    @apply relative flex min-h-0 min-w-0 cursor-text flex-col
+      rounded-(--composer-radius) border border-input bg-background
+      pb-[calc(var(--composer-padding)-1px)] text-foreground shadow-xs/5
+      ring-ring/24 transition-shadow not-dark:bg-clip-padding
+      [--composer-max-rows:4] [--composer-padding:--spacing(2)]
+      [--composer-radius:var(--radius-xl)] before:pointer-events-none
+      before:absolute before:inset-0
+      before:rounded-[calc(var(--composer-radius)-1px)]
+      not-data-disabled:not-has-[[data-slot=composer-input]:focus-visible]:not-has-aria-invalid:before:shadow-[0_1px_--theme(--color-black/4%)]
+      has-[[data-slot=composer-input]:focus-visible]:has-aria-invalid:border-destructive/64
+      has-[[data-slot=composer-input]:focus-visible]:has-aria-invalid:ring-destructive/16
+      has-[[data-slot=composer-input]:focus-visible]:border-ring
+      has-aria-invalid:border-destructive/36
+      has-[[data-slot=composer-input]:focus-visible]:shadow-none
+      has-aria-invalid:shadow-none
+      has-[[data-slot=composer-input]:focus-visible]:ring-[3px]
+      aria-invalid:border-destructive/36 aria-invalid:shadow-none
+      data-disabled:cursor-default data-disabled:opacity-64
+      data-disabled:shadow-none dark:bg-input/32
+      dark:aria-invalid:ring-destructive/24
+      dark:has-aria-invalid:ring-destructive/24
+      dark:not-data-disabled:not-has-[[data-slot=composer-input]:focus-visible]:not-has-aria-invalid:before:shadow-[0_-1px_--theme(--color-white/6%)]
+      md:[--composer-max-rows:8] data-[layout=adaptive]:grid
+      data-[layout=adaptive]:grid-cols-[auto_minmax(0,1fr)_auto]
+      data-[layout=adaptive]:items-center
+      data-[layout=adaptive]:not-data-multiline:px-[calc(--spacing(2)-1px)]
+      data-[layout=adaptive]:not-data-multiline:pt-[calc(var(--composer-padding)-1px)]
+      data-[layout=adaptive]:data-multiline:grid-rows-[minmax(0,1fr)_auto];
+  }
+
+  [data-slot="composer"] > [data-slot="scroll-area"] {
+    @apply flex h-auto! min-h-0 min-w-0 flex-col rounded-t-[inherit] text-base
+      [--composer-scroll-padding:var(--composer-padding)]
+      in-data-[layout=adaptive]:col-start-2
+      in-data-[layout=adaptive]:row-start-1
+      in-[[data-layout=adaptive][data-multiline]]:col-span-full
+      in-[[data-layout=adaptive][data-multiline]]:col-start-1
+      in-[[data-layout=adaptive][data-multiline]]:self-stretch
+      in-[[data-layout=adaptive]:not([data-multiline])]:rounded-none
+      in-[[data-layout=adaptive]:not([data-multiline])]:[--composer-scroll-padding:0px]
+      md:text-sm;
+
+    & [data-slot="scroll-area-viewport"] {
+      @apply h-auto!
+        max-h-[min(var(--composer-max-height,calc(var(--composer-max-rows,8)*var(--composer-line-height,1lh)+var(--composer-input-padding,--spacing(2))+var(--composer-scroll-padding))),50dvh)]
+        min-h-0 pb-0!;
+    }
+
+    & [data-slot="scroll-area-content"] {
+      @apply pt-[max(0px,calc(var(--composer-scroll-padding)-1px))];
+    }
+  }
+
+  :is(coss-composer-input, [data-slot="composer-input"]) {
+    @apply relative block
+      min-h-[calc(var(--composer-min-rows,1)*1lh+--spacing(2))] w-full min-w-0
+      resize-none whitespace-pre-wrap border-0 bg-transparent
+      px-[calc(--spacing(3)-1px)] py-1 font-[inherit] text-inherit
+      field-sizing-content wrap-anywhere outline-none
+      placeholder:text-muted-foreground/72
+      in-[[data-layout=adaptive]:not([data-multiline])]:px-1
+      data-empty:before:pointer-events-none data-empty:before:absolute
+      data-empty:before:text-muted-foreground/72
+      data-empty:before:content-[attr(data-placeholder)]
+      md:min-h-[calc(var(--composer-min-rows,2)*1lh+--spacing(2))]
+      md:in-data-[layout=adaptive]:min-h-[calc(var(--composer-min-rows,1)*1lh+--spacing(2))];
+  }
+
+  [data-slot="composer-token"] {
+    @apply inline cursor-default align-baseline font-normal text-primary
+      wrap-break-word [&_[data-slot=composer-token-icon]:empty]:hidden
+      [&_[data-slot=composer-token-icon]>svg]:size-3.5;
+
+    &:where(:not([data-variant]), [data-variant="default"]) {
+      @apply font-medium;
+    }
+
+    &[data-variant="chip"] {
+      @apply box-decoration-clone rounded-md bg-accent px-1.5 py-px text-accent-foreground;
+    }
+
+    & [data-slot="composer-token-icon"] {
+      @apply inline whitespace-nowrap opacity-80 after:content-['\2060\00a0']
+        [&>svg]:inline-block [&>svg]:align-[-0.125em];
+    }
+  }
+
+  /* Also undoes what the popover component gives its own popups: the padding,
+     the scrolling, the zoom and the edge drawn with the border's colour. */
+  [data-slot="composer"] [data-slot="popover-content"] {
+    @apply relative flex max-h-(--available-height) w-(--anchor-width)
+      max-w-(--available-width) cursor-auto flex-col overflow-visible rounded-lg
+      border border-border bg-popover p-0 text-popover-foreground
+      not-dark:bg-clip-padding shadow-lg/5 outline-none transition-opacity
+      before:pointer-events-none before:absolute before:inset-0
+      before:rounded-[calc(var(--radius-lg)-1px)]
+      before:shadow-[0_1px_--theme(--color-black/4%)]
+      data-ending-style:invisible data-starting-style:scale-100
+      data-starting-style:opacity-0 dark:border-border
+      dark:before:shadow-[0_-1px_--theme(--color-white/6%)];
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  [data-slot="composer"]
+    [data-slot="popover-content"]
+    [data-slot="scroll-area"] {
+    @apply flex flex-col;
+
+    & [data-slot="scroll-area-viewport"] {
+      @apply max-h-64 min-h-0;
+    }
+  }
+
+  :is(coss-composer-list, [data-slot="composer-list"]) {
+    @apply block not-empty:scroll-py-1 not-empty:p-1;
+  }
+
+  [data-slot="composer-group"] + [data-slot="composer-group"] {
+    @apply mt-1.5;
+  }
+
+  [data-slot="composer-group-label"] {
+    @apply px-2 py-1.5 font-medium text-muted-foreground text-xs;
+  }
+
+  [data-slot="composer-item"] {
+    @apply flex min-h-8 w-full cursor-default select-none items-center gap-2
+      rounded-sm px-2 py-1 text-start text-base outline-none
+      data-disabled:pointer-events-none data-highlighted:bg-accent
+      data-highlighted:text-accent-foreground data-disabled:opacity-64
+      sm:min-h-7 sm:text-sm;
+  }
+
+  :is(coss-composer-status, [data-slot="composer-status"]) {
+    @apply block px-3 py-2 font-medium text-muted-foreground text-xs empty:m-0 empty:p-0;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  :is(coss-composer-actions, [data-slot="composer-actions"]) {
+    @apply mx-[calc(--spacing(2)-1px)] flex shrink-0 items-center
+      justify-between gap-2 in-data-[layout=adaptive]:col-span-full
+      in-data-[layout=adaptive]:row-start-2
+      in-[[data-layout=adaptive]:not([data-multiline])]:contents;
+  }
+
+  :is(coss-composer-action-group, [data-slot="composer-action-group"]) {
+    @apply flex min-w-0 flex-wrap items-center gap-1
+      in-[[data-layout=adaptive]:not([data-multiline])]:row-start-1;
+
+    &:where(:not([data-align]), [data-align="start"]) {
+      @apply in-[[data-layout=adaptive]:not([data-multiline])]:col-start-1
+        in-[[data-layout=adaptive]:not([data-multiline])]:me-2;
+    }
+
+    &[data-align="end"] {
+      @apply ms-auto justify-end
+        in-[[data-layout=adaptive]:not([data-multiline])]:col-start-3
+        in-[[data-layout=adaptive]:not([data-multiline])]:ms-2;
+    }
+  }
+}

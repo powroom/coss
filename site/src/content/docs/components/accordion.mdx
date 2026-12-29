@@ -1,0 +1,147 @@
+---
+title: Accordion
+description: A set of collapsible panels with headings and content.
+
+links:
+  doc: https://ui-sdk.dev/docs/web-components/components/accordion
+---
+
+<ComponentPreview name="p-accordion-1" align="start" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTab value="cli">CLI</TabsTab>
+  <TabsTab value="manual">Manual</TabsTab>
+</TabsList>
+<TabsPanel value="cli">
+
+```bash
+npx shadcn@latest add @coss-wc/accordion
+```
+
+</TabsPanel>
+
+<TabsPanel value="manual">
+
+<Steps>
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/web @ui-sdk/core
+```
+
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource src="wc/generated/source/accordion.ts" title="components/ui/coss/accordion.ts" />
+
+<ComponentSource src="wc/generated/source/accordion.css" title="components/ui/coss/accordion.css" />
+
+</Steps>
+
+</TabsPanel>
+
+</CodeTabs>
+
+## Usage
+
+```ts
+import "@/components/ui/coss/accordion"
+```
+
+```html
+<ui-accordion>
+  <ui-accordion-item value="item-1">
+    <ui-accordion-header>
+      <h3>
+        <ui-accordion-trigger>
+          <button type="button">
+            Is it accessible?
+            <svg data-slot="accordion-indicator">…</svg>
+          </button>
+        </ui-accordion-trigger>
+      </h3>
+    </ui-accordion-header>
+    <ui-accordion-panel hidden>
+      <div>Yes. It adheres to the WAI-ARIA design pattern.</div>
+    </ui-accordion-panel>
+  </ui-accordion-item>
+</ui-accordion>
+```
+
+Each item needs a `value`. Panels start with the `hidden` attribute;
+the element removes it when the item opens. The panel content goes in
+an inner `<div>`. The trigger's chevron is an SVG with
+`data-slot="accordion-indicator"`; it rotates when the item is open.
+
+## Anatomy
+
+```html
+<ui-accordion>
+  <ui-accordion-item value="item-1">
+    <ui-accordion-header>
+      <h3>
+        <ui-accordion-trigger>
+          <button type="button"></button>
+        </ui-accordion-trigger>
+      </h3>
+    </ui-accordion-header>
+    <ui-accordion-panel hidden>
+      <div></div>
+    </ui-accordion-panel>
+  </ui-accordion-item>
+</ui-accordion>
+```
+
+## API Reference
+
+### Accordion
+
+The `ui-accordion` root element.
+
+| Attribute | Values | Default |
+| --------- | ------ | ------- |
+| `multiple` | Boolean attribute | `false` |
+| `default-value` | Item values, space-separated, or one value | |
+| `value` | Property for control | |
+
+Listen for `valuechange` on the root; its detail is
+`{ value: string[] }`. Setting the `value` property does not fire
+`valuechange`, so update anything that mirrors the open items in the
+same handler that sets it, as the controlled example does.
+
+### AccordionItem
+
+`ui-accordion-item`, with a bottom border. It needs a `value`
+attribute naming the item.
+
+### AccordionTrigger
+
+`ui-accordion-trigger`, wrapping the native button. The button gets
+`data-slot="accordion-trigger"` and, when open, `data-open`.
+
+### AccordionPanel
+
+`ui-accordion-panel`, the collapsible content panel, with animated
+height transitions. Also exported as `AccordionContent` in the React
+API. Put the content in an inner `<div>`, and start closed panels
+with the `hidden` attribute.
+
+## Examples
+
+### Single Accordion
+
+<ComponentPreview name="p-accordion-2" align="start" />
+
+### Multiple Accordion
+
+<ComponentPreview name="p-accordion-3" align="start" />
+
+### Controlled Accordion
+
+<ComponentPreview name="p-accordion-4" align="start" />

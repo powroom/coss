@@ -1,0 +1,10 @@
+@import "tailwindcss/theme.css" theme(reference);
+@import "./tokens.css";
+
+/* coss disables a loading button. UI SDK marks a pending one instead, so that it keeps focus. */
+@custom-variant disabled (&:is(:disabled, [data-disabled], :where(a, button)[data-pending]));
+
+/* Base UI marks the trigger of an open popover, menu, select or combobox
+   data-pressed. UI SDK marks it aria-expanded, as it does the triggers of an
+   accordion and a collapsible, which Base UI does not mark pressed. */
+@custom-variant data-pressed (&:is([data-pressed], :where(ui-autocomplete-trigger, ui-combobox-trigger, ui-date-picker-trigger, ui-menu-trigger, ui-popover-trigger, ui-select-trigger) [aria-expanded="true"]));

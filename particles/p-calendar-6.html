@@ -1,0 +1,104 @@
+<ui-calendar
+  weekday-format="two-letter"
+  min="1930-01-01"
+  max="2030-12-31"
+  deselectable
+>
+  <ui-calendar-previous>
+    <button aria-label="Go to the Previous Month">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-left" aria-hidden="true"><path d="m15 18-6-6 6-6"></path></svg>
+    </button>
+  </ui-calendar-previous>
+  <ui-calendar-heading class="sr-only"></ui-calendar-heading>
+  <ui-calendar-next>
+    <button aria-label="Go to the Next Month">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevron-right" aria-hidden="true"><path d="m9 18 6-6-6-6"></path></svg>
+    </button>
+  </ui-calendar-next>
+  <coss-calendar-dropdowns>
+    <ui-combobox auto-highlight data-month>
+      <template>
+        <ui-combobox-item>
+          <ui-combobox-item-indicator></ui-combobox-item-indicator>
+          <ui-combobox-item-text></ui-combobox-item-text>
+        </ui-combobox-item>
+      </template>
+      <coss-combobox-input-group>
+        <ui-combobox-input>
+          <input aria-label="Choose the Month" class="w-0 min-w-full" />
+        </ui-combobox-input>
+        <ui-combobox-trigger>
+          <button aria-label="Show options">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevrons-up-down" aria-hidden="true"><path d="m7 15 5 5 5-5"></path><path d="m7 9 5-5 5 5"></path></svg>
+          </button>
+        </ui-combobox-trigger>
+      </coss-combobox-input-group>
+      <ui-combobox-content aria-label="Choose the Month" hidden>
+        <ui-scroll-area
+          data-overscroll-contain
+          data-scrollbar-gutter
+          data-scroll-fade
+        >
+          <ui-scroll-area-viewport>
+            <ui-scroll-area-content>
+              <ui-combobox-list></ui-combobox-list>
+              <ui-combobox-empty>No items found.</ui-combobox-empty>
+              <ui-combobox-status></ui-combobox-status>
+            </ui-scroll-area-content>
+          </ui-scroll-area-viewport>
+          <ui-scroll-area-scrollbar orientation="vertical">
+            <ui-scroll-area-thumb></ui-scroll-area-thumb>
+          </ui-scroll-area-scrollbar>
+        </ui-scroll-area>
+      </ui-combobox-content>
+    </ui-combobox>
+    <ui-combobox auto-highlight data-year>
+      <template>
+        <ui-combobox-item>
+          <ui-combobox-item-indicator></ui-combobox-item-indicator>
+          <ui-combobox-item-text></ui-combobox-item-text>
+        </ui-combobox-item>
+      </template>
+      <coss-combobox-input-group>
+        <ui-combobox-input>
+          <input aria-label="Choose the Year" class="w-0 min-w-full" />
+        </ui-combobox-input>
+        <ui-combobox-trigger>
+          <button aria-label="Show options">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevrons-up-down" aria-hidden="true"><path d="m7 15 5 5 5-5"></path><path d="m7 9 5-5 5 5"></path></svg>
+          </button>
+        </ui-combobox-trigger>
+      </coss-combobox-input-group>
+      <ui-combobox-content aria-label="Choose the Year" hidden>
+        <ui-scroll-area
+          data-overscroll-contain
+          data-scrollbar-gutter
+          data-scroll-fade
+        >
+          <ui-scroll-area-viewport>
+            <ui-scroll-area-content>
+              <ui-combobox-list></ui-combobox-list>
+              <ui-combobox-empty>No items found.</ui-combobox-empty>
+              <ui-combobox-status></ui-combobox-status>
+            </ui-scroll-area-content>
+          </ui-scroll-area-viewport>
+          <ui-scroll-area-scrollbar orientation="vertical">
+            <ui-scroll-area-thumb></ui-scroll-area-thumb>
+          </ui-scroll-area-scrollbar>
+        </ui-scroll-area>
+      </ui-combobox-content>
+    </ui-combobox>
+  </coss-calendar-dropdowns>
+  <ui-calendar-grid>
+    <ui-calendar-weekdays>
+      <template>
+        <ui-calendar-weekday></ui-calendar-weekday>
+      </template>
+    </ui-calendar-weekdays>
+    <ui-calendar-weeks>
+      <template>
+        <ui-calendar-day></ui-calendar-day>
+      </template>
+    </ui-calendar-weeks>
+  </ui-calendar-grid>
+</ui-calendar>

@@ -1,0 +1,76 @@
+<ui-combobox>
+  <coss-combobox-input-group>
+    <ui-combobox-input>
+      <input aria-label="Select a item" placeholder="Select a item…" />
+    </ui-combobox-input>
+    <ui-combobox-trigger>
+      <button aria-label="Show options">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-chevrons-up-down" aria-hidden="true"><path d="m7 15 5 5 5-5"></path><path d="m7 9 5-5 5 5"></path></svg>
+      </button>
+    </ui-combobox-trigger>
+    <ui-combobox-clear>
+      <button aria-label="Clear">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg>
+      </button>
+    </ui-combobox-clear>
+  </coss-combobox-input-group>
+  <ui-combobox-content hidden>
+    <ui-scroll-area
+      data-overscroll-contain
+      data-scrollbar-gutter
+      data-scroll-fade
+    >
+      <ui-scroll-area-viewport>
+        <ui-scroll-area-content>
+          <ui-combobox-list>
+            <ui-combobox-item value="apple" label="Apple">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Apple</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="banana" label="Banana">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Banana</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="orange" label="Orange">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Orange</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="grape" label="Grape">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Grape</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="strawberry" label="Strawberry">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Strawberry</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="mango" label="Mango">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Mango</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="pineapple" label="Pineapple">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Pineapple</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="kiwi" label="Kiwi">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Kiwi</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="peach" label="Peach">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Peach</ui-combobox-item-text>
+            </ui-combobox-item>
+            <ui-combobox-item value="pear" label="Pear">
+              <ui-combobox-item-indicator></ui-combobox-item-indicator>
+              <ui-combobox-item-text>Pear</ui-combobox-item-text>
+            </ui-combobox-item>
+          </ui-combobox-list>
+          <ui-combobox-empty>No items found.</ui-combobox-empty>
+          <ui-combobox-status></ui-combobox-status>
+        </ui-scroll-area-content>
+      </ui-scroll-area-viewport>
+      <ui-scroll-area-scrollbar orientation="vertical">
+        <ui-scroll-area-thumb></ui-scroll-area-thumb>
+      </ui-scroll-area-scrollbar>
+    </ui-scroll-area>
+  </ui-combobox-content>
+</ui-combobox>

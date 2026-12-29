@@ -1,0 +1,52 @@
+@reference "../../styles/reference.css";
+
+@layer coss.components {
+  [data-slot="pagination"] {
+    @apply mx-auto flex w-full justify-center;
+  }
+
+  [data-slot="pagination-list"] {
+    @apply flex flex-row items-center gap-1;
+  }
+
+  [data-slot="pagination-link"] {
+    @apply no-underline;
+  }
+
+  [data-slot="pagination-link"][data-current] {
+    @apply border-input bg-popover text-foreground shadow-xs/5
+      not-dark:bg-clip-padding
+      not-disabled:not-active:not-data-pressed:before:shadow-[0_1px_--theme(--color-black/4%)]
+      hover:bg-accent/50 data-pressed:bg-accent/50 dark:bg-input/32
+      dark:data-pressed:bg-input/64 dark:hover:bg-input/64
+      dark:not-disabled:before:shadow-[0_-1px_--theme(--color-white/2%)]
+      dark:not-disabled:not-active:not-data-pressed:before:shadow-[0_-1px_--theme(--color-white/6%)]
+      disabled:shadow-none active:shadow-none data-pressed:shadow-none;
+  }
+
+  /* The root in the selector puts these over the sizes of the button. */
+  [data-slot="pagination"]
+    :is(ui-pagination-previous, ui-pagination-next)
+    :is([data-slot="button"], .coss-button) {
+    @apply max-sm:aspect-square max-sm:p-0;
+
+    & > span {
+      @apply max-sm:hidden;
+    }
+  }
+
+  /* coss puts sm:-ms-1 / sm:-me-1 on these chevrons, but its button's
+     [&_svg]:-mx-0.5 is the more specific selector and wins, so the chevrons
+     keep the button's -0.5 margin. Only the RTL flip is kept here. */
+  :is(ui-pagination-previous, ui-pagination-next) svg {
+    @apply rtl:rotate-180;
+  }
+
+  [data-slot="pagination-ellipsis"] {
+    @apply flex min-w-7 justify-center;
+
+    & > svg {
+      @apply size-5 sm:size-4;
+    }
+  }
+}

@@ -1,0 +1,339 @@
+<ui-dialog data-command-dialog>
+  <ui-dialog-trigger>
+    <ui-button>
+      <button data-variant="outline">Cmdk with AI</button>
+    </ui-button>
+  </ui-dialog-trigger>
+  <ui-dialog-backdrop hidden></ui-dialog-backdrop>
+  <ui-dialog-viewport hidden>
+    <ui-dialog-content aria-label="Command palette with AI" hidden>
+      <ui-command data-mode="search" filter="contains">
+        <div class="relative flex items-center *:first:flex-1">
+          <ui-command-input>
+            <coss-command-start-addon aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+            </coss-command-start-addon>
+            <input
+              aria-label="Type a command or search..."
+              placeholder="Type a command or search..."
+            />
+          </ui-command-input>
+          <ui-button>
+            <button
+              class="me-2.5 rounded-md not-hover:text-muted-foreground text-sm sm:text-xs"
+              data-variant="ghost"
+              data-size="sm"
+              data-ask-ai
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles size-4 sm:size-3.5" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
+              Ask AI
+              <kbd data-slot="kbd" class="ms-0.5 -me-1.5">Tab</kbd>
+            </button>
+          </ui-button>
+        </div>
+        <coss-command-panel>
+          <ui-command-empty class="not-empty:py-12">
+            <div class="wrap-break-word flex flex-col flex-wrap items-center gap-2">
+              <coss-empty-media data-variant="icon">
+                <span
+                  aria-hidden="true"
+                  class="coss-empty-media-back coss-empty-media-back-left"
+                ></span>
+                <span
+                  aria-hidden="true"
+                  class="coss-empty-media-back coss-empty-media-back-right"
+                ></span>
+                <span class="coss-empty-media-front">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-search" aria-hidden="true"><path d="m21 21-4.34-4.34"></path><circle cx="11" cy="11" r="8"></circle></svg>
+                </span>
+              </coss-empty-media>
+              <p>No results found.</p>
+              <p>
+                Press <kbd data-slot="kbd">Enter</kbd> to ask AI about: <br />
+                <strong class="font-medium text-foreground" data-empty-query></strong>
+              </p>
+            </div>
+          </ui-command-empty>
+          <ui-scroll-area
+            data-overscroll-contain
+            data-scrollbar-gutter
+            data-scroll-fade
+          >
+            <ui-scroll-area-viewport>
+              <ui-scroll-area-content>
+                <ui-command-list>
+                  <ui-command-group>
+                    <ui-command-group-label>Pages</ui-command-group-label>
+                    <ui-command-item value="dashboard" keywords="dash">
+                      <span class="flex-1">Dashboard</span>
+                      <kbd data-slot="command-shortcut">d</kbd>
+                    </ui-command-item>
+                    <ui-command-item value="projects" keywords="proj">
+                      <span class="flex-1">Projects</span>
+                      <kbd data-slot="command-shortcut">p</kbd>
+                    </ui-command-item>
+                    <ui-command-item value="team" keywords="team">
+                      <span class="flex-1">Team</span>
+                      <kbd data-slot="command-shortcut">t</kbd>
+                    </ui-command-item>
+                  </ui-command-group>
+                  <ui-command-separator></ui-command-separator>
+                  <ui-command-group>
+                    <ui-command-group-label>Settings</ui-command-group-label>
+                    <ui-command-item value="profile" keywords="prof">
+                      <span class="flex-1">Profile</span>
+                      <kbd data-slot="command-shortcut">p s</kbd>
+                    </ui-command-item>
+                    <ui-command-item value="account" keywords="acc">
+                      <span class="flex-1">Account</span>
+                      <kbd data-slot="command-shortcut">a s</kbd>
+                    </ui-command-item>
+                    <ui-command-item value="preferences" keywords="pref">
+                      <span class="flex-1">Preferences</span>
+                      <kbd data-slot="command-shortcut">p r</kbd>
+                    </ui-command-item>
+                  </ui-command-group>
+                  <ui-command-separator></ui-command-separator>
+                  <ui-command-group>
+                    <ui-command-group-label>Help</ui-command-group-label>
+                    <ui-command-item value="documentation" keywords="docs">
+                      <span class="flex-1">Documentation</span>
+                      <kbd data-slot="command-shortcut">d o</kbd>
+                    </ui-command-item>
+                    <ui-command-item value="support" keywords="sup">
+                      <span class="flex-1">Support</span>
+                      <kbd data-slot="command-shortcut">s u</kbd>
+                    </ui-command-item>
+                    <ui-command-item value="feedback" keywords="feed">
+                      <span class="flex-1">Feedback</span>
+                      <kbd data-slot="command-shortcut">f b</kbd>
+                    </ui-command-item>
+                  </ui-command-group>
+                  <ui-command-separator></ui-command-separator>
+                </ui-command-list>
+              </ui-scroll-area-content>
+            </ui-scroll-area-viewport>
+            <ui-scroll-area-scrollbar orientation="vertical">
+              <ui-scroll-area-thumb></ui-scroll-area-thumb>
+            </ui-scroll-area-scrollbar>
+          </ui-scroll-area>
+        </coss-command-panel>
+        <coss-command-footer>
+          <div class="flex items-center gap-4" data-search-footer="results">
+            <div class="flex items-center gap-2">
+              <kbd data-slot="kbd-group">
+                <kbd data-slot="kbd">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up" aria-hidden="true"><path d="m5 12 7-7 7 7"></path><path d="M12 19V5"></path></svg>
+                </kbd>
+                <kbd data-slot="kbd">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-down" aria-hidden="true"><path d="M12 5v14"></path><path d="m19 12-7 7-7-7"></path></svg>
+                </kbd>
+              </kbd>
+              <span>Navigate</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <kbd data-slot="kbd">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-corner-down-left" aria-hidden="true"><path d="M20 4v7a4 4 0 0 1-4 4H4"></path><path d="m9 10-5 5 5 5"></path></svg>
+              </kbd>
+              <span>Open</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2" data-search-footer="results">
+            <kbd data-slot="kbd">Esc</kbd>
+            <span>Close</span>
+          </div>
+          <div
+            class="ms-auto flex items-center gap-2 hidden"
+            data-search-footer="empty"
+          >
+            <kbd data-slot="kbd">Esc</kbd>
+            <span>Close</span>
+          </div>
+        </coss-command-footer>
+      </ui-command>
+      <ui-command data-mode="ai" class="hidden">
+        <div class="flex items-center *:first:flex-1">
+          <div class="px-2.5 py-1.5">
+            <div class="relative w-full">
+              <div
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-y-0 start-px z-10 flex
+                  items-center ps-[calc(--spacing(3)-1px)] opacity-80
+                  has-[+[data-size=sm]]:ps-[calc(--spacing(2.5)-1px)]
+                  [&_svg:not([class*='size-'])]:size-4.5
+                  sm:[&_svg:not([class*='size-'])]:size-4 [&_svg]:-mx-0.5"
+                data-slot="autocomplete-start-addon"
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sparkles" aria-hidden="true"><path d="M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z"></path><path d="M20 2v4"></path><path d="M22 4h-4"></path><circle cx="4" cy="20" r="2"></circle></svg>
+              </div>
+              <ui-input
+                data-size="lg"
+                class="border-transparent! bg-transparent! shadow-none
+                  before:hidden has-focus-visible:ring-0
+                  *:data-[slot=input]:ps-[calc(--spacing(8.5)-1px)]
+                  sm:*:data-[slot=input]:ps-[calc(--spacing(8)-1px)]"
+              >
+                <input
+                  aria-label="AI query input"
+                  placeholder="Ask AI anything…"
+                />
+              </ui-input>
+            </div>
+          </div>
+          <ui-button>
+            <button
+              class="me-2.5 rounded-md not-hover:text-muted-foreground text-sm sm:text-xs"
+              data-variant="ghost"
+              data-size="sm"
+              data-back-search
+            >
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-left size-4 sm:size-3.5" aria-hidden="true"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>
+              Back to search
+              <kbd data-slot="kbd" class="ms-0.5 -me-1.5">Esc</kbd>
+            </button>
+          </ui-button>
+        </div>
+        <coss-command-panel>
+          <ui-scroll-area
+            data-overscroll-contain
+            data-scrollbar-gutter
+            data-scroll-fade
+          >
+            <ui-scroll-area-viewport>
+              <ui-scroll-area-content>
+                <div class="p-5">
+                  <div
+                    class="flex items-center justify-center py-12"
+                    data-ai-empty
+                  >
+                    <p class="text-muted-foreground text-sm">
+                      Ask AI anything and press <kbd data-slot="kbd">Enter</kbd>
+                      to get started.
+                    </p>
+                  </div>
+                  <div
+                    aria-live="polite"
+                    class="hidden text-destructive text-sm"
+                    role="alert"
+                    data-ai-error
+                  >
+                    Failed to generate response. Please try again.
+                  </div>
+                  <div class="flex flex-col gap-4 hidden" data-ai-loading>
+                    <div class="flex flex-col gap-4">
+                      <div class="flex flex-col gap-2">
+                        <coss-skeleton class="h-4 w-full"></coss-skeleton>
+                        <coss-skeleton class="h-4 w-full"></coss-skeleton>
+                        <coss-skeleton class="h-4 w-full"></coss-skeleton>
+                        <coss-skeleton class="h-4 w-1/2"></coss-skeleton>
+                      </div>
+                      <div class="flex flex-col gap-2">
+                        <coss-skeleton class="h-4 w-full"></coss-skeleton>
+                        <coss-skeleton class="h-4 w-full"></coss-skeleton>
+                        <coss-skeleton class="h-4 w-3/4"></coss-skeleton>
+                      </div>
+                      <div class="flex flex-col gap-2">
+                        <coss-skeleton class="h-4 w-full"></coss-skeleton>
+                        <coss-skeleton class="h-4 w-full"></coss-skeleton>
+                        <coss-skeleton class="h-4 w-full"></coss-skeleton>
+                        <coss-skeleton class="h-4 w-3/5"></coss-skeleton>
+                      </div>
+                    </div>
+                  </div>
+                  <div data-ai-response class="hidden">
+                    <div
+                      aria-live="polite"
+                      class="text-muted-foreground text-sm **:[a]:underline
+                        **:[a]:underline-offset-4 **:[code]:rounded-md
+                        **:[code]:bg-muted **:[code]:px-[0.3rem]
+                        **:[code]:py-[0.2rem] **:[code]:font-mono
+                        **:[p]:not-first:mt-3 **:[p]:leading-relaxed
+                        **:[strong,a]:font-medium **:[strong,a]:text-foreground"
+                    >
+                      <p>
+                        To create a new project, navigate to the Projects page
+                        and click the "New Project" button in the top right
+                        corner. You'll be prompted to enter a project name and
+                        description.
+                      </p>
+                      <p>
+                        Once created, you can invite team members by clicking
+                        the "Share" button and entering their email addresses.
+                        Team members will receive an invitation link via email
+                        or you can add them manually by clicking the "Add Team
+                        Member" button in the project settings.
+                      </p>
+                      <p>
+                        You can customize project settings at any time by
+                        clicking the settings icon in the project header. For
+                        more information, see the Project Settings
+                        documentation.
+                      </p>
+                    </div>
+                    <div class="mt-4 flex flex-wrap gap-2">
+                      <ui-button>
+                        <a
+                          data-variant="secondary"
+                          data-size="sm"
+                          href="/docs/projects/create"
+                        >
+                          Creating Projects
+                        </a>
+                      </ui-button>
+                      <ui-button>
+                        <a
+                          data-variant="secondary"
+                          data-size="sm"
+                          href="/docs/team/collaborate"
+                        >
+                          Team Collaboration
+                        </a>
+                      </ui-button>
+                      <ui-button>
+                        <a
+                          data-variant="secondary"
+                          data-size="sm"
+                          href="/docs/projects/settings"
+                        >
+                          Project Settings
+                        </a>
+                      </ui-button>
+                    </div>
+                  </div>
+                </div>
+              </ui-scroll-area-content>
+            </ui-scroll-area-viewport>
+            <ui-scroll-area-scrollbar orientation="vertical">
+              <ui-scroll-area-thumb></ui-scroll-area-thumb>
+            </ui-scroll-area-scrollbar>
+          </ui-scroll-area>
+        </coss-command-panel>
+        <coss-command-footer>
+          <div
+            aria-live="polite"
+            class="flex items-center gap-2 hidden"
+            data-ai-footer="generating"
+          >
+            <div class="flex h-5 items-center justify-center">
+              <coss-spinner class="size-3"></coss-spinner>
+            </div>
+            <span class="animate-pulse">Generating response…</span>
+          </div>
+          <div class="flex items-center gap-2 hidden" data-ai-footer="response">
+            <div class="flex h-5 items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-question-mark size-3" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg>
+            </div>
+            You asked:
+            <span data-submitted-query></span>
+          </div>
+          <div class="flex items-center gap-2" data-ai-footer="idle">
+            <kbd data-slot="kbd">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-corner-down-left" aria-hidden="true"><path d="M20 4v7a4 4 0 0 1-4 4H4"></path><path d="m9 10-5 5 5 5"></path></svg>
+            </kbd>
+            <span>Ask AI</span>
+          </div>
+        </coss-command-footer>
+      </ui-command>
+    </ui-dialog-content>
+  </ui-dialog-viewport>
+</ui-dialog>

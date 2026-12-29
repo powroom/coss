@@ -1,0 +1,30 @@
+<form class="flex w-full flex-col gap-4" data-slot="form">
+  <ui-field-set>
+    <fieldset class="flex w-full flex-col items-stretch gap-3">
+      <ui-field>
+        <ui-slider default-value="25/75" name="volume">
+          <div class="mb-2 flex items-center justify-between gap-1">
+            <ui-field-legend data-slot="field-legend">Volume</ui-field-legend>
+            <ui-slider-value></ui-slider-value>
+          </div>
+          <ui-slider-control>
+            <ui-slider-track>
+              <ui-slider-indicator></ui-slider-indicator>
+              <ui-slider-thumb aria-label="Minimum volume"></ui-slider-thumb>
+              <ui-slider-thumb aria-label="Maximum volume"></ui-slider-thumb>
+            </ui-slider-track>
+          </ui-slider-control>
+        </ui-slider>
+        <ui-field-description>
+          Choose a value between 0 and 100
+        </ui-field-description>
+      </ui-field>
+    </fieldset>
+  </ui-field-set>
+  <ui-button>
+    <button type="submit">
+      Submit
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-loader-circle" data-show="pending" data-slot="spinner" aria-hidden="true"><path d="M21 12a9 9 0 1 1-6.219-8.56"></path></svg>
+    </button>
+  </ui-button>
+</form>
