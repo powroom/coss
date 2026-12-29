@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- The "c" of the wordmark (Cal Sans) as a tag. Browser tabs follow the system's colours. -->
+  <style>
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #fafafa; }
+      .tag { stroke: #737373; }
+      .letter { fill: #171717; }
+    }
+  </style>
+  <rect class="tile" width="32" height="32" rx="7" fill="#171717" />
+  <path class="tag" d="M8.5 10 4.5 16l4 6M23.5 10l4 6-4 6" fill="none" stroke="#a3a3a3" stroke-width="2.5" />
+  <path
+    class="letter"
+    d="M16.72 22.5Q15.32 22.5 14.12 22.01Q12.93 21.52 12.04 20.63Q11.15 19.75 10.65 18.57Q10.16 17.39 10.16 16.01Q10.16 14.19 11.02 12.72Q11.89 11.24 13.38 10.37Q14.88 9.5 16.79 9.5Q18.46 9.5 19.77 10.12Q21.07 10.74 21.84 11.82L19.36 13.81Q18.94 13.27 18.26 12.91Q17.58 12.56 16.74 12.56Q15.72 12.56 14.96 13.03Q14.2 13.5 13.78 14.29Q13.36 15.07 13.36 16.01Q13.36 16.94 13.8 17.73Q14.24 18.51 15.02 18.99Q15.79 19.46 16.81 19.46Q17.75 19.46 18.39 19.06Q19.04 18.66 19.52 18.14L21.84 20.14Q21.04 21.18 19.73 21.84Q18.41 22.5 16.72 22.5Z"
+    fill="#fafafa"
+  />
+</svg>

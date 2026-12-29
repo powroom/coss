@@ -89,6 +89,7 @@ step("copy assets, registry and raw files", () => {
   cpSync(path.join(siteRoot, "assets/fonts"), path.join(out, "fonts"), {
     recursive: true,
   });
+  cpSync(path.join(siteRoot, "assets/icons"), out, { recursive: true });
   cpSync(path.join(siteRoot, "_headers"), path.join(out, "_headers"));
   cpSync(path.join(generated, "data"), path.join(out, "data"), {
     recursive: true,
