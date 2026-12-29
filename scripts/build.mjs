@@ -73,7 +73,7 @@ const items = [
       {
         path: "registry/coss/theme.css",
         type: "registry:file",
-        target: "@ui/coss/theme.css",
+        target: "@ui/theme.css",
       },
     ],
   },
@@ -87,7 +87,7 @@ const items = [
       {
         path: "registry/coss/tailwind.css",
         type: "registry:file",
-        target: "@ui/coss/tailwind.css",
+        target: "@ui/tailwind.css",
       },
     ],
   },
@@ -101,7 +101,7 @@ const items = [
       {
         path: "registry/coss/define-slot.ts",
         type: "registry:lib",
-        target: "@ui/coss/define-slot.ts",
+        target: "@ui/define-slot.ts",
       },
     ],
   },
@@ -147,12 +147,12 @@ for (const name of components) {
       {
         path: `registry/coss/${name}.ts`,
         type: "registry:ui",
-        target: `@ui/coss/${name}.ts`,
+        target: `@ui/${name}.ts`,
       },
       {
         path: `registry/coss/${name}.css`,
         type: "registry:file",
-        target: `@ui/coss/${name}.css`,
+        target: `@ui/${name}.css`,
       },
     ],
   });
@@ -189,15 +189,16 @@ for (const particle of particles) {
     {
       path: `particles/${particle.name}.html`,
       type: "registry:file",
-      target: `@ui/coss/particles/${particle.name}.html`,
+      target: `@components/${particle.name}.html`,
     },
   ];
   const dependencies = [];
   if (particleFiles.includes(`${particle.name}.ts`)) {
+    // Not registry:file: the CLI would leave the types in for "tsx": false.
     files.push({
       path: `particles/${particle.name}.ts`,
-      type: "registry:file",
-      target: `@ui/coss/particles/${particle.name}.ts`,
+      type: "registry:component",
+      target: `@components/${particle.name}.ts`,
     });
     const script = readFileSync(
       join(particlesDir, `${particle.name}.ts`),
@@ -231,19 +232,19 @@ for (const particle of particles) {
       {
         path: `registry/coss/particles-css/${particle.name}.html`,
         type: "registry:file",
-        target: `@ui/coss/particles/${particle.name}.html`,
+        target: `@components/${particle.name}.html`,
       },
       {
         path: `registry/coss/particles-css/${particle.name}.css`,
         type: "registry:file",
-        target: `@ui/coss/particles/${particle.name}.css`,
+        target: `@components/${particle.name}.css`,
       },
     ];
     if (cssVersions.get(particle.name).hasScript) {
       cssFiles.push({
         path: `registry/coss/particles-css/${particle.name}.ts`,
-        type: "registry:file",
-        target: `@ui/coss/particles/${particle.name}.ts`,
+        type: "registry:component",
+        target: `@components/${particle.name}.ts`,
       });
     }
     items.push({

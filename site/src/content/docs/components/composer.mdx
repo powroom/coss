@@ -31,13 +31,13 @@ npx shadcn@latest add @coss-wc/composer
 npm install @ui-sdk/web @ui-sdk/core
 ```
 
-<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/coss/theme.css`.</Step>
+<Step>Copy the [theme](/docs/get-started#theme) into your project as `components/ui/theme.css`.</Step>
 
 <Step>Copy and paste the following code into your project.</Step>
 
-<ComponentSource src="wc/generated/source/composer.ts" title="components/ui/coss/composer.ts" />
+<ComponentSource src="wc/generated/source/composer.ts" title="components/ui/composer.ts" />
 
-<ComponentSource src="wc/generated/source/composer.css" title="components/ui/coss/composer.css" />
+<ComponentSource src="wc/generated/source/composer.css" title="components/ui/composer.css" />
 
 </Steps>
 
@@ -114,7 +114,7 @@ Both use the same composition and draft API. `coss-composer` manages an empty dr
 The composer submits on Enter and inserts a line break on Shift+Enter by default. The `submit` event carries a structured draft, for either input. Read `text` when your application needs a string. The submit button automatically disables for empty drafts.
 
 ```ts
-import "@/components/ui/coss/composer"
+import "@/components/ui/composer"
 
 const composer = document.querySelector("coss-composer")!
 

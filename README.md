@@ -11,10 +11,10 @@ bunx shadcn@latest registry add @coss-wc=https://coss.pow.quest/r/{name}.json
 bunx shadcn@latest add @coss-wc/button @coss-wc/dialog
 ```
 
-Each component installs into `<your ui folder>/coss/` as a `.ts` entry and a `.css` file, together with `theme.css` and the `@ui-sdk/web` and `@ui-sdk/core` packages. Import the entry once, from your app's browser code:
+Each component installs into your ui folder (`components/ui/`) as a `.ts` entry and a `.css` file, together with `theme.css` and the `@ui-sdk/web` and `@ui-sdk/core` packages. Import the entry once, from your app's browser code:
 
 ```ts
-import "@/components/ui/coss/dialog";
+import "@/components/ui/dialog";
 ```
 
 The entries import their CSS, so they need a bundler that handles CSS imports (Vite, Next.js, webpack, Rspack, Parcel). Projects with `"tsx": false` get `.js` entries.
@@ -62,7 +62,7 @@ Every style sits in `@layer coss.theme`, `coss.base` and `coss.components`, afte
 @layer ui-sdk, theme, base, coss, components, utilities;
 
 @import "tailwindcss";
-@import "../components/ui/coss/tailwind.css";
+@import "../components/ui/tailwind.css";
 ```
 
 ## Develop

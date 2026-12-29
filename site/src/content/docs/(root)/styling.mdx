@@ -66,17 +66,17 @@ The components need no Tailwind. In a project that has it, put these lines at th
 @layer ui-sdk, theme, base, coss, components, utilities;
 
 @import "tailwindcss";
-@import "../components/ui/coss/tailwind.css";
+@import "../components/ui/tailwind.css";
 ```
 
 - The layer order puts coss between Tailwind's base and its utilities, so Tailwind's preflight does not reset the components and a utility class still overrides them.
 - `tailwind.css`, which `npx shadcn@latest add @coss-wc/tailwind` adds, turns the coss tokens into Tailwind theme values, so utilities such as `text-muted-foreground`, `bg-info` and `dark:` work in your markup. It also gives every element the coss border color and the page the coss background and text color.
 
-<ComponentSource src="wc/generated/source/tailwind.css" title="components/ui/coss/tailwind.css" />
+<ComponentSource src="wc/generated/source/tailwind.css" title="components/ui/tailwind.css" />
 
 ## Customizing a Component
 
-Each component's stylesheet is yours after you add it. Change the look in `components/ui/coss/<name>.css`, or override it from your own CSS with the part's `data-slot`:
+Each component's stylesheet is yours after you add it. Change the look in `components/ui/<name>.css`, or override it from your own CSS with the part's `data-slot`:
 
 ```css
 [data-slot="button"][data-variant="outline"] {

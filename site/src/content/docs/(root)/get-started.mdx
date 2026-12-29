@@ -37,7 +37,7 @@ Then add components by name. Each component page shows its command:
 npx shadcn@latest add @coss-wc/button @coss-wc/dialog
 ```
 
-Each component installs into `<your ui folder>/coss/` as a `.ts` entry and a `.css` file, together with `theme.css` and the `@ui-sdk/web` and `@ui-sdk/core` packages. Projects with `"tsx": false` get `.js` entries.
+Each component installs into your ui folder (`components/ui/`) as a `.ts` entry and a `.css` file, together with `theme.css` and the `@ui-sdk/web` and `@ui-sdk/core` packages. Projects with `"tsx": false` get `.js` entries.
 
 ### With Tailwind CSS
 
@@ -53,7 +53,7 @@ Then declare the layers and import it in your global stylesheet:
 @layer ui-sdk, theme, base, coss, components, utilities;
 
 @import "tailwindcss";
-@import "../components/ui/coss/tailwind.css";
+@import "../components/ui/tailwind.css";
 ```
 
 See [Styling](/docs/styling#tailwind-css) for what each line does.
@@ -61,7 +61,7 @@ See [Styling](/docs/styling#tailwind-css) for what each line does.
 ### Manually
 
 1. **Install** `@ui-sdk/web` and `@ui-sdk/core`.
-2. **Copy the [theme](#theme)** into `components/ui/coss/theme.css`.
+2. **Copy the [theme](#theme)** into `components/ui/theme.css`.
 3. **Copy the component's files** from the **Manual** tab of its page.
 
 ## Usage
@@ -69,7 +69,7 @@ See [Styling](/docs/styling#tailwind-css) for what each line does.
 Import each entry once, from your app's browser code:
 
 ```ts
-import "@/components/ui/coss/dialog"
+import "@/components/ui/dialog"
 ```
 
 Then write the markup. UI SDK parts (`ui-*`) carry the behaviour and the ARIA, `coss-*` elements carry the static parts, and `data-variant` and `data-size` pick a look:
@@ -109,10 +109,10 @@ In React, Vue, Svelte or Angular, write the same elements in your templates. Rea
 
 `theme.css` holds the coss tokens as CSS variables (`--background`, `--primary`, `--radius`, ...), the icons the components draw, and a small reset scoped to the components. Every entry imports it. Dark mode follows a `dark` class on any ancestor, as in coss ui.
 
-<ComponentSource src="wc/generated/source/theme.css" title="components/ui/coss/theme.css" />
+<ComponentSource src="wc/generated/source/theme.css" title="components/ui/theme.css" />
 
 Some components also use `define-slot.ts`, a small helper that defines their static `coss-*` elements:
 
-<ComponentSource src="wc/generated/source/define-slot.ts" title="components/ui/coss/define-slot.ts" />
+<ComponentSource src="wc/generated/source/define-slot.ts" title="components/ui/define-slot.ts" />
 
 See [Styling](/docs/styling) to change the tokens.
